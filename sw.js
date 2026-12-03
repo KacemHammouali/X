@@ -1,5 +1,5 @@
-/* منصة X التعليمية — Service Worker — الإصدار 121.0 — الدمج الاحترافي العالمي: أزرق تيليجرام للتفاعل + لمسات إنستغرام للحلقات + صوت فوري مستقر + هوية تيليجرام × إنستغرام + تطبيق حقيقي يعمل بلا إنترنت + فتح فوري + تحديث خلفي */
-var VERSION='x-v122.0';
+/* منصة X التعليمية — Service Worker — الإصدار 122.1 — الدمج الاحترافي العالمي: أزرق تيليجرام للتفاعل + لمسات إنستغرام للحلقات + صوت فوري مستقر + هوية تيليجرام × إنستغرام + تطبيق حقيقي يعمل بلا إنترنت + فتح فوري + تحديث خلفي */
+var VERSION='x-v122.1';
 var CORE=['./','./index.html','./css/site.css','./versions.json','./icon-512.png','./manifest.json','./pdfs.json','./videos.json',
   './js/00-keys.js',
   './js/01-diag.js',
@@ -118,13 +118,17 @@ self.addEventListener('install',function(e){
   e.waitUntil(caches.open(VERSION).then(function(c){return c.addAll(CORE,{cache:'reload'})}).then(function(){return self.skipWaiting()}));
 });
 /* 98: لا يُحذف كاش الإصدار القديم إلا إذا اكتمل كاش الجديدة فعلاً — فلا ينكسر العمل بلا إنترنت أبدًا */
+/* 122.1: الكاش القديم لا يُحذف إلا الإصدار الأقدم منه مباشرة — الصفحة المفتوحة أثناء التحديث لا تفقد ملفاتها أبدًا، وفشل التثبيت يترك كل شيء كما هو */
 self.addEventListener('activate',function(e){
-  e.waitUntil(caches.open(VERSION).then(function(c){
-    return c.match('./index.html').then(function(hit){
-      return caches.keys().then(function(ks){
-        return Promise.all(ks.map(function(k){if(k!==VERSION&&hit){return caches.delete(k)}}));
-      });
-    });
+  e.waitUntil(caches.keys().then(function(ks){
+    var keep={};keep[VERSION]=1;
+    var prev=null,pv=-1;
+    for(var i=0;i<ks.length;i++){
+      var m=/^x-v(\d+)\.(\d+)$/.exec(ks[i]);
+      if(m&&ks[i]!==VERSION){var v=(parseInt(m[1],10)*1000)+parseInt(m[2],10);if(v>pv){pv=v;prev=ks[i]}}
+    }
+    if(prev){keep[prev]=1}
+    return Promise.all(ks.map(function(k){if(!keep[k]){return caches.delete(k)}}));
   }).then(function(){return self.clients.claim()}));
 });
 self.addEventListener('message',function(e){
