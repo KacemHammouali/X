@@ -759,24 +759,43 @@ function x44InitCustomPush(){
   }catch(e){}
 }
 if(X44_PUSH_SRC){x44InitCustomPush()}
-/* 46.أ الإشعارات التلقائية: أول دخول للمنصة يفعّل الاشتراك مباشرة دون أي زر — مرة واحدة لكل جهاز */
+/* 46.أ الإشعارات التلقائية: بعد تسجيل الدخول فقط — معدلة 125.0 بأمر المالك
+   (كانت تفتح نافذة SendPulse فور فتح الصفحة قبل تسجيل الدخول وتتداخل مع الواجهة) */
 var X46_PUSHAUTO='x46_pushauto';
 function x46AutoPush(){
   try{
+    var logged=(typeof USER!=='undefined'&&USER&&USER.session)?true:false;
+    if(!logged){return}
     if(stGet(X46_PUSHAUTO,false)===true){return}
-    stSet(X46_PUSHAUTO,true);
     setTimeout(function(){
       try{
-        if(window.wpPush&&typeof window.wpPush.openPrompt==='function'){window.wpPush.openPrompt();return}
-        if(window.wpPush&&window.wpPush.openDialog){window.wpPush.openDialog();return}
+        if(!(typeof USER!=='undefined'&&USER&&USER.session)){return}
+        if(window.wpPush&&typeof window.wpPush.openPrompt==='function'){window.wpPush.openPrompt();try{stSet(X46_PUSHAUTO,true)}catch(e5){}return}
+        if(window.wpPush&&window.wpPush.openDialog){window.wpPush.openDialog();try{stSet(X46_PUSHAUTO,true)}catch(e6){}return}
       }catch(e1){}
       try{
-        if(window.Notification&&Notification.permission==='default'){Notification.requestPermission(function(){})}
+        if(window.Notification&&Notification.permission==='default'){
+          Notification.requestPermission(function(){try{stSet(X46_PUSHAUTO,true)}catch(e7){}})
+        }
       }catch(e2){}
     },2500);
   }catch(e){}
 }
-try{x46AutoPush()}catch(e){}
+/* 46.أ-2 محاولات انتظار الدخول: كل 5 ثوانٍ حتى 20 دقيقة، ثم يتوقف تمامًا */
+try{
+  var X46_TRIES=0;
+  var X46_WAIT=setInterval(function(){
+    X46_TRIES++;
+    try{
+      if(X46_TRIES>240){try{clearInterval(X46_WAIT)}catch(e9){}return}
+      var logged=(typeof USER!=='undefined'&&USER&&USER.session)?true:false;
+      if(!logged){return}
+      try{clearInterval(X46_WAIT)}catch(e8){}
+      x46AutoPush();
+    }catch(eX46){}
+  },5000);
+}catch(eX46b){}
+/* نافذة الإذن اليدوية تبقى متاحة من زر الإشعارات في الإعدادات عبر x69PushOn */
 /* 44.ي الدخول الأول: البريد ← رمز سري يصلك بالبريد ← معلوماتك ← حسابك — مثل التطبيقات العالمية */
 function x44CodeScreen(){
   return '<h3>📩 أدخل رمز التحقق</h3>'+

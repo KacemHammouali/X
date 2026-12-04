@@ -179,11 +179,25 @@ applyUpdate=function(){
   go();
 };
 }catch(eX32){}
-/* 52.ح رسائل واضحة عند انقطاع الإنترنت وعودته */
+/* 52.ح رسائل واضحة عند انقطاع الإنترنت وعودته — معدلة 125.0: تأكيد قبل الإزعاج
+   (كانت الرسالة تنطلق فورًا على شبكات الجوال المتقطعة وإن كان التطبيق يعمل) */
 try{
-window.addEventListener('offline',function(){try{toast('📡 انقطع الإنترنت - الدروس التي فتحتها سابقًا تعمل بلا مشكلة')}catch(eX33){}});
-window.addEventListener('online',function(){try{toast('📡 عاد الاتصال بالإنترنت')}catch(eX34){}});
-if(!navigator.onLine){try{setTimeout(function(){try{toast('📡 أنت الآن بلا إنترنت - الدروس التي فتحتها سابقًا تعمل بلا مشكلة')}catch(eX35){}},1500)}catch(eX36){}}
+var x52NetT=null;
+var x52NetWarn=function(){
+  try{
+    if(navigator.onLine!==false){return}
+    try{clearTimeout(x52NetT)}catch(eX33b){}
+    x52NetT=setTimeout(function(){
+      try{
+        if(navigator.onLine!==false){return}
+        toast('📡 يبدو أن الاتصال منقطع — الدروس التي فتحتها سابقًا تعمل بلا مشكلة');
+      }catch(eX33c){}
+    },1500);
+  }catch(eX33a){}
+};
+window.addEventListener('offline',x52NetWarn);
+window.addEventListener('online',function(){try{clearTimeout(x52NetT)}catch(eX34b){}try{toast('📡 عاد الاتصال بالإنترنت')}catch(eX34){}});
+if(!navigator.onLine){x52NetWarn()}
 }catch(eX37){}
 /* 52.ي التحقق بلا مكتبات خارجية: شاشة رمز التحقق تظهر دائمًا حتى لو حُجب CDN -
        إرسال الرمز والتحقق منه عبر REST مباشرة بمفتاح anon العام (تحميه سياسات RLS) */

@@ -1,12 +1,10 @@
-/* 109s-ver124.js - v124.0 "إعادة التثبيت"
-   ثلاثة أهداف فقط، كلها مثبتة بلقطات المالك من الإصدار الحي 123:
-   1) إعادة تثبيت الشريط السفلي: طبقة 122 فرضت position:relative!important
-      على .bnav بينما الأصل في site.css هو position:fixed، فانفك التثبيت
-      وتحرك الشريط مع التمرير. هنا نعيده fixed بقوة متأخرة التحميل تغلبها.
-   2) إخفاء #x116-rail (طبقة 116): خط زخرفي بعرض كامل مثبت أعلى الشاشة
-      بلا أي منطق تقدم، ظل ظاهرًا كشريط وردي/بنفسجي عالق.
-   3) ترتيب النص المختلط عربي/لاتيني في التذييل المؤسسي وبطاقة الإصدار
-      بمقاطع <bdi> وماصّ فراغات مفقودة في العقد النصية فقط. */
+/* 109s-ver124.js - v125.0 "إعادة التثبيت + أمان الشبكة والإشعارات"
+   هذه الطبقة تُعدَّل في مكانها بطلب المالك (لا ملفات مرقّمة جديدة):
+   1) تثبيت الشريط السفلي: fixed + inset-inline:0 + margin-inline:auto
+      مع max-width:720px — تثبيت متوافق مع الاتجاهين ومتمركز على سطح المكتب.
+   2) إخفاء #x116-rail (طبقة 116): خط زخرفي عالق أعلى الشاشة بلا وظيفة.
+   3) ترتيب النص المختلط عربي/لاتيني بمقاطع <bdi> وماصّ فراغات العقد النصية.
+   4) مزامنة APP_META (الإصدار/آخر تحديث) مع النشر الفعلي 125.0. */
 (function () {
   'use strict';
   if (window.__X124_INSTALLED) { return; }
@@ -19,7 +17,7 @@
       var st = document.createElement('style');
       st.id = 'x124-style';
       st.textContent =
-        '.bnav{position:fixed!important;bottom:0!important;right:0!important;left:0!important;z-index:60!important}' +
+        '.bnav{position:fixed!important;bottom:0!important;inset-inline:0!important;margin-inline:auto!important;max-width:720px!important;z-index:60!important}' +
         '#x116-rail{display:none!important}';
       (document.head || document.documentElement).appendChild(st);
     } catch (e) { /* صامت: لا نكسر الإقلاع أبدًا */ }
@@ -32,8 +30,20 @@
       if (!n) { return; }
       n.style.position = 'fixed';
       n.style.bottom = '0';
-      n.style.right = '0';
       n.style.left = '0';
+      n.style.right = '0';
+      n.style.marginLeft = 'auto';
+      n.style.marginRight = 'auto';
+    } catch (e) { /* صامت */ }
+  }
+
+  /* 2.ب مزامنة رقم الإصدار في بطاقة الإعدادات مع الإصدار الفعلي المنشور */
+  function syncMeta() {
+    try {
+      if (typeof APP_META === 'undefined' || !APP_META) { return; }
+      APP_META.ver = '125.0';
+      APP_META.date = '2026-12-04';
+      APP_META.lastUpdate = '2026-12-04';
     } catch (e) { /* صامت */ }
   }
 
@@ -80,6 +90,7 @@
 
   function tick() {
     pinNav();
+    syncMeta();
     fixCorps();
     fixSpaces();
   }
