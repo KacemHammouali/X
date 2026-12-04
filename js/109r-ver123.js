@@ -151,7 +151,7 @@ function x123ChevSweep(){
     var suspect=document.querySelectorAll('div,button,a,span,section');
     var limit=(suspect.length>6000)?6000:suspect.length;
     var vh=window.innerHeight||800;
-    var arrows=/^[\u2190-\u21FF\u2303\u2304\u25B2\u25BC\u2713\u2714\u2715\u2716\u00D7\u2039\u203A\u2026\u27F3\u00AB\u00BB><\^]$/;
+    var arrows=/^[\u2190\u2192\u2191\u2193\u203A\u2039><\^]$/;
     for(var i=0;i<limit;i++){
       try{
         var el=suspect[i];
