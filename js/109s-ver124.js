@@ -1,12 +1,8 @@
-/* 109s-ver124.js - v126.0 "التصميم العالمي + الاستقرار التام"
-   1) إخفاء شريط التنقل .bnav تلقائياً في شاشة تسجيل الدخول (#/auth)
-   2) إزالة التثبيت المتعارض حتى يعمل الشريط العائم في الهاتف والجانبي في سطح المكتب
-   3) إخفاء #x116-rail الزخرفي العالق أعلى الشاشة
-   4) مزامنة APP_META مع الإصدار 126.0 وتصحيح نص المؤسسة */
+/* 109s-ver124.js - v127.0 "إصلاح طفو الشريط + زر الصعود + النصوص + نسبة التحديث" */
 (function () {
   'use strict';
-  if (window.__X126_INSTALLED) { return; }
-  window.__X126_INSTALLED = true;
+  if (window.__X127_INSTALLED) { return; }
+  window.__X127_INSTALLED = true;
 
   function syncAuthClass() {
     try {
@@ -23,11 +19,53 @@
     } catch (e) { /* صامت */ }
   }
 
+  /* نقل .bnav خارج #app إن وُجد داخله وإزالة التكرار حتى يثبت أسفل الشاشة دائماً */
+  function fixNavMount() {
+    try {
+      if (!document.body) { return; }
+      var navs = document.querySelectorAll('.bnav');
+      if (!navs.length) { return; }
+      var mainNav = navs[navs.length - 1];
+      for (var i = 0; i < navs.length - 1; i++) {
+        if (navs[i] && navs[i].parentNode) {
+          navs[i].parentNode.removeChild(navs[i]);
+        }
+      }
+      if (mainNav.parentNode !== document.body) {
+        document.body.appendChild(mainNav);
+      }
+    } catch (e) { /* صامت */ }
+  }
+
+  /* رفع زر الصعود (↑) فوق الشريط السفلي حتى لا يغطي أيقونة الإعدادات */
+  function fixTopButton() {
+    try {
+      if (!document.body) { return; }
+      var btns = document.querySelectorAll('button, a');
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        if (!b || (b.closest && b.closest('.bnav'))) { continue; }
+        var txt = (b.textContent || '').replace(/\s+/g, '');
+        if (txt === '↑' || txt === '▲') {
+          var cs = window.getComputedStyle ? window.getComputedStyle(b) : null;
+          if (cs && cs.position === 'fixed') {
+            if (b.className.indexOf('x127-topbtn') < 0) {
+              b.className = (b.className ? b.className + ' ' : '') + 'x127-topbtn';
+            }
+            b.style.bottom = '86px';
+            b.style.left = '16px';
+            b.style.zIndex = '950';
+          }
+        }
+      }
+    } catch (e) { /* صامت */ }
+  }
+
   function injectCss() {
     try {
-      if (document.getElementById('x126-style')) { return; }
+      if (document.getElementById('x127-style')) { return; }
       var st = document.createElement('style');
-      st.id = 'x126-style';
+      st.id = 'x127-style';
       st.textContent = '#x116-rail{display:none!important}';
       (document.head || document.documentElement).appendChild(st);
     } catch (e) { /* صامت */ }
@@ -36,7 +74,7 @@
   function syncMeta() {
     try {
       if (typeof APP_META === 'undefined' || !APP_META) { return; }
-      APP_META.ver = '126.0';
+      APP_META.ver = '127.0';
       APP_META.date = '2026-12-05';
       APP_META.lastUpdate = '2026-12-05';
     } catch (e) { /* صامت */ }
@@ -69,9 +107,10 @@
       var n = w.nextNode();
       while (n) {
         var v = n.nodeValue;
-        if (v && (v.indexOf('Xالتعليمية') >= 0 || v.indexOf('X.HAKالتقنية') >= 0)) {
-          var out = v.split('Xالتعليمية').join('X التعليمية');
-          out = out.split('X.HAKالتقنية').join('X.HAK التقنية');
+        if (v) {
+          var out = v
+            .replace(/([A-Za-z])([؀-ۿ])/g, '$1 $2')
+            .replace(/([؀-ۿ])([A-Za-z])/g, '$1 $2');
           if (out !== v) { n.nodeValue = out; }
         }
         n = w.nextNode();
@@ -81,6 +120,8 @@
 
   function tick() {
     syncAuthClass();
+    fixNavMount();
+    fixTopButton();
     syncMeta();
     fixCorps();
     fixSpaces();
@@ -90,8 +131,10 @@
     injectCss();
     tick();
     try {
-      window.addEventListener('hashchange', syncAuthClass);
-      setInterval(tick, 2000);
+      window.addEventListener('hashchange', function () {
+        setTimeout(tick, 50);
+      });
+      setInterval(tick, 1200);
     } catch (e) { /* صامت */ }
   }
 
