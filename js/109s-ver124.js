@@ -1,8 +1,13 @@
-/* 109s-ver124.js - v127.0 "إصلاح طفو الشريط + زر الصعود + النصوص + نسبة التحديث" */
+/* 109s-ver124.js - v128.1 "ثبات الشريط + زر الرجوع التلقائي + تنظيف الأيقونات" */
 (function () {
   'use strict';
-  if (window.__X127_INSTALLED) { return; }
-  window.__X127_INSTALLED = true;
+  if (window.__X128_INSTALLED) { return; }
+  window.__X128_INSTALLED = true;
+
+  var ROOT_ROUTES = {
+    '': 1, '#/': 1, '#/home': 1, '#/subjects': 1,
+    '#/progress': 1, '#/account': 1, '#/settings': 1, '#/auth': 1
+  };
 
   function syncAuthClass() {
     try {
@@ -19,7 +24,7 @@
     } catch (e) { /* صامت */ }
   }
 
-  /* نقل .bnav خارج #app إن وُجد داخله وإزالة التكرار حتى يثبت أسفل الشاشة دائماً */
+  /* نقل .bnav مباشرة تحت document.body حتى لا يلتصق بنهاية #app */
   function fixNavMount() {
     try {
       if (!document.body) { return; }
@@ -37,7 +42,37 @@
     } catch (e) { /* صامت */ }
   }
 
-  /* رفع زر الصعود (↑) فوق الشريط السفلي حتى لا يغطي أيقونة الإعدادات */
+  /* زر رجوع احترافي يظهر تلقائياً في كل صفحة فرعية إذا لم يكن هناك زر رجوع ظاهر */
+  function ensureBackButton() {
+    try {
+      if (!document.body) { return; }
+      var h = (window.location.hash || '').split('?')[0];
+      var isRoot = !!ROOT_ROUTES[h];
+      var existing = document.getElementById('x128-backbtn');
+      var nativeBack = document.querySelector('.x41-back');
+      if (isRoot || (nativeBack && nativeBack.offsetParent !== null)) {
+        if (existing) { existing.style.display = 'none'; }
+        return;
+      }
+      if (!existing) {
+        existing = document.createElement('button');
+        existing.id = 'x128-backbtn';
+        existing.type = 'button';
+        existing.innerHTML = '<span>→</span><span>رجوع</span>';
+        existing.onclick = function () {
+          if (window.history && window.history.length > 1) {
+            window.history.back();
+          } else {
+            window.location.hash = '#/home';
+          }
+        };
+        document.body.appendChild(existing);
+      }
+      existing.style.display = 'inline-flex';
+    } catch (e) { /* صامت */ }
+  }
+
+  /* ضبط زر الصعود ↑ فوق الشريط السفلي */
   function fixTopButton() {
     try {
       if (!document.body) { return; }
@@ -52,9 +87,6 @@
             if (b.className.indexOf('x127-topbtn') < 0) {
               b.className = (b.className ? b.className + ' ' : '') + 'x127-topbtn';
             }
-            b.style.bottom = '86px';
-            b.style.left = '16px';
-            b.style.zIndex = '950';
           }
         }
       }
@@ -63,9 +95,9 @@
 
   function injectCss() {
     try {
-      if (document.getElementById('x127-style')) { return; }
+      if (document.getElementById('x128-style')) { return; }
       var st = document.createElement('style');
-      st.id = 'x127-style';
+      st.id = 'x128-style';
       st.textContent = '#x116-rail{display:none!important}';
       (document.head || document.documentElement).appendChild(st);
     } catch (e) { /* صامت */ }
@@ -74,7 +106,7 @@
   function syncMeta() {
     try {
       if (typeof APP_META === 'undefined' || !APP_META) { return; }
-      APP_META.ver = '127.0';
+      APP_META.ver = '128.1';
       APP_META.date = '2026-12-05';
       APP_META.lastUpdate = '2026-12-05';
     } catch (e) { /* صامت */ }
@@ -109,8 +141,8 @@
         var v = n.nodeValue;
         if (v) {
           var out = v
-            .replace(/([A-Za-z])([؀-ۿ])/g, '$1 $2')
-            .replace(/([؀-ۿ])([A-Za-z])/g, '$1 $2');
+            .replace(/([A-Za-z])([\u0600-\u06FF])/g, '$1 $2')
+            .replace(/([\u0600-\u06FF])([A-Za-z])/g, '$1 $2');
           if (out !== v) { n.nodeValue = out; }
         }
         n = w.nextNode();
@@ -121,6 +153,7 @@
   function tick() {
     syncAuthClass();
     fixNavMount();
+    ensureBackButton();
     fixTopButton();
     syncMeta();
     fixCorps();
@@ -132,9 +165,9 @@
     tick();
     try {
       window.addEventListener('hashchange', function () {
-        setTimeout(tick, 50);
+        setTimeout(tick, 40);
       });
-      setInterval(tick, 1200);
+      setInterval(tick, 1000);
     } catch (e) { /* صامت */ }
   }
 
