@@ -1,54 +1,47 @@
-/* 109s-ver124.js - v125.0 "إعادة التثبيت + أمان الشبكة والإشعارات"
-   هذه الطبقة تُعدَّل في مكانها بطلب المالك (لا ملفات مرقّمة جديدة):
-   1) تثبيت الشريط السفلي: fixed + inset-inline:0 + margin-inline:auto
-      مع max-width:720px — تثبيت متوافق مع الاتجاهين ومتمركز على سطح المكتب.
-   2) إخفاء #x116-rail (طبقة 116): خط زخرفي عالق أعلى الشاشة بلا وظيفة.
-   3) ترتيب النص المختلط عربي/لاتيني بمقاطع <bdi> وماصّ فراغات العقد النصية.
-   4) مزامنة APP_META (الإصدار/آخر تحديث) مع النشر الفعلي 125.0. */
+/* 109s-ver124.js - v126.0 "التصميم العالمي + الاستقرار التام"
+   1) إخفاء شريط التنقل .bnav تلقائياً في شاشة تسجيل الدخول (#/auth)
+   2) إزالة التثبيت المتعارض حتى يعمل الشريط العائم في الهاتف والجانبي في سطح المكتب
+   3) إخفاء #x116-rail الزخرفي العالق أعلى الشاشة
+   4) مزامنة APP_META مع الإصدار 126.0 وتصحيح نص المؤسسة */
 (function () {
   'use strict';
-  if (window.__X124_INSTALLED) { return; }
-  window.__X124_INSTALLED = true;
+  if (window.__X126_INSTALLED) { return; }
+  window.__X126_INSTALLED = true;
 
-  /* 1) ورقة أنماط تُضاف بعد أوراق كل الطبقات السابقة في ترتيب DOM،
-        فتغلبها بنفس القوة (important) وبنفس الخصوصية. */
-  function injectCss() {
+  function syncAuthClass() {
     try {
-      var st = document.createElement('style');
-      st.id = 'x124-style';
-      st.textContent =
-        '.bnav{position:fixed!important;bottom:0!important;inset-inline:0!important;margin-inline:auto!important;max-width:720px!important;z-index:60!important}' +
-        '#x116-rail{display:none!important}';
-      (document.head || document.documentElement).appendChild(st);
-    } catch (e) { /* صامت: لا نكسر الإقلاع أبدًا */ }
-  }
-
-  /* 2) تثبيت مباشر احتياطي على العنصر نفسه (يكرر قيم الورقة، بلا ضرر) */
-  function pinNav() {
-    try {
-      var n = document.querySelector('.bnav');
-      if (!n) { return; }
-      n.style.position = 'fixed';
-      n.style.bottom = '0';
-      n.style.left = '0';
-      n.style.right = '0';
-      n.style.marginLeft = 'auto';
-      n.style.marginRight = 'auto';
+      if (!document.body) { return; }
+      var h = window.location.hash || '';
+      var isAuth = (h.indexOf('#/auth') === 0);
+      if (isAuth) {
+        if (document.body.className.indexOf('is-auth') < 0) {
+          document.body.className = (document.body.className ? document.body.className + ' ' : '') + 'is-auth';
+        }
+      } else {
+        document.body.className = document.body.className.replace(/\bis-auth\b/g, '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+      }
     } catch (e) { /* صامت */ }
   }
 
-  /* 2.ب مزامنة رقم الإصدار في بطاقة الإعدادات مع الإصدار الفعلي المنشور */
+  function injectCss() {
+    try {
+      if (document.getElementById('x126-style')) { return; }
+      var st = document.createElement('style');
+      st.id = 'x126-style';
+      st.textContent = '#x116-rail{display:none!important}';
+      (document.head || document.documentElement).appendChild(st);
+    } catch (e) { /* صامت */ }
+  }
+
   function syncMeta() {
     try {
       if (typeof APP_META === 'undefined' || !APP_META) { return; }
-      APP_META.ver = '125.0';
-      APP_META.date = '2026-12-04';
-      APP_META.lastUpdate = '2026-12-04';
+      APP_META.ver = '126.0';
+      APP_META.date = '2026-12-05';
+      APP_META.lastUpdate = '2026-12-05';
     } catch (e) { /* صامت */ }
   }
 
-  /* 3) إصلاح سطرَي التذييل المؤسسي بمقاطع bdi — يعاد التحقق دوريًا
-        لأن الصفحات تُرسم من جديد عند كل تنقل */
   var CORP_OK = 'منصة <bdi>X</bdi> التعليمية — من <b>مؤسسة <bdi>X.HAK</bdi> التقنية</b> (<bdi>X.HAK Technologies</bdi>)';
   var CORP2_OK = 'تديرها مؤسسة <bdi>X.HAK</bdi> التقنية · جميع الحقوق محفوظة © 2026';
   function fixCorps() {
@@ -69,12 +62,10 @@
     } catch (e) { /* صامت */ }
   }
 
-  /* 4) ماصّ الفراغات المفقودة بين اللاتيني والعربي — يعمل على العقد
-        النصية فقط بلا أي regex عبر وسوم، ولا يلمس شيئًا آخر */
   function fixSpaces() {
     try {
       if (!document.body || !document.createTreeWalker) { return; }
-      var w = document.createTreeWalker(document.body, 4 /* SHOW_TEXT */, null, false);
+      var w = document.createTreeWalker(document.body, 4, null, false);
       var n = w.nextNode();
       while (n) {
         var v = n.nodeValue;
@@ -89,7 +80,7 @@
   }
 
   function tick() {
-    pinNav();
+    syncAuthClass();
     syncMeta();
     fixCorps();
     fixSpaces();
@@ -98,7 +89,10 @@
   function init() {
     injectCss();
     tick();
-    try { setInterval(tick, 2000); } catch (e) { /* صامت */ }
+    try {
+      window.addEventListener('hashchange', syncAuthClass);
+      setInterval(tick, 2000);
+    } catch (e) { /* صامت */ }
   }
 
   if (document.readyState === 'loading') {
