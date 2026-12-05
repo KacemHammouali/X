@@ -930,13 +930,13 @@ html[data-theme="light"] .x41-back{background:rgba(255,255,255,.92);color:#1d5c9
 .xmodal-card:fullscreen h3{max-width:920px;width:100%}
 
 /* ==========================================================================
-   v126.0 — نظام التصميم العالمي الموحّد (مستوحى من Telegram و Instagram)
+   v127.0 — إصلاح طفو الشريط وتداخل زر الصعود وقص الأيقونات ولون نسبة التحديث
    ========================================================================== */
 :root {
   --x-bg-main: #090d12;
   --x-bg-surface: #111822;
   --x-bg-elevated: #182230;
-  --x-bg-glass: rgba(17, 24, 34, 0.86);
+  --x-bg-glass: rgba(17, 24, 34, 0.88);
   --x-border-sub: rgba(255, 255, 255, 0.08);
   --x-border-str: rgba(255, 255, 255, 0.14);
   --x-accent: #2aabee;
@@ -946,11 +946,19 @@ html[data-theme="light"] {
   --x-bg-main: #f8fafc;
   --x-bg-surface: #ffffff;
   --x-bg-elevated: #f1f5f9;
-  --x-bg-glass: rgba(255, 255, 255, 0.90);
+  --x-bg-glass: rgba(255, 255, 255, 0.92);
   --x-border-sub: rgba(15, 23, 42, 0.08);
   --x-border-str: rgba(15, 23, 42, 0.14);
   --x-accent: #0095f6;
   --x-accent-soft: rgba(0, 149, 246, 0.12);
+}
+
+/* منع أي transform/filter على الجذر أو #app حتى لا ينكسر position:fixed للشريط السفلي */
+html, body, #app {
+  transform: none !important;
+  filter: none !important;
+  perspective: none !important;
+  contain: none !important;
 }
 html, body {
   background-color: var(--x-bg-main);
@@ -962,9 +970,12 @@ body.is-auth .bnav {
   opacity: 0 !important;
   pointer-events: none !important;
 }
+
+/* شريط التنقل السفلي — مثبت فعلياً في أسفل الشاشة على الهاتف */
 .bnav {
   position: fixed !important;
   bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
+  top: auto !important;
   inset-inline: 0 !important;
   margin-inline: auto !important;
   left: auto !important;
@@ -983,14 +994,21 @@ body.is-auth .bnav {
   -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
   border: 1px solid var(--x-border-str) !important;
   border-radius: 22px !important;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38) !important;
   z-index: 1000 !important;
 }
 .bnav .bnav-btn {
   flex: 1 1 0;
   height: 46px;
   border-radius: 14px !important;
+  position: relative !important;
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.14s ease !important;
+}
+/* إزالة الخط المزدوج المتوهج أسفل الزر النشط */
+.bnav .bnav-btn::before,
+.bnav .bnav-btn::after {
+  display: none !important;
+  content: none !important;
 }
 .bnav .bnav-btn:active {
   transform: scale(0.92);
@@ -998,10 +1016,26 @@ body.is-auth .bnav {
 .bnav .bnav-btn.bnav-on {
   color: var(--x-accent) !important;
   background: var(--x-accent-soft) !important;
+  border: 1px solid rgba(42, 171, 238, 0.28) !important;
 }
+
+/* رفع زر الصعود (↑) وزر الرجوع فوق الشريط السفلي حتى لا يركبا فوق أيقونة الإعدادات */
+.x41-back,
+.x127-topbtn {
+  position: fixed !important;
+  bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
+  top: auto !important;
+  left: 16px !important;
+  right: auto !important;
+  z-index: 950 !important;
+}
+
+/* مساحة أمان للمحتوى */
 body:not(.is-auth) #app {
-  padding-bottom: 96px;
+  padding-bottom: 100px;
 }
+
+/* شريط جانبي أنيق على سطح المكتب */
 @media (min-width: 900px) {
   body:not(.is-auth) .bnav {
     top: 20px !important;
@@ -1029,7 +1063,28 @@ body:not(.is-auth) #app {
     max-width: 1140px;
     margin-inline: auto;
   }
+  .x41-back,
+  .x127-topbtn {
+    bottom: 24px !important;
+  }
 }
+
+/* إصلاح قص الأيقونات داخل البطاقات */
+svg, .subject-icon svg, .card svg {
+  overflow: visible !important;
+}
+
+/* إصلاح لون نسبة التحديث (62%) داخل النافذة المنبثقة في الوضع الداكن */
+html:not([data-theme="light"]) .xmodal,
+html:not([data-theme="light"]) .xmodal-card,
+html:not([data-theme="light"]) [class*="modal"] {
+  color: #f8fafc !important;
+}
+html:not([data-theme="light"]) .xmodal text,
+html:not([data-theme="light"]) .xmodal svg text {
+  fill: #f8fafc !important;
+}
+
 #toasts, .offline-bar, [class*="offline"], [id*="offline"] {
   z-index: 1100 !important;
 }
