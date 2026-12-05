@@ -930,131 +930,243 @@ html[data-theme="light"] .x41-back{background:rgba(255,255,255,.92);color:#1d5c9
 .xmodal-card:fullscreen h3{max-width:920px;width:100%}
 
 /* ==========================================================================
-   v127.0 — إصلاح طفو الشريط وتداخل زر الصعود وقص الأيقونات ولون نسبة التحديث
+   v128.1 — التصميم العالمي (ثبات Telegram + أناقة Instagram)
    ========================================================================== */
 :root {
-  --x-bg-main: #090d12;
-  --x-bg-surface: #111822;
-  --x-bg-elevated: #182230;
-  --x-bg-glass: rgba(17, 24, 34, 0.88);
+  --x-bg-main: #0e1621;
+  --x-bg-surface: #17212b;
+  --x-bg-elevated: #1e2c3a;
+  --x-bg-glass: rgba(14, 22, 33, 0.94);
   --x-border-sub: rgba(255, 255, 255, 0.08);
-  --x-border-str: rgba(255, 255, 255, 0.14);
+  --x-border-str: rgba(255, 255, 255, 0.12);
   --x-accent: #2aabee;
-  --x-accent-soft: rgba(42, 171, 238, 0.16);
+  --x-accent-deep: #229ed9;
+  --x-accent-soft: rgba(42, 171, 238, 0.14);
 }
 html[data-theme="light"] {
-  --x-bg-main: #f8fafc;
+  --x-bg-main: #fafafa;
   --x-bg-surface: #ffffff;
   --x-bg-elevated: #f1f5f9;
-  --x-bg-glass: rgba(255, 255, 255, 0.92);
+  --x-bg-glass: rgba(255, 255, 255, 0.95);
   --x-border-sub: rgba(15, 23, 42, 0.08);
-  --x-border-str: rgba(15, 23, 42, 0.14);
+  --x-border-str: rgba(15, 23, 42, 0.12);
   --x-accent: #0095f6;
-  --x-accent-soft: rgba(0, 149, 246, 0.12);
+  --x-accent-deep: #0081d6;
+  --x-accent-soft: rgba(0, 149, 246, 0.10);
 }
 
-/* منع أي transform/filter على الجذر أو #app حتى لا ينكسر position:fixed للشريط السفلي */
+/* استخدام overflow-x: clip بدل hidden لأن hidden يكسر position:fixed في Android WebView */
 html, body, #app {
   transform: none !important;
   filter: none !important;
   perspective: none !important;
   contain: none !important;
+  overflow-x: clip !important;
 }
 html, body {
-  background-color: var(--x-bg-main);
-  overflow-x: hidden;
+  background-color: var(--x-bg-main) !important;
   -webkit-tap-highlight-color: transparent;
 }
+body::before {
+  background: radial-gradient(ellipse at 20% 0%, rgba(42, 171, 238, 0.08), transparent 55%) !important;
+}
+
+/* إخفاء شريط التنقل تماماً في شاشة تسجيل الدخول */
 body.is-auth .bnav {
   display: none !important;
   opacity: 0 !important;
   pointer-events: none !important;
 }
 
-/* شريط التنقل السفلي — مثبت فعلياً في أسفل الشاشة على الهاتف */
+/* ==========================================================================
+   تنظيف ألوان الواجهة الرئيسية: ألوان Telegram & Instagram النقية فقط
+   ========================================================================== */
+html:not([data-theme="light"]) .hero,
+html:not([data-theme="light"]) .x17-hero {
+  background: linear-gradient(180deg, #17212b 0%, #111922 100%) !important;
+  border: 1px solid var(--x-border-sub) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25) !important;
+}
+html:not([data-theme="light"]) .hero h1,
+html:not([data-theme="light"]) .x17-hero h1 {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+}
+html[data-theme="light"] .hero h1,
+html[data-theme="light"] .x17-hero h1 {
+  background: none !important;
+  -webkit-text-fill-color: #0f172a !important;
+  color: #0f172a !important;
+}
+html:not([data-theme="light"]) .hero p {
+  color: #94a3b8 !important;
+}
+
+/* توحيد الأزرار الرئيسية بلون Telegram الأزرق النقي (بلا بنفسجي أو أصفر صارخ) */
+.btn-primary {
+  background: linear-gradient(135deg, var(--x-accent) 0%, var(--x-accent-deep) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(42, 171, 238, 0.24) !important;
+}
+
+/* تنظيف شارات المميزات (إزالة الحدود الصفراء) */
+html:not([data-theme="light"]) .hero-stats > *,
+html:not([data-theme="light"]) .hero-cta .btn-ghost,
+html:not([data-theme="light"]) .x17-stats span,
+html:not([data-theme="light"]) .pill,
+html:not([data-theme="light"]) .chip {
+  background: #1e2c3a !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+  color: #e2e8f0 !important;
+}
+
+/* توحيد بطاقات المنصة */
+html:not([data-theme="light"]) .card,
+html:not([data-theme="light"]) .x17-card,
+html:not([data-theme="light"]) .set-card,
+html:not([data-theme="light"]) .subject-card {
+  background: var(--x-bg-surface) !important;
+  border: 1px solid var(--x-border-sub) !important;
+}
+
+/* ==========================================================================
+   شريط التنقل السفلي (.bnav) — مثبت بالكامل أسفل الشاشة مثل Instagram
+   ========================================================================== */
 .bnav {
   position: fixed !important;
-  bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
+  bottom: 0 !important;
   top: auto !important;
-  inset-inline: 0 !important;
-  margin-inline: auto !important;
-  left: auto !important;
-  right: auto !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
   transform: none !important;
-  width: min(92vw, 440px) !important;
-  height: 62px !important;
-  padding: 6px 10px !important;
+  height: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
+  padding: 6px 12px env(safe-area-inset-bottom, 0px) !important;
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
   justify-content: space-around !important;
-  gap: 6px !important;
+  gap: 4px !important;
   background: var(--x-bg-glass) !important;
   backdrop-filter: blur(20px) saturate(180%) !important;
   -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
-  border: 1px solid var(--x-border-str) !important;
-  border-radius: 22px !important;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38) !important;
+  border: 0 !important;
+  border-top: 1px solid var(--x-border-str) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.28) !important;
   z-index: 1000 !important;
 }
 .bnav .bnav-btn {
   flex: 1 1 0;
-  height: 46px;
-  border-radius: 14px !important;
+  height: 46px !important;
+  max-width: 72px;
+  border-radius: 12px !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
   position: relative !important;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.14s ease !important;
+  color: #8b9bb4 !important;
+  transition: color 0.18s ease, background-color 0.18s ease, transform 0.12s ease !important;
 }
-/* إزالة الخط المزدوج المتوهج أسفل الزر النشط */
+/* منع الخطين المزدوجين تماماً */
 .bnav .bnav-btn::before,
 .bnav .bnav-btn::after {
   display: none !important;
   content: none !important;
 }
 .bnav .bnav-btn:active {
-  transform: scale(0.92);
+  transform: scale(0.90);
 }
 .bnav .bnav-btn.bnav-on {
   color: var(--x-accent) !important;
   background: var(--x-accent-soft) !important;
-  border: 1px solid rgba(42, 171, 238, 0.28) !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
-/* رفع زر الصعود (↑) وزر الرجوع فوق الشريط السفلي حتى لا يركبا فوق أيقونة الإعدادات */
-.x41-back,
+/* مساحة أمان أسفل المحتوى حتى لا يختبئ خلف الشريط */
+body:not(.is-auth) #app {
+  padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* ==========================================================================
+   أزرار الصعود (↑) والرجوع (→ رجوع) فوق الشريط بلا أي تداخل
+   ========================================================================== */
 .x127-topbtn {
   position: fixed !important;
-  bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
   top: auto !important;
-  left: 16px !important;
+  left: 14px !important;
   right: auto !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50% !important;
+  background: var(--x-bg-elevated) !important;
+  color: var(--x-accent) !important;
+  border: 1px solid var(--x-border-str) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
   z-index: 950 !important;
 }
-
-/* مساحة أمان للمحتوى */
-body:not(.is-auth) #app {
-  padding-bottom: 100px;
+.x41-back,
+#x128-backbtn {
+  position: fixed !important;
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+  top: auto !important;
+  right: 14px !important;
+  left: auto !important;
+  padding: 8px 14px !important;
+  border-radius: 999px !important;
+  background: var(--x-bg-elevated) !important;
+  color: #f8fafc !important;
+  border: 1px solid var(--x-border-str) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32) !important;
+  z-index: 950 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  cursor: pointer !important;
+}
+html[data-theme="light"] .x41-back,
+html[data-theme="light"] #x128-backbtn,
+html[data-theme="light"] .x127-topbtn {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
 }
 
-/* شريط جانبي أنيق على سطح المكتب */
+/* ==========================================================================
+   سطح المكتب (900px+): شريط جانبي أنيق مثل Instagram Web & Telegram Web
+   ========================================================================== */
 @media (min-width: 900px) {
   body:not(.is-auth) .bnav {
     top: 20px !important;
     bottom: 20px !important;
     inset-inline-start: 20px !important;
     inset-inline-end: auto !important;
-    margin-inline: 0 !important;
-    width: 78px !important;
+    left: auto !important;
+    right: auto !important;
+    width: 76px !important;
     height: auto !important;
     flex-direction: column !important;
     justify-content: flex-start !important;
     gap: 12px !important;
     padding: 18px 10px !important;
+    border: 1px solid var(--x-border-str) !important;
     border-radius: 24px !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35) !important;
   }
   body:not(.is-auth) .bnav .bnav-btn {
     flex: 0 0 auto;
     width: 54px;
-    height: 54px;
+    height: 54px !important;
   }
   body:not(.is-auth) #app {
     padding-inline-start: 116px !important;
@@ -1063,18 +1175,23 @@ body:not(.is-auth) #app {
     max-width: 1140px;
     margin-inline: auto;
   }
+  .x127-topbtn,
   .x41-back,
-  .x127-topbtn {
+  #x128-backbtn {
     bottom: 24px !important;
   }
 }
 
-/* إصلاح قص الأيقونات داخل البطاقات */
-svg, .subject-icon svg, .card svg {
+/* ==========================================================================
+   إصلاح قص الأيقونات وأزرار إدارة الحساب ولون نسبة التحديث
+   ========================================================================== */
+svg, .subject-icon, .subject-icon svg {
   overflow: visible !important;
+  flex-shrink: 0 !important;
 }
-
-/* إصلاح لون نسبة التحديث (62%) داخل النافذة المنبثقة في الوضع الداكن */
+.btn, button {
+  line-height: 1.35;
+}
 html:not([data-theme="light"]) .xmodal,
 html:not([data-theme="light"]) .xmodal-card,
 html:not([data-theme="light"]) [class*="modal"] {
@@ -1084,7 +1201,6 @@ html:not([data-theme="light"]) .xmodal text,
 html:not([data-theme="light"]) .xmodal svg text {
   fill: #f8fafc !important;
 }
-
 #toasts, .offline-bar, [class*="offline"], [id*="offline"] {
   z-index: 1100 !important;
 }
