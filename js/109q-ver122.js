@@ -250,9 +250,7 @@ function x122Tick(){
   try{
     if(!X122Dirty){return}
     X122Dirty=false;
-    x122FixBidi(document.getElementById('app')||document.body);
-    x122ChevSweep();
-    x122UpFix();
+    /* 131: أُوقفت المسحات الثقيلة (إصلاح الاتجاه + رشّة الأسهم + إصلاح الصعود) — كانت تعيد تخطيط آلاف العناصر كل ثانية وتسبّب البطء */
     x122Pill();
     x122Unstick();
   }catch(eB3){}

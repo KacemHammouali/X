@@ -274,9 +274,7 @@ function x123Tick(){
   try{
     if(!X123Dirty){return}
     X123Dirty=false;
-    x123FixBidi(document.getElementById('app')||document.body);
-    x123ChevSweep();
-    x123UpFix();
+    /* 131: أُوقفت المسحات الثقيلة (إصلاح الاتجاه + رشّة الأسهم + إصلاح الصعود) — كانت تعيد تخطيط آلاف العناصر كل ثانية وتسبّب البطء والاختفاء العشوائي للأزرار */
     x123Pill();
     x123Unstick();
   }catch(eB3){}

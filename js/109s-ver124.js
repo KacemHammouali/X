@@ -1,4 +1,4 @@
-/* 109s-ver124.js - v130.0 "الهوية العالمية: شريط إنستغرام أيقونات فقط + أيقونات المواد النظيفة + زر رجوع زجاجي" */
+/* 109s-ver124.js - v131.0 "الهوية العالمية المكتملة: نظام رموز موحّد + إيقاف كل المسح الثقيل" */
 (function () {
   'use strict';
   if (window.__X128_INSTALLED) { return; }
@@ -234,7 +234,7 @@
   function syncMeta() {
     try {
       if (typeof APP_META === 'undefined' || !APP_META) { return; }
-      APP_META.ver = '130.0';
+      APP_META.ver = '131.0';
       APP_META.date = '2026-12-06';
       APP_META.lastUpdate = '2026-12-06';
       if (APP_META.changelog && APP_META.changelog.unshift) {
@@ -299,7 +299,6 @@
     x130FixIcons();
     syncMeta();
     fixCorps();
-    fixSpaces();
   }
 
   function init() {
