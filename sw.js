@@ -1,6 +1,6 @@
-/* منصة X التعليمية — Service Worker — الإصلاح 130.0 — تثبيت الشريط الجانبي وإزالة الوميض: شريط سفلي مثبت متمركز، إخفاء القضيب العلوي العالق، ترتيب نص المؤسسة المختلط، تنبيه إنترنت بعد التأكد لا قبله، إشعارات SendPulse بعد الدخول فقط، وخطوط KaTeX عبر CDN + لمسات إنستغرام للحلقات + صوت فوري مستقر + هوية تيليجرام × إنستغرام + تطبيق حقيقي يعمل بلا إنترنت + فتح فوري + تحديث حي: الشبكة أولًا عند الاتصال — إصلاح حلقة التحديث */
-var VERSION='x-v130.0';
-var CORE=['./','./index.html','./css/site.css','./versions.json','./icon-512.png','./manifest.json','./pdfs.json','./videos.json',
+/* منصة X التعليمية — Service Worker — الإصلاح 130.0 — تثبيت الشريط الجانبي وإزالة الوميض: شريط سفلي مثبت متمركز، إخفاء القضيب العلوي العالق، ترتيب نص المؤسسة المختلط، تنبيه إنترنت بعد التأكد لا قبله، إشعارات SendPulse بعد الدخول فقط، وخطوط KaTeX عبر CDN + لمسات إنستغرام للحلقات + صوت فوري مستقر + هوية تيليجرام × إنستغرام + تطبيق حقيقي يعمل بلا إنترنت + فتح فوري + تحديث حي + 131: كاش مطابق لروابط ?v وخطوط CDN تعمل بلا إنترنت */
+var VERSION='x-v131.0';
+var CORE=['./','./index.html','./css/site.css','./css/site.css?v=131.0','./versions.json','./icon-512.png','./manifest.json','./pdfs.json','./videos.json',
   './js/00-keys.js',
   './js/01-diag.js',
   './js/02-katex.min.js',
@@ -113,6 +113,7 @@ var CORE=['./','./index.html','./css/site.css','./versions.json','./icon-512.png
 './js/109q-ver122.js',
 './js/109r-ver123.js',
 './js/109s-ver124.js',
+'./js/109s-ver124.js?v=131.0',
   './js/109-ver104-meta.js'
 ];
 /* 98: فشل التثبيت (بلا إنترنت) لا يُفعّل العامل الجديد — يبقى العامل القديم يخدم المحتوى المحفوظ */
@@ -145,6 +146,16 @@ self.addEventListener('fetch',function(e){
   var req=e.request;
   if(req.method!=='GET'){return}
   var url=new URL(req.url);
+  /* 131: أصول CDN (خطوط الرياضيات + الخط العربي) تُخزَّن أيضًا — المعادلات والخط صحيحان بلا إنترنت */
+  if(url.origin!==location.origin&&(url.hostname==='fonts.gstatic.com'||url.hostname==='fonts.googleapis.com'||url.hostname==='cdn.jsdelivr.net')){
+    e.respondWith(caches.match(req).then(function(r){
+      return r||fetch(req).then(function(nr){
+        try{if(nr&&(nr.ok||nr.type==='opaque')){var cl=nr.clone();caches.open(VERSION).then(function(c){c.put(req,cl)})}}catch(eC1){}
+        return nr;
+      }).catch(function(){return new Response('',{status:504,statusText:'offline'})});
+    }));
+    return;
+  }
   if(url.pathname.indexOf('versions.json')>=0){
     /* 98: نسخة حية عند الاتصال (وتُحفظ للعمل بلا إنترنت) وسقوط للذاكرة عند انقطاعه */
     e.respondWith(fetch(req.url,{cache:'no-store',credentials:'same-origin'}).then(function(r){
