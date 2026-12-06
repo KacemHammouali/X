@@ -1149,10 +1149,10 @@ html[data-theme="light"] .x127-topbtn {
   body:not(.is-auth) .bnav {
     top: 20px !important;
     bottom: 20px !important;
-    inset-inline-start: 20px !important;
-    inset-inline-end: auto !important;
     left: auto !important;
     right: auto !important;
+    inset-inline-start: 20px !important;
+    inset-inline-end: auto !important;
     width: 76px !important;
     height: auto !important;
     flex-direction: column !important;
@@ -1206,4 +1206,40 @@ html:not([data-theme="light"]) .xmodal svg text {
 }
 .xmodal, .modal {
   z-index: 1200 !important;
+}
+
+/* ==========================================================================
+   130.0 — الهوية العالمية: شريط إنستغرام + أيقونات المواد النظيفة + زر رجوع زجاجي
+   (مرآة ثابتة لقواعد الطبقة 109s — تعمل حتى لو فشل الحقن، وبالأولوية للحقن عند التعادل)
+   ========================================================================== */
+#x119-pill, #x120-pill, #x121-pill, #x122-pill, #x123-pill { display: none !important; }
+.bnav::before, .bnav::after { display: none !important; }
+.bnav { background: #000000 !important; border-top: 1px solid #262626 !important; box-shadow: none !important; }
+html[data-theme="light"] .bnav { background: #ffffff !important; border-top: 1px solid #DBDBDB !important; }
+.bnav .bnav-btn { background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; color: #F5F5F5 !important; }
+html[data-theme="light"] .bnav .bnav-btn { color: #0F1419 !important; }
+.bnav .bnav-btn span { display: none !important; }
+.bnav .bnav-btn svg { stroke-width: 1.9 !important; }
+.bnav .bnav-btn.bnav-on { color: #FFFFFF !important; background: none !important; }
+html[data-theme="light"] .bnav .bnav-btn.bnav-on { color: #0F1419 !important; }
+.bnav .bnav-btn.bnav-on svg { stroke-width: 2.6 !important; }
+.subject-icon svg { width: 34px !important; height: 34px !important; }
+#x128-backbtn {
+  top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
+  right: 12px !important; left: auto !important; bottom: auto !important;
+  width: 42px !important; height: 42px !important; padding: 0 !important;
+  border-radius: 50% !important;
+  background: rgba(14, 22, 33, .72) !important;
+  border: 1px solid rgba(255, 255, 255, .16) !important;
+  color: #FFFFFF !important;
+  align-items: center !important; justify-content: center !important;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .35) !important;
+}
+#x128-backbtn span + span { display: none !important; }
+#x128-backbtn span { font-size: 19px; line-height: 1; }
+html[data-theme="light"] #x128-backbtn {
+  background: rgba(255, 255, 255, .88) !important;
+  color: #0F1419 !important;
+  border-color: rgba(0, 0, 0, .10) !important;
 }
