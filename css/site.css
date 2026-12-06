@@ -1243,3 +1243,73 @@ html[data-theme="light"] #x128-backbtn {
   color: #0F1419 !important;
   border-color: rgba(0, 0, 0, .10) !important;
 }
+
+
+/* ==========================================================================
+   131.0 — الهوية العالمية: نظام رموز موحّد (بنية تيليجرام × شريط إنستغرام × ملمس واتساب)
+   الأولوية بالتحديد (html body) لا بالترتيب — تنهي حرب الحقن القديمة نهائيًا.
+   رسم فقط: لا position ولا transform على .bnav — وصفر مسح DOM في الجافاسكربت.
+   ========================================================================== */
+:root{
+  --x-blue:#2aabee;--x-blue-d:#1c93d2;--x-blue-l:#62bcf5;--x-blue-soft:rgba(42,171,238,.14);
+  --x-green:#25d366;--x-green-d:#1da851;--x-red:#ef5350;--x-amber:#f5a623;--x-violet:#8b6cff;
+  --x-bg:#0e1621;--x-s1:#17212b;--x-s2:#1e2a36;--x-s3:#263441;
+  --x-tx:#f5f7fa;--x-tx2:#aebac7;--x-tx3:#7d8b99;
+  --x-ln:rgba(255,255,255,.08);--x-ln2:rgba(255,255,255,.15);
+  --x-ig:linear-gradient(92deg,#f5a623,#e1306c 46%,#8b6cff);
+  --x-r1:10px;--x-r2:14px;--x-r3:18px;--x-r4:24px;--x-rp:999px;
+  --x-sh1:0 1px 2px rgba(0,0,0,.26);--x-sh2:0 6px 18px rgba(0,0,0,.30);--x-sh3:0 16px 40px rgba(0,0,0,.40);
+  --x-e:cubic-bezier(.2,.8,.2,1);
+}
+html[data-theme="light"]{
+  --x-blue:#1c93d2;--x-blue-d:#1379ae;--x-blue-l:#2aabee;--x-blue-soft:rgba(28,147,210,.11);
+  --x-green:#1da851;--x-green-d:#178641;--x-red:#d84a45;--x-amber:#c98209;
+  --x-bg:#f0f2f5;--x-s1:#ffffff;--x-s2:#f6f8fa;--x-s3:#ebeff3;
+  --x-tx:#0f1720;--x-tx2:#54656f;--x-tx3:#7b8794;
+  --x-ln:rgba(15,23,32,.09);--x-ln2:rgba(15,23,32,.17);
+  --x-sh1:0 1px 2px rgba(15,23,32,.06);--x-sh2:0 4px 14px rgba(15,23,32,.08);--x-sh3:0 12px 30px rgba(15,23,32,.12);
+}
+/* جسر الرموز القديمة نحو النظام الجديد */
+:root{--cyan:var(--x-blue);--cyan-glow:var(--x-blue-l);--blue:var(--x-blue);--bg-0:var(--x-bg);--bg-1:var(--x-s1);--bg-2:var(--x-s2);--text:var(--x-tx);--text-dim:var(--x-tx2);--text-mute:var(--x-tx3);--border:var(--x-ln);--border-strong:var(--x-ln2);--line:var(--x-ln);--success:var(--x-green);--danger:var(--x-red);--warning:var(--x-amber)}
+html body{background:var(--x-bg)!important;color:var(--x-tx)!important;line-height:1.7!important;-webkit-tap-highlight-color:transparent}
+/* الأزرار: أزرق تيليجرام صافٍ — يغلب حقن 114 البنفسجي بالتحديد لا بالترتيب */
+html body .btn,html body button.btn{border-radius:var(--x-r2)!important;font-weight:700!important;border:1px solid var(--x-ln2)!important;background:var(--x-s2)!important;color:var(--x-tx)!important;box-shadow:var(--x-sh1)!important;transition:transform 120ms var(--x-e),background 200ms var(--x-e),box-shadow 200ms var(--x-e)!important}
+html body .btn:active{transform:scale(.972)!important}
+html body .btn-primary,html body .btn.primary{background:var(--x-blue)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 2px 10px rgba(42,171,238,.26)!important}
+html body .btn-primary:hover,html body .btn.primary:hover{background:var(--x-blue-d)!important;filter:none!important}
+html body .btn-success,html body .btn.success{background:var(--x-green)!important;border-color:transparent!important;color:#fff!important}
+html body .btn-ghost,html body .btn.ghost{background:transparent!important;border-color:var(--x-ln)!important;color:var(--x-tx2)!important;box-shadow:none!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--x-blue)!important;outline-offset:2px!important}
+/* البطاقات: سطح هادئ بلا زجاج يكسر الوضع الفاتح */
+html body .glass,html body .glass-strong,html body .card,html body .x17-card,html body .auth-card,html body .stat-card,html body .subject-card,html body .qcard,html body .set-card,html body .info-card,html body .bac-card,html body .x48-sec,html body .x48-qcard,html body .x48-infocard,html body .x30-cycle,html body .x30-hubcard{background:var(--x-s1)!important;border:1px solid var(--x-ln)!important;border-radius:var(--x-r3)!important;box-shadow:var(--x-sh1)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body .glass-strong{background:var(--x-s2)!important}
+html body .hero,html body .x20-hero,html body .lesson-header{background:var(--x-s1)!important;border:1px solid var(--x-ln)!important;border-radius:var(--x-r4)!important;box-shadow:var(--x-sh2)!important}
+html body .hero h1,html body .hero h2,html body .x20-hero h2{color:var(--x-tx)!important;background:none!important;-webkit-text-fill-color:var(--x-tx)!important}
+/* الحقول: وضوح وتركيز أزرق */
+html body .inp,html body .x30-inp,html body input[type="text"],html body input[type="email"],html body input[type="search"],html body input[type="password"],html body input[type="number"],html body select,html body textarea{background:var(--x-s2)!important;border:1px solid var(--x-ln2)!important;border-radius:var(--x-r2)!important;color:var(--x-tx)!important;box-shadow:none!important}
+html body .inp:focus,html body .x30-inp:focus,html body input:focus,html body select:focus,html body textarea:focus{border-color:var(--x-blue)!important;box-shadow:0 0 0 3px var(--x-blue-soft)!important;outline:0!important}
+html body input::placeholder,html body textarea::placeholder{color:var(--x-tx3)!important;opacity:1!important}
+/* الرقائق */
+html body .chip,html body .pill,html body .xpill,html body .x30-chip,html body .x48-pill{border-radius:var(--x-rp)!important;background:var(--x-s2)!important;border:1px solid var(--x-ln)!important;color:var(--x-tx2)!important;font-weight:700!important}
+html body .chip.on,html body .pill.on,html body .xpill.on,html body .x48-pill.on{background:var(--x-blue-soft)!important;border-color:var(--x-blue)!important;color:var(--x-blue)!important}
+/* كتل الدرس: قوانين وأمثلة وتمارين */
+html body .law,html body .lawcard,html body .definition,html body .summary-box,html body .method,html body .note-box,html body .warning-box,html body .example,html body .exer{background:var(--x-s2)!important;border:1px solid var(--x-ln)!important;border-radius:var(--x-r2)!important;box-shadow:none!important;color:var(--x-tx)!important}
+html body .law,html body .lawcard,html body .definition{border-right:3px solid var(--x-blue)!important;background:var(--x-blue-soft)!important}
+html body .note-box,html body .warning-box{border-right:3px solid var(--x-amber)!important}
+html body .exer{border-right:3px solid var(--x-green)!important}
+html body .math-block,html body .mathblock{background:var(--x-s2)!important;border:1px solid var(--x-ln)!important;border-radius:var(--x-r2)!important;color:var(--x-tx)!important}
+/* الاختبار: صح واتساب / خطأ واضح */
+html body .qopt{background:var(--x-s2)!important;border:1.5px solid var(--x-ln)!important;border-radius:var(--x-r2)!important;color:var(--x-tx)!important}
+html body .qopt.correct{border-color:var(--x-green)!important;background:rgba(37,211,102,.12)!important}
+html body .qopt.wrong{border-color:var(--x-red)!important;background:rgba(239,83,80,.12)!important}
+/* النوافذ والتوست */
+html body .xmodal{background:rgba(4,10,18,.66)!important;backdrop-filter:blur(4px)!important;-webkit-backdrop-filter:blur(4px)!important}
+html body .xmodal-card{background:var(--x-s1)!important;border:1px solid var(--x-ln2)!important;border-radius:var(--x-r4)!important;box-shadow:var(--x-sh3)!important;color:var(--x-tx)!important}
+html body #toasts>*,html body .toast{background:var(--x-s1)!important;border:1px solid var(--x-ln2)!important;border-radius:var(--x-r3)!important;box-shadow:var(--x-sh3)!important;color:var(--x-tx)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* الملف الشخصي: حلقة إنستغرام */
+html body .avatar,html body .av-hero,html body .av-pv{background:var(--x-ig)!important}
+/* شريط التمرير بالهوية */
+html body ::-webkit-scrollbar{width:8px;height:8px}
+html body ::-webkit-scrollbar-thumb{background:var(--x-ln2);border-radius:999px}
+html body ::-webkit-scrollbar-thumb:hover{background:var(--x-blue)}
+@media (prefers-reduced-motion:reduce){html body *,html body *::before,html body *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
