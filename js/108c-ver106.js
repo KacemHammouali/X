@@ -155,7 +155,7 @@ window.x106Update=function(){
       };
       x106Stage('جلب الإصدار الجديد…');
       var totalN=list.length+1;
-      var doneN=0,gotBytes=0,estTotal=totalN*22000;
+      var doneN=0,failN=0,gotBytes=0,estTotal=totalN*22000;
       x106Paint(4,'تنزيل الملفات 0 / '+totalN+'…');
       function repaint(){
         try{
@@ -163,24 +163,41 @@ window.x106Update=function(){
           x106Paint(pct,'تنزيل الملفات '+doneN+' / '+totalN+'…');
         }catch(eR1){}
       }
-      function oneFile(u){
-        var g0=0;
+      /* 130: كل ملف يُعاد تجريبه مرة عند فشل تنزيله، والفشل النهائي يُحصى — لم يعد يُكتب «تم التحديث» والملفات ناقصة */
+      function oneTry(u,g0ref){
         return new Promise(function(res){
           try{
+            var g0=g0ref.g;
             var up=x106Fresh(u).then(function(r){
               if(!r||!r.ok){throw new Error('http')}
               return x106Read(r,function(bytes,cl){
-                var add=bytes-g0;g0=bytes;
+                var add=bytes-g0;g0=bytes;g0ref.g=g0;
                 gotBytes+=add;
-                
                 repaint();
               }).then(function(b){return realPut(u,b).then(function(){return 1})});
             }).catch(function(){return 0});
-            Promise.resolve(up).then(function(ok){doneN++;repaint();res(ok||0)});
-          }catch(eO){doneN++;repaint();res(0)}
+            Promise.resolve(up).then(function(ok){res(ok||0)});
+          }catch(eO){res(0)}
         });
       }
-      /* index.html أولًا */
+      function oneFile(u){
+        var g0ref={g:0};
+        return oneTry(u,g0ref).then(function(ok){
+          if(ok){return ok}
+          return new Promise(function(res){
+            setTimeout(function(){
+              g0ref.g=0;
+              oneTry(u,g0ref).then(function(ok2){res(ok2||0)});
+            },500);
+          });
+        }).then(function(ok){
+          doneN++;
+          if(!ok){failN++}
+          repaint();
+          return ok||0;
+        });
+      }
+/* index.html أولًا */
       return oneFile('./index.html').then(function(){
         function batch(start){
           if(start>=list.length){return Promise.resolve()}
@@ -190,6 +207,12 @@ window.x106Update=function(){
         return batch(0);
       });
     }).then(function(){
+      /* 130: لا تُعاد التشغيل إن فشل تنزيل أي ملف — رسالة صادقة ويبقى التطبيق الحالي يعمل */
+      if(failN>0){
+        x106Paint(100,'تعذر تنزيل '+failN+' ملفًا — تحقق من اتصالك ثم أعد المحاولة');
+        setTimeout(function(){try{x106Close()}catch(eCF1){}},3200);
+        return;
+      }
       x106Paint(100,'إعادة التشغيل بالنسخة الجديدة…');
       try{
         if(navigator&&navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){
