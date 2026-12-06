@@ -1,4 +1,4 @@
-/* منصة X التعليمية — Service Worker — الإصلاح 130.0 — تثبيت الشريط الجانبي وإزالة الوميض: شريط سفلي مثبت متمركز، إخفاء القضيب العلوي العالق، ترتيب نص المؤسسة المختلط، تنبيه إنترنت بعد التأكد لا قبله، إشعارات SendPulse بعد الدخول فقط، وخطوط KaTeX عبر CDN + لمسات إنستغرام للحلقات + صوت فوري مستقر + هوية تيليجرام × إنستغرام + تطبيق حقيقي يعمل بلا إنترنت + فتح فوري + تحديث خلفي */
+/* منصة X التعليمية — Service Worker — الإصلاح 130.0 — تثبيت الشريط الجانبي وإزالة الوميض: شريط سفلي مثبت متمركز، إخفاء القضيب العلوي العالق، ترتيب نص المؤسسة المختلط، تنبيه إنترنت بعد التأكد لا قبله، إشعارات SendPulse بعد الدخول فقط، وخطوط KaTeX عبر CDN + لمسات إنستغرام للحلقات + صوت فوري مستقر + هوية تيليجرام × إنستغرام + تطبيق حقيقي يعمل بلا إنترنت + فتح فوري + تحديث حي: الشبكة أولًا عند الاتصال — إصلاح حلقة التحديث */
 var VERSION='x-v130.0';
 var CORE=['./','./index.html','./css/site.css','./versions.json','./icon-512.png','./manifest.json','./pdfs.json','./videos.json',
   './js/00-keys.js',
@@ -154,22 +154,31 @@ self.addEventListener('fetch',function(e){
     return;
   }
   if(req.mode==='navigate'){
-    /* 98: فتح فوري من الذاكرة + تحديث خلفي صامت — وسلسلة إنقاذ ثلاثية عند غياب الكاش ثم صفحة عدم اتصال أنيقة */
-    e.respondWith(caches.match('./index.html').then(function(cached){
-      try{
-        fetch(req.url,{cache:'no-store',credentials:'same-origin'}).then(function(r){
-          if(r&&r.ok){var cl=r.clone();caches.open(VERSION).then(function(c){c.put('./index.html',cl)})}
-        }).catch(function(){});
-      }catch(eBG1){}
-      if(cached){return cached}
-      return caches.match('./').then(function(root){
-        if(root){return root}
-        return fetch(req.url,{cache:'no-store',credentials:'same-origin'}).then(function(r){
-          if(r&&r.ok){var cl=r.clone();caches.open(VERSION).then(function(c){c.put('./index.html',cl)})}
-          return r;
-        }).catch(function(){return x98Offline()});
+    /* 130: إصلاح حلقة «تم التحديث ثم يعود الإصدار القديم» — كان الفتح يخدم صفحة قديمة محفوظة ويحدّثها خلفيًا للمرة التالية فقط.
+       الآن: الصفحة الحية من الشبكة أولًا عند الاتصال (بمهلة 4 ثوان إن بطأت) ثم الذاكرة عند الانقطاع، والذاكرة تُحدَّث بكل فتح ناجح،
+       والعمل بلا إنترنت مكفول بالسقوط إلى الذاكرة وصفحة عدم الاتصال الأنيقة */
+    e.respondWith((function(){
+      var net=fetch(req.url,{cache:'no-store',credentials:'same-origin'}).then(function(r){
+        if(r&&r.ok){var cl=r.clone();caches.open(VERSION).then(function(c){c.put('./index.html',cl)})}
+        return r;
       });
-    }));
+      net.catch(function(){});
+      var to=new Promise(function(res,rej){setTimeout(function(){rej(new Error('nav-timeout'))},4000)});
+      return Promise.race([net,to]).catch(function(){
+        return caches.match('./index.html').then(function(cached){
+          if(cached){return cached}
+          return caches.match('./').then(function(root){
+            if(root){return root}
+            return net.catch(function(){return x98Offline()});
+          });
+        });
+      });
+    })());
+    return;
+  }
+  if(url.search.indexOf('x106=')>=0){
+    /* 130: طلبات مُحدِّث الإصدار ذات الرابط الفريد تُجلب حيّة دائمًا وتتجاوز كل ذاكرة — حتى لا يكتب المحدِّث ملفات قديمة ثم يقول «تم التحديث» */
+    e.respondWith(fetch(req.url,{cache:'no-store',credentials:'same-origin'}));
     return;
   }
   /* 98: الأصول من الذاكرة أولًا ثم الشبكة (وتُحفظ) — ولا خطأ قاسٍ عند انقطاع الاتصال */
