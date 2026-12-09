@@ -19101,7 +19101,7 @@ window.x102t={ver:APP_META.ver,snd:function(){try{return {ctx:(window.x102CtxObj
 
 /* ===== X1-SRC: js/110-fix-v132.js ===== */
 /* منصة X التعليمية — js/110-fix-v132.js
-   الإصدار 132.0 — 2026-12-09 — مؤسسة X.HAK (HAMMOUALI Kacem)
+   الإصدار 133.1 — 2026-12-09 — مؤسسة X.HAK (HAMMOUALI Kacem)
    طبقة الإصلاح الموحّدة: دمج طبقات الإصلاح المتراكمة 108 إلى 109s (21 ملفًا) في ملف واحد
    بنفس الترتيب الأصلي وبنفس السلوك حرفيًا — صفر تغيير في المنطق، ملف واحد بدل 21 طلب
    تُحمَّل بـdefer مع بقية الطبقات — © 2026 مؤسسة X.HAK — جميع الحقوق محفوظة.
@@ -23096,9 +23096,9 @@ boot();
   function syncMeta() {
     try {
       if (typeof APP_META === 'undefined' || !APP_META) { return; }
-      APP_META.ver = '131.0';
-      APP_META.date = '2026-12-06';
-      APP_META.lastUpdate = '2026-12-06';
+      APP_META.ver = '133.1';
+      APP_META.date = '2026-12-09';
+      APP_META.lastUpdate = '2026-12-09';
       if (APP_META.changelog && APP_META.changelog.unshift) {
         var h130 = false;
         for (var ci = 0; ci < APP_META.changelog.length; ci++) {
@@ -23207,7 +23207,7 @@ boot();
     try { if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {}); } } catch (e1) {}
     /* 2) ميزان الشعار: «منصة X التعليمية» — فراغ متساوٍ حول X عبر فئة .x-gem (القاعدة المقفلة) */
     try {
-      var RX = /منصة\s+X\s+التعليمية/;
+      var RX = /منصة\s+X\s*التعليمية/;
       function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
       function x1Brand() {
         var els = document.querySelectorAll('header,footer,h1,h2,h3,h4,[class*="brand"],[class*="logo"],[class*="footer"],[class*="header"],[id*="footer"],[id*="header"]');
