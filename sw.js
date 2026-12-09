@@ -1,9 +1,9 @@
-/* منصة X التعليمية — Service Worker — الإصدار 133.0 «X-1 — الملف الواحد»
+/* منصة X التعليمية — Service Worker — الإصدار 133.1 «X-1 — الملف الواحد»
    6 ملفات فقط في الكاش بدل 111. شبكة أولًا للصفحة. حارس CDN. تثبيت فوري واستلام فوري:
    أي عامل خدمة قديم على أي جهاز يُستبدل تلقائيًا من أول فتح (الشافي العالمي).
    © 2026 مؤسسة X.HAK */
-var VERSION='x-v133.0';
-var CORE=['./','./index.html','./css/x.css','./css/x.css?v=133.0','./js/00-keys.js','./js/x-app.js','./js/x-app.js?v=133.0','./versions.json','./icon-512.png','./manifest.json','./pdfs.json','./videos.json'];
+var VERSION='x-v133.1';
+var CORE=['./','./index.html','./css/x.css','./css/x.css?v=133.0','./js/00-keys.js','./js/x-app.js','./js/x-app.js?v=133.1','./versions.json','./icon-512.png','./manifest.json','./pdfs.json','./videos.json'];
 /* 98: فشل التثبيت (بلا إنترنت) لا يُفعّل العامل الجديد — يبقى العامل القديم يخدم المحتوى المحفوظ */
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(VERSION).then(function(c){return c.addAll(CORE,{cache:'reload'})}).then(function(){return self.skipWaiting()}));
