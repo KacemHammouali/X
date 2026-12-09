@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!--
   ══════════════════════════════════════════════════════════
-منصة X التعليمية — الإصدار 131.0 — الهوية العالمية: نظام رموز موحّد وأداء صامت بلا مسح — بنية الملفات المقسّمة (ملف المفاتيح الخارجية + صبر رمز التحقق)
+منصة X التعليمية — الإصدار 132.0 — الثقل المُباد: defer شامل وطبقة إصلاح موحّدة ورياضيات محلية — بنية الملفات المقسّمة (ملف المفاتيح الخارجية + صبر رمز التحقق)
   © 2026 مؤسسة X.HAK (HAMMOUALI Kacem) — جميع الحقوق محفوظة.
   هذا الملف ومحتواه مملوك لمؤسسة X.HAK. يُمنع نسخه أو
   إعادة نشره أو استغلاله تجاريًا بدون إذن كتابي من المؤسسة.
@@ -20,7 +20,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="منصة X">
 <script src="js/00-keys.js"></script>
-<script src="js/01-diag.js"></script>
+<script defer src="js/01-diag.js"></script>
 <meta name="description" content="منصة X التعليمية الجزائرية للطورين المتوسط والثانوي: دروس وقوانين وملخصات وتمارين وفروض واختبارات وتحديات بكالوريا وملفات PDF وشروحات فيديو — مجانية وتعمل بلا إنترنت.">
 <meta property="og:title" content="منصة X التعليمية للطورين المتوسط والثانوي">
 <meta property="og:description" content="منصة جزائرية مجانية: دروس وقوانين وملخصات وتمارين وفروض واختبارات وتحديات بكالوريا وملفات PDF وشروحات فيديو — للطورين المتوسط والثانوي.">
@@ -38,127 +38,107 @@
 <meta name="twitter:image" content="https://kacemhammouali.github.io/X/icon-512.png">
 <meta name="robots" content="index, follow">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"منصة X التعليمية","alternateName":"Manasa X","inLanguage":"ar","description":"منصة تعليمية جزائرية مجانية للطورين المتوسط والثانوي: دروس وقوانين وملخصات وتمارين وفروض واختبارات وتحديات بكالوريا وملفات PDF وشروحات فيديو"}</script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-<script id="x821-katex-js" src="js/02-katex.min.js"></script>
-<script id="x821-autorender-js" src="js/03-katex-auto.min.js"></script>
+<link rel="stylesheet" href="css/katex.min.css?v=132.0">
+<script defer id="x821-katex-js" src="js/02-katex.min.js"></script>
+<script defer id="x821-autorender-js" src="js/03-katex-auto.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="css/site.css?v=131.0">
+<link rel="stylesheet" href="css/site.css?v=132.0">
 </head>
 <body>
 <div id="readbar"><div id="readfill"></div></div>
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
 <div id="app"></div>
 <div id="toasts" aria-live="polite"></div>
-<script src="js/10-core-v16.js"></script>
-<script src="js/11-accounts.js"></script>
-<script src="js/12-pwa-v16.js"></script>
-<script src="js/13-identity-v17.js"></script>
-<script src="js/14-auth-email-v18.js"></script>
-<script src="js/15-send-v19.js"></script>
-<script src="js/16-blue-v20.js"></script>
-<script src="js/20-math-1.js"></script>
-<script src="js/21-math-2.js"></script>
-<script src="js/22-math-3.js"></script>
-<script src="js/23-math-4.js"></script>
-<script src="js/24-physics.js"></script>
-<script src="js/25-summary.js"></script>
-<script src="js/26-bac.js"></script>
-<script src="js/30-v22.js"></script>
-<script src="js/31-v23.js"></script>
-<script src="js/32-v24.js"></script>
-<script src="js/33-v25.js"></script>
-<script src="js/34-v29.js"></script>
-<script src="js/35-v30.js"></script>
-<script src="js/36-v31.js"></script>
-<script src="js/37-v31d.js"></script>
-<script src="js/38-v32.js"></script>
-<script src="js/39-v33.js"></script>
-<script src="js/40-v34.js"></script>
-<script src="js/41-v35.js"></script>
-<script src="js/42-v36.js"></script>
-<script src="js/43-v37.js"></script>
-<script src="js/44-v38.js"></script>
-<script src="js/45-v39.js"></script>
-<script src="js/50-quiz-bank.js"></script>
-<script src="js/51-ver472.js"></script>
-<script src="js/52-ver48-settings.js"></script>
-<script src="js/53-ver49.js"></script>
-<script src="js/54-ver50-update.js"></script>
-<script src="js/55-ver51-settings.js"></script>
-<script src="js/56-ver53.js"></script>
-<script src="js/57-ver54.js"></script>
-<script src="js/58-ver55.js"></script>
-<script src="js/59-ver56.js"></script>
-<script src="js/60-ver57.js"></script>
-<script src="js/61-ver58.js"></script>
-<script src="js/62-ver59.js"></script>
-<script src="js/63-ver60.js"></script>
-<script src="js/64-ver61.js"></script>
-<script src="js/65-ver62.js"></script>
-<script src="js/66-ver63.js"></script>
-<script src="js/67-ver64.js"></script>
-<script src="js/68-ver65.js"></script>
-<script src="js/69-ver66.js"></script>
-<script src="js/70-ver67.js"></script>
-<script src="js/71-ver68.js"></script>
-<script src="js/72-ver69.js"></script>
-<script src="js/73-ver70.js"></script>
-<script src="js/74-ver71.js"></script>
-<script src="js/75-ver72.js"></script>
-<script src="js/76-ver73.js"></script>
-<script src="js/77-ver74.js"></script>
-<script src="js/78-ver75.js"></script>
-<script src="js/79-ver76.js"></script>
-<script src="js/80-ver77.js"></script>
-<script src="js/81-ver78.js"></script>
-<script src="js/82-ver79.js"></script>
-<script src="js/83-ver80.js"></script>
-<script src="js/84-ver81.js"></script>
-<script src="js/85-ver82.js"></script>
-<script src="js/86-ver82x.js"></script>
-<script src="js/87-ver83.js"></script>
-<script src="js/88-ver85.js"></script>
-<script src="js/89-ver86.js"></script>
-<script src="js/90-ver87.js"></script>
-<script src="js/91-ver88.js"></script>
-<script src="js/92-ver89.js"></script>
-<script src="js/93-ver89x.js"></script>
-<script src="js/94-ver89y.js"></script>
-<script src="js/95-ver90.js"></script>
-<script src="js/96-ver91.js"></script>
-<script src="js/97-ver92.js"></script>
-<script src="js/98-ver93.js"></script>
-<script src="js/99-ver94.js"></script>
-<script src="js/100-ver95.js"></script>
-<script src="js/101-ver96.js"></script>
-<script src="js/102-ver97.js"></script>
-<script src="js/103-ver98.js"></script>
-<script src="js/104-ver99.js"></script>
-<script src="js/105-ver100.js"></script>
-<script src="js/106-ver101.js"></script>
-<script src="js/107-ver102.js"></script>
-<script src="js/108-ver103.js"></script>
-<script src="js/108b-ver105.js"></script>
-<script src="js/108c-ver106.js"></script>
-<script src="js/108d-ver107.js"></script>
-<script src="js/108e-ver108.js"></script>
-<script src="js/108f-ver109.js"></script>
-<script src="js/109f-ver110.js"></script>
-<script src="js/109g-ver111.js"></script>
-<script src="js/109h-ver112.js"></script>
-<script src="js/109i-ver113.js"></script>
-<script src="js/109j-ver114.js"></script>
-<script src="js/109k-ver116.js"></script>
-<script src="js/109l-ver117.js"></script>
-<script src="js/109m-ver118.js"></script>
-<script src="js/109n-ver119.js"></script>
-<script src="js/109o-ver120.js"></script>
-<script src="js/109p-ver121.js"></script>
-<script src="js/109q-ver122.js"></script>
-<script src="js/109r-ver123.js"></script>
-<script src="js/109-ver104-meta.js"></script>
-<script src="js/109s-ver124.js?v=131.0"></script>
+<script defer src="js/10-core-v16.js"></script>
+<script defer src="js/11-accounts.js"></script>
+<script defer src="js/12-pwa-v16.js"></script>
+<script defer src="js/13-identity-v17.js"></script>
+<script defer src="js/14-auth-email-v18.js"></script>
+<script defer src="js/15-send-v19.js"></script>
+<script defer src="js/16-blue-v20.js"></script>
+<script defer src="js/20-math-1.js"></script>
+<script defer src="js/21-math-2.js"></script>
+<script defer src="js/22-math-3.js"></script>
+<script defer src="js/23-math-4.js"></script>
+<script defer src="js/24-physics.js"></script>
+<script defer src="js/25-summary.js"></script>
+<script defer src="js/26-bac.js"></script>
+<script defer src="js/30-v22.js"></script>
+<script defer src="js/31-v23.js"></script>
+<script defer src="js/32-v24.js"></script>
+<script defer src="js/33-v25.js"></script>
+<script defer src="js/34-v29.js"></script>
+<script defer src="js/35-v30.js"></script>
+<script defer src="js/36-v31.js"></script>
+<script defer src="js/37-v31d.js"></script>
+<script defer src="js/38-v32.js"></script>
+<script defer src="js/39-v33.js"></script>
+<script defer src="js/40-v34.js"></script>
+<script defer src="js/41-v35.js"></script>
+<script defer src="js/42-v36.js"></script>
+<script defer src="js/43-v37.js"></script>
+<script defer src="js/44-v38.js"></script>
+<script defer src="js/45-v39.js"></script>
+<script defer src="js/50-quiz-bank.js"></script>
+<script defer src="js/51-ver472.js"></script>
+<script defer src="js/52-ver48-settings.js"></script>
+<script defer src="js/53-ver49.js"></script>
+<script defer src="js/54-ver50-update.js"></script>
+<script defer src="js/55-ver51-settings.js"></script>
+<script defer src="js/56-ver53.js"></script>
+<script defer src="js/57-ver54.js"></script>
+<script defer src="js/58-ver55.js"></script>
+<script defer src="js/59-ver56.js"></script>
+<script defer src="js/60-ver57.js"></script>
+<script defer src="js/61-ver58.js"></script>
+<script defer src="js/62-ver59.js"></script>
+<script defer src="js/63-ver60.js"></script>
+<script defer src="js/64-ver61.js"></script>
+<script defer src="js/65-ver62.js"></script>
+<script defer src="js/66-ver63.js"></script>
+<script defer src="js/67-ver64.js"></script>
+<script defer src="js/68-ver65.js"></script>
+<script defer src="js/69-ver66.js"></script>
+<script defer src="js/70-ver67.js"></script>
+<script defer src="js/71-ver68.js"></script>
+<script defer src="js/72-ver69.js"></script>
+<script defer src="js/73-ver70.js"></script>
+<script defer src="js/74-ver71.js"></script>
+<script defer src="js/75-ver72.js"></script>
+<script defer src="js/76-ver73.js"></script>
+<script defer src="js/77-ver74.js"></script>
+<script defer src="js/78-ver75.js"></script>
+<script defer src="js/79-ver76.js"></script>
+<script defer src="js/80-ver77.js"></script>
+<script defer src="js/81-ver78.js"></script>
+<script defer src="js/82-ver79.js"></script>
+<script defer src="js/83-ver80.js"></script>
+<script defer src="js/84-ver81.js"></script>
+<script defer src="js/85-ver82.js"></script>
+<script defer src="js/86-ver82x.js"></script>
+<script defer src="js/87-ver83.js"></script>
+<script defer src="js/88-ver85.js"></script>
+<script defer src="js/89-ver86.js"></script>
+<script defer src="js/90-ver87.js"></script>
+<script defer src="js/91-ver88.js"></script>
+<script defer src="js/92-ver89.js"></script>
+<script defer src="js/93-ver89x.js"></script>
+<script defer src="js/94-ver89y.js"></script>
+<script defer src="js/95-ver90.js"></script>
+<script defer src="js/96-ver91.js"></script>
+<script defer src="js/97-ver92.js"></script>
+<script defer src="js/98-ver93.js"></script>
+<script defer src="js/99-ver94.js"></script>
+<script defer src="js/100-ver95.js"></script>
+<script defer src="js/101-ver96.js"></script>
+<script defer src="js/102-ver97.js"></script>
+<script defer src="js/103-ver98.js"></script>
+<script defer src="js/104-ver99.js"></script>
+<script defer src="js/105-ver100.js"></script>
+<script defer src="js/106-ver101.js"></script>
+<script defer src="js/107-ver102.js"></script>
+<script defer src="js/110-fix-v132.js?v=132.0"></script>
 </body>
 </html>
