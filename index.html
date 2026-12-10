@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!--
   ══════════════════════════════════════════════════════════
-منصة X التعليمية — الإصدار 133.1 «X-1 — الملف الواحد»: كل المنصة في ملف واحد + الشافي العالمي للتحديث + الهوية المقفلة — بنية الملفات المقسّمة (ملف المفاتيح الخارجية + صبر رمز التحقق)
+منصة X التعليمية — الإصدار 133.3 «X-1 — الملف الواحد»: كل المنصة في ملف واحد + الشافي العالمي للتحديث + الهوية المقفلة — بنية الملفات المقسّمة (ملف المفاتيح الخارجية + صبر رمز التحقق)
   © 2026 مؤسسة X.HAK (HAMMOUALI Kacem) — جميع الحقوق محفوظة.
   هذا الملف ومحتواه مملوك لمؤسسة X.HAK. يُمنع نسخه أو
   إعادة نشره أو استغلاله تجاريًا بدون إذن كتابي من المؤسسة.
@@ -24,20 +24,23 @@
 /* الشافي العالمي للتحديث — X-1: يمسح النسخة القديمة من جهاز المستخدم تلقائيًا ويستبدلها بلا تدخل، بحارس جلسة ضد التكرار */
 (function(){
   try{
-    var MY='133.1';
-    var KEY='x1heal1331';
+    var MY='133.3';
+    var KEY='x1heal1332';
     var st=null; try{st=sessionStorage.getItem(KEY)}catch(e){}
     if(st===MY){return}
     if(!window.fetch||!window.caches){return}
     fetch('versions.json?xheal='+MY,{cache:'no-store',credentials:'same-origin'}).then(function(r){return r&&r.ok?r.json():null}).then(function(v){
       if(!v||!v.ver){return}
       try{sessionStorage.setItem(KEY,MY)}catch(e){}
-      if(v.ver===MY){return}
-      var ps=[];
-      try{ps.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}))}catch(e1){}
-      if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){try{ps.push(navigator.serviceWorker.getRegistrations().then(function(rs){for(var i=0;i<rs.length;i++){try{rs[i].unregister()}catch(e2){}}}))}catch(e3){}}
-      Promise.all(ps.map(function(x){try{return x.catch(function(){})}catch(e4){return null}})).then(function(){
-        try{location.replace(location.pathname)}catch(e5){location.reload()}
+      return caches.keys().then(function(ks){
+        var bad=(v.ver!==MY)||(ks.indexOf('x-v'+MY)<0);
+        if(!bad){return}
+        var ps=[];
+        for(var i=0;i<ks.length;i++){try{ps.push(caches.delete(ks[i]))}catch(e1){}}
+        if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){try{ps.push(navigator.serviceWorker.getRegistrations().then(function(rs){for(var j=0;j<rs.length;j++){try{rs[j].unregister()}catch(e2){}}}))}catch(e3){}}
+        return Promise.all(ps.map(function(x){try{return x.catch(function(){})}catch(e4){return null}})).then(function(){
+          try{location.replace(location.pathname)}catch(e5){location.reload()}
+        });
       });
     }).catch(function(){})
   }catch(e){}
@@ -72,6 +75,6 @@
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
 <div id="app"></div>
 <div id="toasts" aria-live="polite"></div>
-<script defer src="js/x-app.js?v=133.1"></script>
+<script defer src="js/x-app.js?v=133.3"></script>
 </body>
 </html>

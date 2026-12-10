@@ -1,15 +1,31 @@
-/* منصة X التعليمية — Service Worker — الإصدار 133.1 «X-1 — الملف الواحد»
+/* منصة X التعليمية — Service Worker — الإصدار 133.3 «X-1 — التحصين»
    6 ملفات فقط في الكاش بدل 111. شبكة أولًا للصفحة. حارس CDN. تثبيت فوري واستلام فوري:
    أي عامل خدمة قديم على أي جهاز يُستبدل تلقائيًا من أول فتح (الشافي العالمي).
    © 2026 مؤسسة X.HAK */
-var VERSION='x-v133.1';
-var CORE=['./','./index.html','./css/x.css','./css/x.css?v=133.0','./js/00-keys.js','./js/x-app.js','./js/x-app.js?v=133.1','./versions.json','./icon-512.png','./manifest.json','./pdfs.json','./videos.json'];
-/* 98: فشل التثبيت (بلا إنترنت) لا يُفعّل العامل الجديد — يبقى العامل القديم يخدم المحتوى المحفوظ */
+var VERSION='x-v133.3';
+var CORE=['./','./index.html','./versions.json','./manifest.json','./icon-512.png','./css/x.css','./css/x.css?v=133.0','./js/00-keys.js'];
+/* 133.3: الملفات الكبيرة تُحفظ بعد التفعيل في الخلفية بمحاولات متكررة — فشل شبكة أثناءها لا يعطل شيئًا */
+var EXTRA=['./js/x-app.js','./js/x-app.js?v=133.3','./js/02-katex.min.js','./js/03-katex-auto.min.js'];
+/* 133.3: تثبيت لا يمكن أن يفشل — الملفات الحرجة الصغيرة فقط قبل التفعيل (3 محاولات لكل ملف)،
+   فلا يبقى عامل خدمة قديم عالقًا لأن فشل تنزيل ملف كبير أبدًا. والملفات الكبيرة تُكمل في الخلفية بعد التفعيل. */
+function x132PutOne(c,u,tries){
+  return fetch(u,{cache:'reload',credentials:'same-origin'}).then(function(r){
+    if(r&&r.ok){return c.put(u,r).then(function(){return true})}
+    return false;
+  }).catch(function(){
+    if(tries>0){return new Promise(function(res){setTimeout(function(){res(0)},900)}).then(function(){return x132PutOne(c,u,tries-1)})}
+    return false;
+  });
+}
+function x132PutAll(c,list,tries){
+  var i=0;
+  function step(){if(i>=list.length){return Promise.resolve(true)}var u=list[i++];return x132PutOne(c,u,tries).then(function(){return step()})}
+  return step();
+}
 self.addEventListener('install',function(e){
-  e.waitUntil(caches.open(VERSION).then(function(c){return c.addAll(CORE,{cache:'reload'})}).then(function(){return self.skipWaiting()}));
+  e.waitUntil(caches.open(VERSION).then(function(c){return x132PutAll(c,CORE,3)}).then(function(){return self.skipWaiting()}));
 });
-/* 98: لا يُحذف كاش الإصدار القديم إلا إذا اكتمل كاش الجديدة فعلاً — فلا ينكسر العمل بلا إنترنت أبدًا */
-/* 122.1: الكاش القديم لا يُحذف إلا الإصدار الأقدم منه مباشرة — الصفحة المفتوحة أثناء التحديث لا تفقد ملفاتها أبدًا، وفشل التثبيت يترك كل شيء كما هو */
+/* 133.3: نفس التفعيل الآمن (كاش الإصدار الأقدم يبقى حتى يكتمل الجديد) + إكمال حفظ الملفات الكبيرة في الخلفية */
 self.addEventListener('activate',function(e){
   e.waitUntil(caches.keys().then(function(ks){
     var keep={};keep[VERSION]=1;
@@ -20,8 +36,9 @@ self.addEventListener('activate',function(e){
     }
     if(prev){keep[prev]=1}
     return Promise.all(ks.map(function(k){if(!keep[k]){return caches.delete(k)}}));
-  }).then(function(){return self.clients.claim()}));
+  }).then(function(){return caches.open(VERSION)}).then(function(c){return x132PutAll(c,EXTRA,3)}).then(function(){return self.clients.claim()}));
 });
+
 self.addEventListener('message',function(e){
   if(e.data==='skipWaiting'||(e.data&&e.data.action==='skipWaiting')){self.skipWaiting()}
 });
