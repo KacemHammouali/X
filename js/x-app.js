@@ -1,5 +1,5 @@
 /* منصة X التعليمية — js/x-app.js — الملف الواحد
-   الإصدار 133.3 «X-1» — 2026-12-10 — مؤسسة X.HAK (HAMMOUALI Kacem)
+   الإصدار 133.4 «X-1» — 2026-12-10 — مؤسسة X.HAK (HAMMOUALI Kacem)
    كل سكربتات المنصة في ملف واحد بترتيبها الأصلي حرفيًا — صفر تغيير في المنطق
    المفاتيح 00-keys.js تبقى ملفًا منفصلًا مقدسًا يُحمَّل أولًا (قاعدة ذهبية)
    KaTeX يُحمَّل من ملفيه المستقلين قبل هذا الملف (وسما defer في index.html)
@@ -7759,9 +7759,11 @@ function x35GenLine(){
 var __x39Render=render;
 render=function(){
   try{__x39Render()}catch(e){
+    /* 133.4 — التشخيص من الجهاز نفسه: أصل الخطأ يظهر في البطاقة وفي شريط التقرير القابل للنسخ */
+    try{__xDiag('خطأ العرض: '+String(e&&e.message||e)+' | '+(function(){try{return (String((e&&e.stack)||'').split('\n')[1]||'').trim().slice(0,160)}catch(_e9){return ''}})())}catch(e9){}
     try{
       var app=document.getElementById('app');
-      if(app){app.innerHTML='<div class="fade-in x17-card" style="max-width:480px;margin:24px auto"><h3>⚠️ حدث خطأ غير متوقع</h3><p class="x17-empty">لا شيء ضاع — كل بياناتك محفوظة على جهازك. اضغط الزر للمتابعة.</p><button class="btn btn-primary" onclick="navigate(\'home\')">العودة للرئيسية</button></div>'}
+      if(app){app.innerHTML='<div class="fade-in x17-card" style="max-width:480px;margin:24px auto"><h3>⚠️ حدث خطأ غير متوقع</h3><p class="x17-empty">لا شيء ضاع — كل بياناتك محفوظة على جهازك. اضغط الزر للمتابعة.</p><p style="font-size:11px;opacity:.75;direction:ltr;text-align:left;word-break:break-all;margin:6px 0">X133.4: '+String(e&&e.message||e).slice(0,220)+'</p><button class="btn btn-primary" onclick="navigate(\'home\')">العودة للرئيسية</button></div>'}
     }catch(e2){}
   }
 };
@@ -19101,13 +19103,13 @@ window.x102t={ver:APP_META.ver,snd:function(){try{return {ctx:(window.x102CtxObj
 
 /* ===== X1-SRC: js/110-fix-v132.js ===== */
 /* منصة X التعليمية — js/110-fix-v132.js
-   الإصدار 133.3 — 2026-12-10 — مؤسسة X.HAK (HAMMOUALI Kacem)
+   الإصدار 133.4 — 2026-12-10 — مؤسسة X.HAK (HAMMOUALI Kacem)
    طبقة الإصلاح الموحّدة: دمج طبقات الإصلاح المتراكمة 108 إلى 109s (21 ملفًا) في ملف واحد
    بنفس الترتيب الأصلي وبنفس السلوك حرفيًا — صفر تغيير في المنطق، ملف واحد بدل 21 طلب
    تُحمَّل بـdefer مع بقية الطبقات — © 2026 مؤسسة X.HAK — جميع الحقوق محفوظة.
    ================================================================ */
-/* 133.3 — حارس رقم الإصدار: أي كتابة قديمة للإصدار لا تنزل بالرقم أبدًا */
-try { window.x1vn = window.x1vn || function (s) { var p = String(s || '0').split('.'); var n = 0, i; for (i = 0; i < p.length && i < 4; i++) { n = n * 1000 + (parseInt(p[i], 10) || 0); } return n; }; window.X1FLOOR = window.X1FLOOR || '133.3'; } catch (eV0) {}
+/* 133.4 — حارس رقم الإصدار: أي كتابة قديمة للإصدار لا تنزل بالرقم أبدًا */
+try { window.x1vn = window.x1vn || function (s) { var p = String(s || '0').split('.'); var n = 0, i; for (i = 0; i < p.length && i < 4; i++) { n = n * 1000 + (parseInt(p[i], 10) || 0); } return n; }; window.X1FLOOR = window.X1FLOOR || '133.4'; } catch (eV0) {}
 
 /* ===== 1/21 — المصدر: js/108-ver103.js (كما هو حرفيًا) ===== */
 try{
@@ -23098,7 +23100,7 @@ boot();
   function syncMeta() {
     try {
       if (typeof APP_META === 'undefined' || !APP_META) { return; }
-      APP_META.ver = '133.3';
+      APP_META.ver = '133.4';
       APP_META.date = '2026-12-10';
       APP_META.lastUpdate = '2026-12-10';
       if (APP_META.changelog && APP_META.changelog.unshift) {
@@ -23231,5 +23233,5 @@ boot();
   });
 })();
 
-/* 133.3 — الكلمة الأخيرة: رقم الإصدار المنشور يُقر 133.3 بعد كل شيء */
-try { APP_META.ver = '133.3'; APP_META.date = '2026-12-10'; APP_META.lastUpdate = '2026-12-10'; } catch (eVF) {}
+/* 133.4 — الكلمة الأخيرة: رقم الإصدار المنشور يُقر 133.4 بعد كل شيء */
+try { APP_META.ver = '133.4'; APP_META.date = '2026-12-10'; APP_META.lastUpdate = '2026-12-10'; } catch (eVF) {}
