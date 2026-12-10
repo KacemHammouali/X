@@ -1,5 +1,5 @@
 /* منصة X التعليمية — js/x-app.js — الملف الواحد
-   الإصدار 133.4 «X-1» — 2026-12-10 — مؤسسة X.HAK (HAMMOUALI Kacem)
+   الإصدار 133.5 «X-1» — 2026-12-10 — مؤسسة X.HAK (HAMMOUALI Kacem)
    كل سكربتات المنصة في ملف واحد بترتيبها الأصلي حرفيًا — صفر تغيير في المنطق
    المفاتيح 00-keys.js تبقى ملفًا منفصلًا مقدسًا يُحمَّل أولًا (قاعدة ذهبية)
    KaTeX يُحمَّل من ملفيه المستقلين قبل هذا الملف (وسما defer في index.html)
@@ -54,7 +54,7 @@ var STATE={
   fx:stGet('n12_fx',true),
   theme:stGet('n14_theme','dark')
 };
-function saveState(){stSet('n12_done',STATE.done);stSet('n12_saved',STATE.saved);stSet('n12_quiz',STATE.quiz);stSet('n12_fx',STATE.fx)}
+function saveState5Base(){stSet('n12_done',STATE.done);stSet('n12_saved',STATE.saved);stSet('n12_quiz',STATE.quiz);stSet('n12_fx',STATE.fx)}
 
 /* ---------------- 1. بنك المحتوى (يُملأ في أجزاء لاحقة) ---------------- */
 var CH_MATH=[],CH_PHYS=[];
@@ -146,13 +146,13 @@ function secsHTML(list){return list.map(secHTML).join('')}
 
 /* ---------------- 5. التنقل (hash) ---------------- */
 var ROUTE={page:'home',subject:null,chapter:null};
-function parseHash(){
+function parseHash5Legacy(){
   var h=location.hash.replace(/^#\/?/,'');var p=h.split('/').filter(Boolean);
   ROUTE={page:'home',subject:null,chapter:null};
   if(p.length){ROUTE.page=p[0];if(p[1])ROUTE.subject=p[1];if(p[2])ROUTE.chapter=p[2]}
   if(ROUTE.page==='lesson'||ROUTE.page==='quiz'){if(!ROUTE.subject||!findChapter(ROUTE.subject,ROUTE.chapter||'')){ROUTE.page='home'}}
 }
-function navigate(page,subject,chapter){
+function navigate5Base(page,subject,chapter){
   var h='#/'+page+(subject?'/'+subject:'')+(chapter?'/'+chapter:'');
   if(location.hash===h){render()}else{location.hash=h}
 }
@@ -343,7 +343,7 @@ function bacHTML(cid){
    (B.s||[]).map(function(st){return '<li>'+st+'</li>'}).join('')+
    '</ol></details></div>';
 }
-function renderLesson(sid,cid){
+function renderLesson5Base(sid,cid){
   var c=findChapter(sid,cid);if(!c)return '<div class="lesson-view">الدرس غير موجود</div>';
   var pos=chapterPos(sid,cid);var L=CURR[sid].chapters;
   var prev=pos>0?L[pos-1]:null;var next=pos<L.length-1?L[pos+1]:null;
@@ -420,7 +420,7 @@ function renderQuiz(sid,cid){
    (QZ.answered?'<div style="margin-top:16px"><button class="btn btn-primary" onclick="nextQuiz(\''+sid+'\',\''+cid+'\')">'+(QZ.i===bank.qs.length-1?'🏁 عرض النتيجة':'التالي ◀')+'</button></div>':'')+
    '</div></div>';
 }
-function answerQuiz(idx){
+function answerQuiz5Base(idx){
   if(!QZ||QZ.answered)return;QZ.answered=true;
   var bank=QUIZZES[QZ.cid.split('/')[1]];
   var q=bank.qs[QZ.i];
@@ -455,7 +455,7 @@ function toast(msg,cls){
     t.style.opacity='0';setTimeout(function(){t.remove()},320)
   },2200);
 }
-function confetti(){
+function confetti5Base(){
   if(!STATE.fx)return;
   var cols=['#6ab3f3','#6f8fc0','#e0975f','#5ec26a'];
   for(var i=0;i<26;i++){
@@ -468,7 +468,7 @@ function confetti(){
     setTimeout(function(el){return function(){el.remove()}}(c),dur+100);
   }
 }
-function markDone(sid,cid){
+function markDone5Base(sid,cid){
   if(STATE.done[cid]){delete STATE.done[cid];toast('أُلغي تعيين الدرس كمكتمل')}
   else{STATE.done[cid]=Date.now();toast('🎉 أحسنت! سُجّل إنجاز المحور','success');confetti()}
   saveState();render();
@@ -583,7 +583,7 @@ function boot(){
 }
 /* boot() تُستدعى في نهاية الملف بعد تحميل كل بيانات المحتوى */
 /* التقط نسخ المحرك هنا قبل أن ترفع طبقة 15 تعريفاتها وتحل محلها (إصلاح رفع الدوال داخل نفس الكتلة) */
-var saveState14=saveState,renderLesson14=renderLesson,markDone14=markDone,confetti14=confetti,answerQuiz14=answerQuiz;
+var saveState14=saveState5Base,renderLesson14=renderLesson5Base,markDone14=markDone5Base,confetti14=confetti5Base,answerQuiz14=answerQuiz5Base;
 
 /* ===== X1-SRC: js/11-accounts.js ===== */
 /* ============================================================
@@ -1131,7 +1131,7 @@ function xPill(group,cur,val,txt){
   return '<button class="xpill'+(cur===val?' on':'')+'" onclick="setX(\''+group+'\',\''+val+'\')">'+txt+'</button>';
 }
 function xSect(title,inner){return '<div class="set-card glass-strong"><h3>'+title+'</h3>'+inner+'</div>'}
-function renderSettingsPage(){
+function renderSettingsPage12Base(){
   var h='<div class="fade-in set-wrap"><h2 class="sec15">⚙️ الإعدادات</h2>';
   h+=xSect('🎨 المظهر',
    '<div class="set-line"><span>الوضع</span><div class="pills">'+xPill('theme',XCFG.theme,'dark','🌙 داكن')+xPill('theme',XCFG.theme,'light','☀️ فاتح')+xPill('theme',XCFG.theme,'auto','🌗 تلقائي (حسب الجهاز)')+'</div></div>'+
@@ -1188,7 +1188,7 @@ function setSoundEvent(){setX('sound',!XCFG.sound)}
 
 /* ---------------- 15.13 التحديثات ---------------- */
 var XUPD={checked:false,newer:null};
-function checkUpdate(){
+function checkUpdate12Base(){
   if(!APP_META.updateURL){toast('ℹ️ فحص التحديثات يحتاج استضافة المنصة على عنوان رسمي وتعبئة رابط versions.json — راجع دليل الإعداد. نسختك الحالية: '+APP_META.ver);return}
   fetch(APP_META.updateURL,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
     XUPD.checked=true;
@@ -1206,7 +1206,7 @@ function updBanner(){
    '<button class="btn btn-primary" onclick="applyUpdate()">تحديث الآن</button>'+
    (j.force?'':'<button class="btn" onclick="XUPD.newer=null;render()">لاحقًا</button>')+'</div></div>';
 }
-function applyUpdate(){
+function applyUpdate12Base(){
   if(!APP_META.updateURL){toast('ℹ️ يتطلب الاستضافة أولًا');return}
   if(typeof location!=='undefined'&&location.reload)location.reload();
 }
@@ -1316,7 +1316,7 @@ function xShowDoc(which){
 }
 
 /* ---------------- 15.16 محرك v15: التوجيه والعرض والإقلاع ---------------- */
-function parseHash(){
+function parseHash15Impl(){
   var h=location.hash.replace(/^#\/?/,'');var p=h.split('/').filter(Boolean);
   ROUTE={page:'home',subject:null,chapter:null};
   var known=['home','subject','lesson','quiz','dash','profile','settings','admin','auth'];
@@ -1350,7 +1350,7 @@ function render(){
   typesetApp();
   try{kpSync()}catch(e){}
 }
-function boot(){
+function boot15Impl(){
   sbInit();loadXCFG();
   applyTheme();initReadbar();applyXCFG();
   if(!location.hash)location.hash='#/home';
@@ -1364,7 +1364,7 @@ function boot(){
   try{window.matchMedia('(prefers-color-scheme: light)').addEventListener('change',function(){if(XCFG.theme==='auto')applyXCFG()})}catch(e){}
 }
 /* التقط نسخ طبقة 15 هنا قبل أن ترفع طبقة 16 تعريفاتها وتحل محلها (إصلاح رفع الدوال داخل نفس الكتلة) */
-var parseHash15=parseHash,navigate15=navigate,renderSettingsPage15=renderSettingsPage,checkUpdate15=checkUpdate,applyUpdate15=applyUpdate,boot15=boot;
+var parseHash15=parseHash15Impl,navigate15=navigate5Base,renderSettingsPage15=renderSettingsPage12Base,checkUpdate15=checkUpdate12Base,applyUpdate15=applyUpdate12Base,boot15=boot15Impl;
 
 /* ===== X1-SRC: js/12-pwa-v16.js ===== */
 'use strict';
@@ -1392,7 +1392,7 @@ function xRebuildTerms(){
 
 /* ---- 16.2 إصلاح التنقل: مسار قسري يُستهلك مرة واحدة — يعمل حتى لو تجاهلت البيئة روابط # ---- */
 var XFORCE=null;
-function parseHash(){
+function parseHash16Wrap(){
   if(XFORCE){
     ROUTE={page:XFORCE.page,subject:XFORCE.subject,chapter:XFORCE.chapter};
     var KNOWN16=['home','subject','lesson','quiz','dash','profile','settings','admin','auth'];
@@ -1403,7 +1403,7 @@ function parseHash(){
   }
   return parseHash15();
 }
-function navigate(page,subject,chapter){
+function navigate16Wrap(page,subject,chapter){
   var want={page:page,subject:subject||null,chapter:chapter||null};
   if((want.page==='lesson'||want.page==='quiz')&&!findChapter(want.subject||'',want.chapter||'')){want={page:'home',subject:null,chapter:null}}
   XFORCE=want;
@@ -1536,7 +1536,7 @@ window.addEventListener('appinstalled',function(){
 }catch(e){}
 
 /* ---- 16.7 صفحة الإعدادات: قسم التطبيق ---- */
-function renderSettingsPage(){
+function renderSettingsPage16Wrap(){
   var h=renderSettingsPage15();
   try{
     var i=h.lastIndexOf('</div>');
@@ -1560,14 +1560,14 @@ function applyUpdate(){
 }
 
 /* ---- 16.9 الإقلاع ---- */
-function boot(){
+function boot16Wrap(){
   xRebuildTerms();
   boot15();
   xBuildManifest();
   xRegisterSW();
 }
 /* التقط نسخ طبقة 16 هنا قبل أن ترفع طبقة 17 تعريفاتها وتحل محلها (إصلاح رفع الدوال داخل نفس الكتلة) */
-var parseHash16=parseHash,navigate16=navigate,renderSettingsPage16=renderSettingsPage,boot16=boot;
+var parseHash16=parseHash16Wrap,navigate16=navigate16Wrap,renderSettingsPage16=renderSettingsPage16Wrap,boot16=boot16Wrap;
 
 /* ===== X1-SRC: js/13-identity-v17.js ===== */
 /* ================================================================
@@ -1805,12 +1805,12 @@ function x17Migrate(){
 }
 
 /* ---- 17.11 الإقلاع ---- */
-function boot(){
+function boot17Wrap(){
   boot16();
   x17Migrate();
 }
 /* التقط نسخة طبقة 17 هنا قبل أن ترفع طبقة 18 تعريفاتها (إصلاح رفع الدوال داخل نفس الكتلة) */
-var boot17=boot;
+var boot17=boot17Wrap;
 
 /* ===== X1-SRC: js/14-auth-email-v18.js ===== */
 'use strict';
@@ -7759,11 +7759,11 @@ function x35GenLine(){
 var __x39Render=render;
 render=function(){
   try{__x39Render()}catch(e){
-    /* 133.4 — التشخيص من الجهاز نفسه: أصل الخطأ يظهر في البطاقة وفي شريط التقرير القابل للنسخ */
+    /* 133.5 — التشخيص من الجهاز نفسه: أصل الخطأ يظهر في البطاقة وفي شريط التقرير القابل للنسخ */
     try{__xDiag('خطأ العرض: '+String(e&&e.message||e)+' | '+(function(){try{return (String((e&&e.stack)||'').split('\n')[1]||'').trim().slice(0,160)}catch(_e9){return ''}})())}catch(e9){}
     try{
       var app=document.getElementById('app');
-      if(app){app.innerHTML='<div class="fade-in x17-card" style="max-width:480px;margin:24px auto"><h3>⚠️ حدث خطأ غير متوقع</h3><p class="x17-empty">لا شيء ضاع — كل بياناتك محفوظة على جهازك. اضغط الزر للمتابعة.</p><p style="font-size:11px;opacity:.75;direction:ltr;text-align:left;word-break:break-all;margin:6px 0">X133.4: '+String(e&&e.message||e).slice(0,220)+'</p><button class="btn btn-primary" onclick="navigate(\'home\')">العودة للرئيسية</button></div>'}
+      if(app){app.innerHTML='<div class="fade-in x17-card" style="max-width:480px;margin:24px auto"><h3>⚠️ حدث خطأ غير متوقع</h3><p class="x17-empty">لا شيء ضاع — كل بياناتك محفوظة على جهازك. اضغط الزر للمتابعة.</p><p style="font-size:11px;opacity:.75;direction:ltr;text-align:left;word-break:break-all;margin:6px 0">X133.5: '+String(e&&e.message||e).slice(0,220)+'</p><button class="btn btn-primary" onclick="navigate(\'home\')">العودة للرئيسية</button></div>'}
     }catch(e2){}
   }
 };
@@ -19103,13 +19103,13 @@ window.x102t={ver:APP_META.ver,snd:function(){try{return {ctx:(window.x102CtxObj
 
 /* ===== X1-SRC: js/110-fix-v132.js ===== */
 /* منصة X التعليمية — js/110-fix-v132.js
-   الإصدار 133.4 — 2026-12-10 — مؤسسة X.HAK (HAMMOUALI Kacem)
+   الإصدار 133.5 — 2026-12-10 — مؤسسة X.HAK (HAMMOUALI Kacem)
    طبقة الإصلاح الموحّدة: دمج طبقات الإصلاح المتراكمة 108 إلى 109s (21 ملفًا) في ملف واحد
    بنفس الترتيب الأصلي وبنفس السلوك حرفيًا — صفر تغيير في المنطق، ملف واحد بدل 21 طلب
    تُحمَّل بـdefer مع بقية الطبقات — © 2026 مؤسسة X.HAK — جميع الحقوق محفوظة.
    ================================================================ */
-/* 133.4 — حارس رقم الإصدار: أي كتابة قديمة للإصدار لا تنزل بالرقم أبدًا */
-try { window.x1vn = window.x1vn || function (s) { var p = String(s || '0').split('.'); var n = 0, i; for (i = 0; i < p.length && i < 4; i++) { n = n * 1000 + (parseInt(p[i], 10) || 0); } return n; }; window.X1FLOOR = window.X1FLOOR || '133.4'; } catch (eV0) {}
+/* 133.5 — حارس رقم الإصدار: أي كتابة قديمة للإصدار لا تنزل بالرقم أبدًا */
+try { window.x1vn = window.x1vn || function (s) { var p = String(s || '0').split('.'); var n = 0, i; for (i = 0; i < p.length && i < 4; i++) { n = n * 1000 + (parseInt(p[i], 10) || 0); } return n; }; window.X1FLOOR = window.X1FLOOR || '133.5'; } catch (eV0) {}
 
 /* ===== 1/21 — المصدر: js/108-ver103.js (كما هو حرفيًا) ===== */
 try{
@@ -23100,7 +23100,7 @@ boot();
   function syncMeta() {
     try {
       if (typeof APP_META === 'undefined' || !APP_META) { return; }
-      APP_META.ver = '133.4';
+      APP_META.ver = '133.5';
       APP_META.date = '2026-12-10';
       APP_META.lastUpdate = '2026-12-10';
       if (APP_META.changelog && APP_META.changelog.unshift) {
@@ -23233,5 +23233,5 @@ boot();
   });
 })();
 
-/* 133.4 — الكلمة الأخيرة: رقم الإصدار المنشور يُقر 133.4 بعد كل شيء */
-try { APP_META.ver = '133.4'; APP_META.date = '2026-12-10'; APP_META.lastUpdate = '2026-12-10'; } catch (eVF) {}
+/* 133.5 — الكلمة الأخيرة: رقم الإصدار المنشور يُقر 133.5 بعد كل شيء */
+try { APP_META.ver = '133.5'; APP_META.date = '2026-12-10'; APP_META.lastUpdate = '2026-12-10'; } catch (eVF) {}
