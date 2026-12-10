@@ -1,5 +1,5 @@
 /* منصة X التعليمية — js/x-app.js — الملف الواحد
-   الإصدار 133.0 «X-1» — 2026-12-09 — مؤسسة X.HAK (HAMMOUALI Kacem)
+   الإصدار 133.3 «X-1» — 2026-12-10 — مؤسسة X.HAK (HAMMOUALI Kacem)
    كل سكربتات المنصة في ملف واحد بترتيبها الأصلي حرفيًا — صفر تغيير في المنطق
    المفاتيح 00-keys.js تبقى ملفًا منفصلًا مقدسًا يُحمَّل أولًا (قاعدة ذهبية)
    KaTeX يُحمَّل من ملفيه المستقلين قبل هذا الملف (وسما defer في index.html)
@@ -19101,11 +19101,13 @@ window.x102t={ver:APP_META.ver,snd:function(){try{return {ctx:(window.x102CtxObj
 
 /* ===== X1-SRC: js/110-fix-v132.js ===== */
 /* منصة X التعليمية — js/110-fix-v132.js
-   الإصدار 133.1 — 2026-12-09 — مؤسسة X.HAK (HAMMOUALI Kacem)
+   الإصدار 133.3 — 2026-12-10 — مؤسسة X.HAK (HAMMOUALI Kacem)
    طبقة الإصلاح الموحّدة: دمج طبقات الإصلاح المتراكمة 108 إلى 109s (21 ملفًا) في ملف واحد
    بنفس الترتيب الأصلي وبنفس السلوك حرفيًا — صفر تغيير في المنطق، ملف واحد بدل 21 طلب
    تُحمَّل بـdefer مع بقية الطبقات — © 2026 مؤسسة X.HAK — جميع الحقوق محفوظة.
    ================================================================ */
+/* 133.3 — حارس رقم الإصدار: أي كتابة قديمة للإصدار لا تنزل بالرقم أبدًا */
+try { window.x1vn = window.x1vn || function (s) { var p = String(s || '0').split('.'); var n = 0, i; for (i = 0; i < p.length && i < 4; i++) { n = n * 1000 + (parseInt(p[i], 10) || 0); } return n; }; window.X1FLOOR = window.X1FLOOR || '133.3'; } catch (eV0) {}
 
 /* ===== 1/21 — المصدر: js/108-ver103.js (كما هو حرفيًا) ===== */
 try{
@@ -20809,7 +20811,7 @@ window.x112t={ver:'112.0',keysBridge:true,otpPatient:true,glassPolish:true};
   window.boot = function () {
     try { if (prevBoot) { prevBoot(); } } catch (e) {}
     try {
-      window.APP_META.ver = V;
+      try { if (window.x1vn(V) > window.x1vn(window.X1FLOOR || window.APP_META.ver)) { window.APP_META.ver = V; } } catch (_eV1) {}
       window.APP_META.date = '2026-11-22';
       window.APP_META.notes = 'تحديث ذاتي كامل: المنصة تمسح النسخ القديمة من الذاكرة وتثبت الجديد وحدها بلا زر مهما كان الإصدار عندك.';
       if (window.APP_META.changelog && window.APP_META.changelog.unshift) {
@@ -20938,7 +20940,7 @@ window.x112t={ver:'112.0',keysBridge:true,otpPatient:true,glassPolish:true};
     try { if (prevBoot) { prevBoot(); } } catch (e) {}
     skin();
     try {
-      window.APP_META.ver = V;
+      try { if (window.x1vn(V) > window.x1vn(window.X1FLOOR || window.APP_META.ver)) { window.APP_META.ver = V; } } catch (_eV1) {}
       window.APP_META.date = '2026-11-22';
       window.APP_META.notes = 'واجهة خارقة بأسلوب تطبيقات العالم: زجاج عميق متعدد الظلال وأزرار متوهجة وشريط عائم + حراس ملفات يعيدون جلب أي ملف تعثر تحميله تلقائيًا فلا تفنى دالة بعد اليوم.';
       var cl = window.APP_META.changelog;
@@ -21536,7 +21538,7 @@ try{window.fallbackNews18=fallbackNews18}catch(eM2){}
 /* ---------- 118.أ تثبيت رقم الإصدار بعد الإقلاع ---------- */
 var V118='118.0';
 function x118PinVer(){
-  try{APP_META.ver=V118;APP_META.date='2026-11-23'}catch(eP1){}
+  try{if(window.x1vn(V118)>window.x1vn(window.X1FLOOR||APP_META.ver)){APP_META.ver=V118;APP_META.date='2026-11-23'}}catch(eP1){}
 }
 var prevBoot118=null;
 try{prevBoot118=(typeof window.boot==='function')?window.boot:null}catch(eB0){}
@@ -21759,7 +21761,7 @@ function x119CalmApply(){
 
 /* ---------- تثبيت رقم الإصدار بعد الإقلاع (أسلوب 118) + الإقلاع البدئي ---------- */
 var V119='119.0';
-function x119PinVer(){try{APP_META.ver=V119;APP_META.date='2026-11-23'}catch(eP1){}}
+function x119PinVer(){try{if(window.x1vn(V119)>window.x1vn(window.X1FLOOR||APP_META.ver)){APP_META.ver=V119;APP_META.date='2026-11-23'}}catch(eP1){}}
 var prevBoot119=null;
 try{prevBoot119=(typeof window.boot==='function')?window.boot:null}catch(eB0){}
 var wrappedBoot119=function(){
@@ -21955,7 +21957,7 @@ function x120Init(){
 
 /* ---------- تثبيت رقم الإصدار + الإقلاع البدئي (أسلوب 118/119) ---------- */
 var V120='120.0';
-function x120PinVer(){try{APP_META.ver=V120;APP_META.date='2026-11-23'}catch(eP1){}}
+function x120PinVer(){try{if(window.x1vn(V120)>window.x1vn(window.X1FLOOR||APP_META.ver)){APP_META.ver=V120;APP_META.date='2026-11-23'}}catch(eP1){}}
 var prevBoot120=null;
 try{prevBoot120=(typeof window.boot==='function')?window.boot:null}catch(eB0){}
 var wrappedBoot120=function(){
@@ -22213,7 +22215,7 @@ function x121Init(){
 
 /* ---------- 6) غلاف الإقلاع: تثبيت الإصدار بعد الإقلاع القديم ---------- */
 var V121='121.0';
-function x121PinVer(){try{APP_META.ver=V121;APP_META.date='2026-11-24'}catch(eP1){}}
+function x121PinVer(){try{if(window.x1vn(V121)>window.x1vn(window.X1FLOOR||APP_META.ver)){APP_META.ver=V121;APP_META.date='2026-11-24'}}catch(eP1){}}
 var prevBoot121=null;
 try{prevBoot121=(typeof window.boot==='function')?window.boot:null}catch(eB0){}
 var wrappedBoot121=function(){
@@ -22512,7 +22514,7 @@ function x122Init(){
 
 /* ---------- 8) غلاف الإقلاع: تثبيت 122.0 بعد الإقلاع القديم ---------- */
 var V122='122.0';
-function x122PinVer(){try{APP_META.ver=V122;APP_META.date='2026-11-25'}catch(eP1){}}
+function x122PinVer(){try{if(window.x1vn(V122)>window.x1vn(window.X1FLOOR||APP_META.ver)){APP_META.ver=V122;APP_META.date='2026-11-25'}}catch(eP1){}}
 var prevBoot122=null;
 try{prevBoot122=(typeof window.boot==='function')?window.boot:null}catch(eB0){}
 var wrappedBoot122=function(){
@@ -22825,7 +22827,7 @@ function x123Init(){
 
 /* ---------- 8) غلاف الإقلاع: تثبيت 123.0 بعد الإقلاع القديم ---------- */
 var V123='123.0';
-function x123PinVer(){try{APP_META.ver=V123;APP_META.date='2026-12-03'}catch(eP1){}}
+function x123PinVer(){try{if(window.x1vn(V123)>window.x1vn(window.X1FLOOR||APP_META.ver)){APP_META.ver=V123;APP_META.date='2026-12-03'}}catch(eP1){}}
 var prevBoot123=null;
 try{prevBoot123=(typeof window.boot==='function')?window.boot:null}catch(eB0){}
 var wrappedBoot123=function(){
@@ -23096,9 +23098,9 @@ boot();
   function syncMeta() {
     try {
       if (typeof APP_META === 'undefined' || !APP_META) { return; }
-      APP_META.ver = '133.1';
-      APP_META.date = '2026-12-09';
-      APP_META.lastUpdate = '2026-12-09';
+      APP_META.ver = '133.3';
+      APP_META.date = '2026-12-10';
+      APP_META.lastUpdate = '2026-12-10';
       if (APP_META.changelog && APP_META.changelog.unshift) {
         var h130 = false;
         for (var ci = 0; ci < APP_META.changelog.length; ci++) {
@@ -23228,3 +23230,6 @@ boot();
     } catch (e3) {}
   });
 })();
+
+/* 133.3 — الكلمة الأخيرة: رقم الإصدار المنشور يُقر 133.3 بعد كل شيء */
+try { APP_META.ver = '133.3'; APP_META.date = '2026-12-10'; APP_META.lastUpdate = '2026-12-10'; } catch (eVF) {}
