@@ -1,11 +1,13 @@
-/* منصة X التعليمية — Service Worker — الإصدار 134.0 «X-1 — التحصين»
+/* منصة X التعليمية — Service Worker — الإصدار 135.0 «X-1 — التحصين»
    6 ملفات فقط في الكاش بدل 111. شبكة أولًا للصفحة. حارس CDN. تثبيت فوري واستلام فوري:
    أي عامل خدمة قديم على أي جهاز يُستبدل تلقائيًا من أول فتح (الشافي العالمي).
+   135.0: نافذة التطبيق المثبت (standalone) تُخدَم من الذاكرة — لا تحديث صامت؛
+   تبويب المتصفح يبقى شبكة أولًا (تحديث تلقائي). التحديث في التطبيق بزر المستخدم.
    © 2026 مؤسسة X.HAK */
-var VERSION='x-v134.0';
+var VERSION='x-v135.0';
 var CORE=['./','./index.html','./versions.json','./manifest.json','./icon-512.png','./css/x.css','./css/x.css?v=133.0','./js/00-keys.js'];
-/* 134.0: الملفات الكبيرة تُحفظ بعد التفعيل في الخلفية بمحاولات متكررة — فشل شبكة أثناءها لا يعطل شيئًا */
-var EXTRA=['./js/x-app.js','./js/x-app.js?v=134.0','./js/02-katex.min.js','./js/03-katex-auto.min.js'];
+/* 135.0: الملفات الكبيرة تُحفظ بعد التفعيل في الخلفية بمحاولات متكررة — فشل شبكة أثناءها لا يعطل شيئًا */
+var EXTRA=['./js/x-app.js','./js/x-app.js?v=135.0','./js/02-katex.min.js','./js/03-katex-auto.min.js'];
 /* 134.0: تثبيت لا يمكن أن يفشل — الملفات الحرجة الصغيرة فقط قبل التفعيل (3 محاولات لكل ملف)،
    فلا يبقى عامل خدمة قديم عالقًا لأن فشل تنزيل ملف كبير أبدًا. والملفات الكبيرة تُكمل في الخلفية بعد التفعيل. */
 function x132PutOne(c,u,tries){
@@ -39,8 +41,32 @@ self.addEventListener('activate',function(e){
   }).then(function(){return caches.open(VERSION)}).then(function(c){return x132PutAll(c,EXTRA,3)}).then(function(){return self.clients.claim()}));
 });
 
+/* 135.0: حالة النافذة — «sa» تطبيق مثبت (يُخدَم من الذاكرة، لا تحديث صامت) أو «web» متصفح (شبكة أولًا).
+   يكتبها التطبيق نفسه برسالة عند إقلاعه، وتُحفظ في ذاكرة خاصة تبقى عبر إعادة تشغيل عامل الخدمة. */
+var X135_MODE=null;
+var X135_MCACHE='x135mode';
+function x135Mode(){
+  if(X135_MODE){return Promise.resolve(X135_MODE)}
+  try{
+    return caches.open(X135_MCACHE).then(function(c){return c.match('./__mode')}).then(function(r){
+      return r?r.text():null;
+    }).then(function(t){
+      X135_MODE=(t==='sa'||t==='web')?t:null;
+      return X135_MODE;
+    }).catch(function(){return null});
+  }catch(eM0){return Promise.resolve(null)}
+}
 self.addEventListener('message',function(e){
   if(e.data==='skipWaiting'||(e.data&&e.data.action==='skipWaiting')){self.skipWaiting()}
+  try{
+    if(e.data==='x135sa'||(e.data&&e.data.x135sa)){
+      X135_MODE='sa';
+      caches.open(X135_MCACHE).then(function(c){return c.put('./__mode',new Response('sa'))}).catch(function(eM1){});
+    }else if(e.data==='x135web'||(e.data&&e.data.x135web)){
+      X135_MODE='web';
+      caches.open(X135_MCACHE).then(function(c){return c.put('./__mode',new Response('web'))}).catch(function(eM2){});
+    }
+  }catch(eM3){}
 });
 /* 98: صفحة عدم اتصال أنيقة بالهوية بدل خطأ المتصفح */
 function x98Offline(){
@@ -73,22 +99,42 @@ self.addEventListener('fetch',function(e){
     /* 130: إصلاح حلقة «تم التحديث ثم يعود الإصدار القديم» — كان الفتح يخدم صفحة قديمة محفوظة ويحدّثها خلفيًا للمرة التالية فقط.
        الآن: الصفحة الحية من الشبكة أولًا عند الاتصال (بمهلة 4 ثوان إن بطأت) ثم الذاكرة عند الانقطاع، والذاكرة تُحدَّث بكل فتح ناجح،
        والعمل بلا إنترنت مكفول بالسقوط إلى الذاكرة وصفحة عدم الاتصال الأنيقة */
+    /* 135.0: التطبيق المثبت (standalone) يُخدَم من الذاكرة دائمًا — لا تحديث صامت؛
+       التحديث فيه بزر المستخدم الذي يعيد التشغيل برابط ?xv= فريد يفرض الشبكة. تبويب المتصفح يبقى شبكة أولًا. */
     e.respondWith((function(){
-      var net=fetch(req.url,{cache:'no-store',credentials:'same-origin'}).then(function(r){
-        if(r&&r.ok){var cl=r.clone();caches.open(VERSION).then(function(c){c.put('./index.html',cl)})}
-        return r;
-      });
-      net.catch(function(){});
-      var to=new Promise(function(res,rej){setTimeout(function(){rej(new Error('nav-timeout'))},4000)});
-      return Promise.race([net,to]).catch(function(){
+      var forceNet=false;
+      try{
+        var sp=url.search||'';
+        forceNet=sp.indexOf('xv=')>=0||sp.indexOf('xheal')>=0||sp.indexOf('x106=')>=0||sp.indexOf('x135up')>=0;
+      }catch(eS0){}
+      var navChain=function(){
+        var net=fetch(req.url,{cache:'no-store',credentials:'same-origin'}).then(function(r){
+          if(r&&r.ok){var cl=r.clone();caches.open(VERSION).then(function(c){c.put('./index.html',cl)})}
+          return r;
+        });
+        net.catch(function(){});
+        var to=new Promise(function(res,rej){setTimeout(function(){rej(new Error('nav-timeout'))},4000)});
+        return Promise.race([net,to]).catch(function(){
+          return caches.match('./index.html').then(function(cached){
+            if(cached){return cached}
+            return caches.match('./').then(function(root){
+              if(root){return root}
+              return net.catch(function(){return x98Offline()});
+            });
+          });
+        });
+      };
+      if(forceNet){return navChain()}
+      return x135Mode().then(function(mode){
+        if(mode!=='sa'){return navChain()}
         return caches.match('./index.html').then(function(cached){
           if(cached){return cached}
           return caches.match('./').then(function(root){
             if(root){return root}
-            return net.catch(function(){return x98Offline()});
+            return navChain();
           });
         });
-      });
+      }).catch(function(){return navChain()});
     })());
     return;
   }
