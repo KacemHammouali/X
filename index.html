@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!--
   ══════════════════════════════════════════════════════════
-منصة X التعليمية — الإصدار 133.7 «X-1 — الملف الواحد»: كل المنصة في ملف واحد + الشافي العالمي للتحديث + الهوية المقفلة — بنية الملفات المقسّمة (ملف المفاتيح الخارجية + صبر رمز التحقق)
+منصة X التعليمية — الإصدار 134.0 «X-1 — الملف الواحد»: كل المنصة في ملف واحد + الشافي العالمي للتحديث + الهوية المقفلة — بنية الملفات المقسّمة (ملف المفاتيح الخارجية + صبر رمز التحقق)
   © 2026 مؤسسة X.HAK (HAMMOUALI Kacem) — جميع الحقوق محفوظة.
   هذا الملف ومحتواه مملوك لمؤسسة X.HAK. يُمنع نسخه أو
   إعادة نشره أو استغلاله تجاريًا بدون إذن كتابي من المؤسسة.
@@ -24,8 +24,8 @@
 /* الشافي العالمي للتحديث — X-1: يمسح النسخة القديمة من جهاز المستخدم تلقائيًا ويستبدلها بلا تدخل، بحارس جلسة ضد التكرار */
 (function(){
   try{
-    var MY='133.7';
-    var KEY='x1heal1337';
+    var MY='134.0';
+    var KEY='x1heal1340';
     var st=null; try{st=sessionStorage.getItem(KEY)}catch(e){}
     if(st===MY){return}
     if(!window.fetch||!window.caches){return}
@@ -75,6 +75,6 @@
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
 <div id="app"></div>
 <div id="toasts" aria-live="polite"></div>
-<script defer src="js/x-app.js?v=133.7"></script>
+<script defer src="js/x-app.js?v=134.0"></script>
 </body>
 </html>
