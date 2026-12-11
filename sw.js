@@ -1,12 +1,12 @@
-/* منصة X التعليمية — Service Worker — الإصدار 133.6 «X-1 — التحصين»
+/* منصة X التعليمية — Service Worker — الإصدار 133.7 «X-1 — التحصين»
    6 ملفات فقط في الكاش بدل 111. شبكة أولًا للصفحة. حارس CDN. تثبيت فوري واستلام فوري:
    أي عامل خدمة قديم على أي جهاز يُستبدل تلقائيًا من أول فتح (الشافي العالمي).
    © 2026 مؤسسة X.HAK */
-var VERSION='x-v133.6';
+var VERSION='x-v133.7';
 var CORE=['./','./index.html','./versions.json','./manifest.json','./icon-512.png','./css/x.css','./css/x.css?v=133.0','./js/00-keys.js'];
-/* 133.6: الملفات الكبيرة تُحفظ بعد التفعيل في الخلفية بمحاولات متكررة — فشل شبكة أثناءها لا يعطل شيئًا */
-var EXTRA=['./js/x-app.js','./js/x-app.js?v=133.6','./js/02-katex.min.js','./js/03-katex-auto.min.js'];
-/* 133.6: تثبيت لا يمكن أن يفشل — الملفات الحرجة الصغيرة فقط قبل التفعيل (3 محاولات لكل ملف)،
+/* 133.7: الملفات الكبيرة تُحفظ بعد التفعيل في الخلفية بمحاولات متكررة — فشل شبكة أثناءها لا يعطل شيئًا */
+var EXTRA=['./js/x-app.js','./js/x-app.js?v=133.7','./js/02-katex.min.js','./js/03-katex-auto.min.js'];
+/* 133.7: تثبيت لا يمكن أن يفشل — الملفات الحرجة الصغيرة فقط قبل التفعيل (3 محاولات لكل ملف)،
    فلا يبقى عامل خدمة قديم عالقًا لأن فشل تنزيل ملف كبير أبدًا. والملفات الكبيرة تُكمل في الخلفية بعد التفعيل. */
 function x132PutOne(c,u,tries){
   return fetch(u,{cache:'reload',credentials:'same-origin'}).then(function(r){
@@ -25,7 +25,7 @@ function x132PutAll(c,list,tries){
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(VERSION).then(function(c){return x132PutAll(c,CORE,3)}).then(function(){return self.skipWaiting()}));
 });
-/* 133.6: نفس التفعيل الآمن (كاش الإصدار الأقدم يبقى حتى يكتمل الجديد) + إكمال حفظ الملفات الكبيرة في الخلفية */
+/* 133.7: نفس التفعيل الآمن (كاش الإصدار الأقدم يبقى حتى يكتمل الجديد) + إكمال حفظ الملفات الكبيرة في الخلفية */
 self.addEventListener('activate',function(e){
   e.waitUntil(caches.keys().then(function(ks){
     var keep={};keep[VERSION]=1;
