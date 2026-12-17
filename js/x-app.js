@@ -1,5 +1,5 @@
 /* منصة X التعليمية — js/x-app.js — الملف الواحد
-   الإصدار 137.0 «الأداء والتصميم العالمي» — 2026-12-17 — مؤسسة X.HAK (HAMMOUALI Kacem)
+   الإصدار 137.1 «الشريط الأمير وسلامة الواجهة» — 2026-12-17 — مؤسسة X.HAK (HAMMOUALI Kacem)
    كل سكربتات المنصة في ملف واحد بترتيبها الأصلي حرفيًا — صفر تغيير في المنطق
    المفاتيح 00-keys.js تبقى ملفًا منفصلًا مقدسًا يُحمَّل أولًا (قاعدة ذهبية)
    KaTeX يُحمَّل من ملفيه المستقلين قبل هذا الملف (وسما defer في index.html)
@@ -2857,7 +2857,7 @@ sections:[
 {k:'ex',t:'مثال محلول على الخصائص',x:'في تمرين: P(A) = 0.6 و P(B) = 0.5 و P(A∩B) = 0.3.\n(1) P(A∪B) = 0.6 + 0.5 − 0.3 = 0.8.\n(2) P(A∪B) معاكسه: P(Ā∩B̄) = 1 − 0.8 = 0.2 (خاصية دي مورغان: معاكس الاتحاد = تقاطع المعاكسين).\n(3) P_A(B) = P(A∩B)/P(A) = 0.3/0.6 = 0.5.'},
 {k:'def',t:'تعريف — الاحتمال الشرطي',x:'إذا كان P(B) ≠ 0، فإن احتمال الحدث A مع العلم بأن B وقع (نرمزه P_B(A)) هو:'},
 {k:'math',x:'P_B(A)=\\frac{P(A\\cap B)}{P(B)}'},
-{k:'p',x:'الشرطي «يقلص الكون»: بدل كل Ω نصبح داخل B فقط. في شجرة الاحتمالات: الشرطي هو احتمال الفرع الثاني علمنًا بأن الأول وقع — لهذا تتغير الأوزان بعد كل مرحلة.'},
+{k:'p',x:'الشرطي «يقلص الكون»: بدل كل Ω نصبح داخل B فقط. في شجرة الاحتمالات: الشرطي هو احتمال الفرع الثاني علمًا بأن الأول وقع — لهذا تتغير الأوزان بعد كل مرحلة.'},
 {k:'ex',t:'مثال محلول',x:'صندوق فيه 3 كرات حمراء و5 كرات بيضاء. نسحب كرتين واحدة بعد الأخرى بدون إرجاع.\nليكن R1: «الأولى حمراء» و B2: «الثانية بيضاء».\nP(R1) = 3/8. بعد سحب حمراء يبقى 7 كرات منها 5 بيضاء: P_{R1}(B2) = 5/7.\nاحتمال «حمراء ثم بيضاء»: P(R1∩B2) = P(R1) × P_{R1}(B2) = (3/8)(5/7) = 15/56.'},
 {k:'def',t:'تعريف — استقلالية حدثين',x:'نقول إن الحدثين A و B مستقلين إذا كان وقوع أحدهما لا يغير احتمال الآخر، أي:'},
 {k:'math',x:'P(A\\cap B)=P(A)\\times P(B)'},
@@ -2873,7 +2873,7 @@ sections:[
 {k:'exer',n:'1',q:'متغير عشوائي X بقانون: P(X=1)=0,3 ، P(X=2)=0,5 ، P(X=5)=k.\\n(1) عيّن k. (2) احسب E(X) و V(X).',s:['(1) k=1−0,3−0,5=0,2.','(2) E(X)=1×0,3+2×0,5+5×0,2=2,3.','V(X)=1×0,3+4×0,5+25×0,2−2,3²=7,3−5,29=2,01 إذن σ≈1,42.']},
 {k:'h2',x:'5. الاحتمال الكلي واستعمال شجرة الاحتمالات'},
 {k:'law',t:'صيغة الاحتمالات الكلية',m:'P(B)=P(A)\\,P_A(B)+P(\\overline{A})\\,P_{\\overline{A}}(B)',x:'إذا شكّل A و Ā «قسمًا كاملًا» للكون (حدثان معاكسان)، فاحتمال أي حدث B هو مجموع احتمالات المسارين عبر الشجرة: مرورًا بـ A أو بـ Ā. تعمم الصيغة على أي قسم كامل A₁ , A₂ , ... , Aₙ.'},
-{k:'method',t:'بناء شجرة احتمالات صحيحة',i:['ارسم مرحلة أولى بأحداث تشكل قسمًا كاملًا (مثل: منتج من الآلة 1 أو من الآلة 2)، واكتب على الفرع الاحتمال غير الشرطي.','من كل عقدة ارسم الفروع الثانية واكتب عليها الاحتمالات الشرطية (علمنًا بما وقع في المرحلة الأولى).','احتمال مسار = جداء أوزان فروعه. احتمال حدث = مجموع احتمالات المسارات الملائمة له.','تحقق: مجموع أوزان الفروع الخارجة من كل عقدة يساوي 1.']},
+{k:'method',t:'بناء شجرة احتمالات صحيحة',i:['ارسم مرحلة أولى بأحداث تشكل قسمًا كاملًا (مثل: منتج من الآلة 1 أو من الآلة 2)، واكتب على الفرع الاحتمال غير الشرطي.','من كل عقدة ارسم الفروع الثانية واكتب عليها الاحتمالات الشرطية (علمًا بما وقع في المرحلة الأولى).','احتمال مسار = جداء أوزان فروعه. احتمال حدث = مجموع احتمالات المسارات الملائمة له.','تحقق: مجموع أوزان الفروع الخارجة من كل عقدة يساوي 1.']},
 {k:'ex',t:'مثال محلول شامل (نموذج الامتحان)',x:'مصنع يشتري قطعًا من المورّد M1 (60% من الكمية) بنسبة قطع معيبة 2%، ومن المورّد M2 (40%) بنسبة قطع معيبة 5%.\nنأخذ قطعة عشوائية. ليكن D: «القطعة معيبة».\nشجرة: P(M1) = 0.6 و P(M2) = 0.4؛ الشرطية: P_{M1}(D) = 0.02 و P_{M2}(D) = 0.05.\nالاحتمال الكلي: P(D) = 0.6×0.02 + 0.4×0.05 = 0.012 + 0.02 = 0.032 أي 3.2%.'},
 {k:'exer',n:'1',q:'نرمي نردًا سليمًا مرة واحدة. احسب احتمال الحدث: «العدد أولي أو زوجي» مع العلم أن 1 يعتبر أوليًا هنا.',s:['A = «أولي» = {2 , 3 , 5} و B = «زوجي» = {2 , 4 , 6}.','A∩B = {2} (غير متوافقين جزئيًا).','P(A∪B) = 3/6 + 3/6 − 1/6 = 5/6. البديل: العد المباشر {2 , 3 , 4 , 5 , 6} = 5 حالات من 6 ✓.']},
 {k:'exer',n:'2',q:'نسحب كرتين بالتتالي من كيس فيه 4 كرات حمراء و3 زرقاء (بدون إرجاع). ما احتمال حصول كرات من نفس اللون؟',s:['«نفس اللون» = «حمراء ثم حمراء» أو «زرقاء ثم زرقاء» (حدثان غير متوافقين).','P(ح م ح) = (4/7)(3/6) = 12/42 = 2/7.','P(ز م ز) = (3/7)(2/6) = 6/42 = 1/7.','الجمع: 2/7 + 1/7 = 3/7 ≈ 0.43.']},
@@ -7763,7 +7763,7 @@ render=function(){
     try{__xDiag('خطأ العرض: '+String(e&&e.message||e)+' | '+(function(){try{return (String((e&&e.stack)||'').split('\n')[1]||'').trim().slice(0,160)}catch(_e9){return ''}})())}catch(e9){}
     try{
       var app=document.getElementById('app');
-      if(app){app.innerHTML='<div class="fade-in x17-card" style="max-width:480px;margin:24px auto"><h3>⚠️ حدث خطأ غير متوقع</h3><p class="x17-empty">لا شيء ضاع — كل بياناتك محفوظة على جهازك. اضغط الزر للمتابعة.</p><p style="font-size:11px;opacity:.75;direction:ltr;text-align:left;word-break:break-all;margin:6px 0">X137.0: '+String(e&&e.message||e).slice(0,220)+'</p><button class="btn btn-primary" onclick="navigate(\'home\')">العودة للرئيسية</button></div>'}
+      if(app){app.innerHTML='<div class="fade-in x17-card" style="max-width:480px;margin:24px auto"><h3>⚠️ حدث خطأ غير متوقع</h3><p class="x17-empty">لا شيء ضاع — كل بياناتك محفوظة على جهازك. اضغط الزر للمتابعة.</p><p style="font-size:11px;opacity:.75;direction:ltr;text-align:left;word-break:break-all;margin:6px 0">X137.1: '+String(e&&e.message||e).slice(0,220)+'</p><button class="btn btn-primary" onclick="navigate(\'home\')">العودة للرئيسية</button></div>'}
     }catch(e2){}
   }
 };
@@ -19103,13 +19103,13 @@ window.x102t={ver:APP_META.ver,snd:function(){try{return {ctx:(window.x102CtxObj
 
 /* ===== X1-SRC: js/110-fix-v132.js ===== */
 /* منصة X التعليمية — js/110-fix-v132.js
-   الإصدار 137.0 — 2026-12-17 — مؤسسة X.HAK (HAMMOUALI Kacem)
+   الإصدار 137.1 — 2026-12-17 — مؤسسة X.HAK (HAMMOUALI Kacem)
    طبقة الإصلاح الموحّدة: دمج طبقات الإصلاح المتراكمة 108 إلى 109s (21 ملفًا) في ملف واحد
    بنفس الترتيب الأصلي وبنفس السلوك حرفيًا — صفر تغيير في المنطق، ملف واحد بدل 21 طلب
    تُحمَّل بـdefer مع بقية الطبقات — © 2026 مؤسسة X.HAK — جميع الحقوق محفوظة.
    ================================================================ */
 /* 135.0 — حارس رقم الإصدار: أي كتابة قديمة للإصدار لا تنزل بالرقم أبدًا */
-try { window.x1vn = window.x1vn || function (s) { var p = String(s || '0').split('.'); var n = 0, i; for (i = 0; i < p.length && i < 4; i++) { n = n * 1000 + (parseInt(p[i], 10) || 0); } return n; }; window.X1FLOOR = window.X1FLOOR || '137.0'; } catch (eV0) {}
+try { window.x1vn = window.x1vn || function (s) { var p = String(s || '0').split('.'); var n = 0, i; for (i = 0; i < p.length && i < 4; i++) { n = n * 1000 + (parseInt(p[i], 10) || 0); } return n; }; window.X1FLOOR = window.X1FLOOR || '137.1'; } catch (eV0) {}
 
 /* ===== 1/21 — المصدر: js/108-ver103.js (كما هو حرفيًا) ===== */
 try{
@@ -23100,7 +23100,7 @@ boot();
   function syncMeta() {
     try {
       if (typeof APP_META === 'undefined' || !APP_META) { return; }
-      APP_META.ver = '137.0';
+      APP_META.ver = '137.1';
       APP_META.date = '2026-12-17';
       APP_META.lastUpdate = '2026-12-17';
       if (APP_META.changelog && APP_META.changelog.unshift) {
@@ -23234,7 +23234,7 @@ boot();
 })();
 
 /* 135.0 — الكلمة الأخيرة: رقم الإصدار المنشور يُقر 135.0 بعد كل شيء */
-try { APP_META.ver = '137.0'; APP_META.date = '2026-12-17'; APP_META.lastUpdate = '2026-12-17'; } catch (eVF) {}
+try { APP_META.ver = '137.1'; APP_META.date = '2026-12-17'; APP_META.lastUpdate = '2026-12-17'; } catch (eVF) {}
 
 /* ===== X1-SRC: js/136-header-v135.0.js ===== */
 /* 135.0 — الشريط العالمي: نزع كل أزرار الرجوع العائمة + شريط علوي بعنوان المكان وسهم بهوية إنستقرام × تيليجرام + إصلاح قص أيقونات الشريط السفلي */
@@ -23552,7 +23552,7 @@ render=function(){var o=__x138R();try{x138Sync()}catch(eX1){}return o};
 try{x138Sync()}catch(eX2){}
 try{setTimeout(function(){try{x138Sync()}catch(eT1){}},800)}catch(eT2){}
 try{
-  APP_META.ver='137.0';APP_META.date='2026-12-17';APP_META.lastUpdate='2026-12-17';
+  APP_META.ver='137.1';APP_META.date='2026-12-17';APP_META.lastUpdate='2026-12-17';
   APP_META.notes='الإصدار 135.0 «X-1 — التحديث بيد المستخدم»: التطبيق المثبت لا يُحدَّث صامتًا أبدًا — شارة زجاجية عائمة أنيقة تظهر عند توفر إصدار جديد، وبضغطة واحدة تنزل النسخة الجديدة بنسبة حقيقية ثم يعاد التشغيل. الموقع في المتصفح يبقى تحديثًا تلقائيًا كما هو.';
   APP_META.changelog.unshift({ver:'135.0',date:'2026-12-11',notes:'التحديث بيد المستخدم: التطبيق المثبت يتجمّد على نسخته ولا يُحدَّث إلا بزر التحديث العائم العالمي، والموقع في المتصفح يبقى تحديثًا تلقائيًا.'});
 }catch(eM138){}
@@ -23778,7 +23778,7 @@ try{
   }
 }catch(eI3){}
 /* ---------- 6) ختم الإصدار 136.0 — الكلمة الأخيرة بعد كل الطبقات ---------- */
-try{APP_META.ver='137.0';APP_META.date='2026-12-17';APP_META.lastUpdate='2026-12-17';}catch(eVF){}
+try{APP_META.ver='137.1';APP_META.date='2026-12-17';APP_META.lastUpdate='2026-12-17';}catch(eVF){}
 try{
   APP_META.notes='الإصدار 136.0 «التنقل المنتظم»: الرجوع صار ذا عقل — مكدس مسارات داخلي يعيدك لسابق صفحة داخل التطبيق دائمًا وإلا الرئيسية، بلا «خلف خلف خلف» في المتصفح، بنمط تيليغرام وإنستقرام. شريط علوي واحد نظيف بارتفاع ثابت وعنوان بمنتصف أنظف وسهم زجاجي يظهر فقط حين ثمة ما يُرجَع إليه، ونزع نهائي لكل زر رجوع عائم قديم بأي معرّف. توست رفض الإشعارات لن يظهر مكررًا ثلاث مرات بعد اليوم: الرسالة المتطابقة تُدمج خلال 4 ثوان والسقف ثلاث رسائل ظاهرة. سطر الحقوق يظهر مرة واحدة في كل صفحة، وصُحح الخطأ المطبعي «محفوطة» إلى «محفوظة» أينما ورد.';
   if(APP_META.changelog&&APP_META.changelog.unshift){
@@ -23892,7 +23892,7 @@ render=function(){var o=__x140R();try{x140Lazy()}catch(eX1){}return o};
 try{x140Css()}catch(eB1){}
 try{x140Lazy()}catch(eB2){}
 /* ---------- 8) ختم الإصدار 137.0 — الكلمة الأخيرة بعد كل الطبقات ---------- */
-try{APP_META.ver='137.0';APP_META.date='2026-12-17';APP_META.lastUpdate='2026-12-17';}catch(eVF){}
+try{APP_META.ver='137.1';APP_META.date='2026-12-17';APP_META.lastUpdate='2026-12-17';}catch(eVF){}
 try{
   APP_META.notes='الإصدار 137.0 «الأداء والتصميم العالمي»: المنصة أسرع وأقوى بروح تيليغرام × إنستقرام — مستمعو اللمس والتمرير صاروا سلبيين فلا يعلق التمرير مهما كثرت العناصر، والصور تُحمَّل بكسل عند اقترابها من الشاشة فقط، واتصال مسبق بالسحابة يجعل الخدمات تستيقظ أسرع. الشريط السفلي بروح إنستقرام: الأيقونة تنبض عند الضغط والتبويب النشط يشتد لونًا ووضوحًا، وضغط الصفوف والأزرار يستجيب فورًا بلمسة تيليغرام هادئة عبر CSS خالص لا JS ثقيل، مع حلقة تركيز واضحة للوحة المفاتيح واهتزاز خفيف عند تبديل التبويبات كتطبيقات العالم، مع احترام تفضيل تقليل الحركة. ميزات 136.0 كاملة: الرجوع بمكدس المسارات، الشريط العلوي الواحد، منع تكرار التوست، وسطر الحقوق مرة واحدة.';
   if(APP_META.changelog&&APP_META.changelog.unshift){
@@ -23900,4 +23900,128 @@ try{
   }
 }catch(eN1){}
 window.x140t={ver:APP_META.ver};
+})();
+/* ===== X1-SRC: js/141-ui-fix-v137.1.js ===== */
+/* 137.1 — «الشريط الأمير وسلامة الواجهة» — 2026-12-17 — مؤسسة X.HAK (HAMMOUALI Kacem)
+   1) الشريط العلوي يقيس ارتفاعه الحقيقي بنفسه ويفتح للمحتوى مساحة تامة — لا حجب لأي صورة أو عنوان أو زر على أي جهاز.
+   2) عنوان الشريط في الوسط تمامًا بأسلوب تيليغرام × إنستقرام، وسهم الرجوع طائر على حافة البداية لا يقف في وجهه.
+   3) رسائل التنبيه (التوست) أسفل الشاشة فوق الشريط السفلي — لا تغطي زر الرجوع ولا عنوان الصفحة أبدًا.
+   4) صورة الملف في العرض الكبير دائرة تامة (كانت تظهر مربعة بسبب حلقة الدوران).
+   5) هوية ألوان موحدة لكل الأزرار والمؤشرات: خليط تيليغرام × إنستقرام (أزرق → بنفسجي → وردي).
+   6) عناوين أقسام صفحة الملف في الوسط، وتصحيحات إملائية دقيقة.
+   كل الأسماء x141/X141 فريدة، ES5 خالص، كل قسم داخل try/catch — طبقة فائزة آخر الملف.
+   © 2026 مؤسسة X.HAK — جميع الحقوق محفوظة. */
+(function(){
+/* ---------- 1) قياس ارتفاع الشريط العلوي الحقيقي وتغذيته كمتغير CSS ---------- */
+function x141Measure(){
+  try{
+    var bar=document.getElementById('x136bar');
+    if(!bar)return;
+    var h=0;
+    try{h=Math.round(bar.getBoundingClientRect().height)}catch(eM0){h=bar.offsetHeight||0}
+    if(h>30&&h<220){
+      try{document.documentElement.style.setProperty('--x141barh',h+'px')}catch(eM1){}
+    }
+  }catch(eM2){}
+}
+var X141_RO=null,X141_barEl=null;
+function x141ArmRO(){
+  try{
+    if(!window.ResizeObserver)return;
+    var b=document.getElementById('x136bar');
+    if(b&&b!==X141_barEl){
+      try{if(X141_RO)X141_RO.disconnect()}catch(eR0){}
+      if(!X141_RO){X141_RO=new ResizeObserver(function(){try{x141Measure()}catch(eR1){}})}
+      X141_RO.observe(b);X141_barEl=b;
+    }
+  }catch(eR2){}
+}
+var __x141R=render;
+render=function(){var o=__x141R();try{x141ArmRO()}catch(eX0){}try{x141Measure()}catch(eX1){}return o};
+try{x141Measure()}catch(eB1){}
+try{setTimeout(x141Measure,150)}catch(eT0){}
+try{setTimeout(x141Measure,700)}catch(eT1){}
+window.addEventListener('resize',function(){try{x141Measure()}catch(eR3){}},{passive:true});
+window.addEventListener('orientationchange',function(){try{setTimeout(x141Measure,200)}catch(eR4){}},{passive:true});
+
+/* ---------- 2) ورقة التصميم ---------- */
+function x141Css(){
+  try{
+    if(document.getElementById('x141-style'))return;
+    var st=document.createElement('style');st.id='x141-style';
+    st.textContent=
+     /* المتغيرات: ارتفاع الشريط المقاس + تدرج الهوية الموحد تيليغرام × إنستقرام */
+     ':root{--x141barh:58px;--x141grad:linear-gradient(135deg,#229ED9 0%,#7C3AED 52%,#E1306C 100%)}'+
+     /* لا حجب أبدًا: المحتوى يفتح تحت الشريط بمقدار ارتفاعه الحقيقي المقاس + هامش أمان */
+     'body.x136pad{padding-top:calc(env(safe-area-inset-top,0px) + var(--x141barh) + 6px)!important}'+
+     'html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--x141barh) + 12px)!important}'+
+     'h2.sec15,.pv98,.x38-tabs,.lesson-header,.x51-hero,.x48-hero{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--x141barh) + 14px)!important}'+
+     /* الشريط ثابت أعلى الشاشة دائمًا وفوق كل شيء */
+     '#x136bar{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:900!important}'+
+     /* عنوان في الوسط تمامًا وسهم رجوع طائر على حافة البداية */
+     '#x136bar .x136back{position:absolute!important;inset-inline-start:12px!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important}'+
+     '#x136bar .x136back:active{transform:translateY(-50%) scale(.9)!important}'+
+     '#x136bar .x136t{align-items:center!important;text-align:center!important;padding-inline:46px!important}'+
+     /* التوست أسفل الشاشة فوق الشريط السفلي — لا يغطي الشريط العلوي ولا زر الرجوع أبدًا */
+     '#toasts{top:auto!important;bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;align-items:center!important;z-index:4000!important}'+
+     /* صورة الملف دائرة تامة في العرض الكبير (الحلقة الدوارة تبقى) */
+     '#x97avc img{border-radius:50%!important}'+
+     /* هوية الأزرار الموحدة: خليط تيليغرام × إنستقرام */
+     '.btn-primary{background:var(--x141grad)!important;border:none!important;color:#fff!important;box-shadow:0 6px 18px rgba(124,58,237,.30)!important}'+
+     '.btn-primary:active{box-shadow:0 3px 10px rgba(124,58,237,.28)!important}'+
+     'html[data-theme="light"] .btn-primary{background:linear-gradient(135deg,#1B8AC4 0%,#6D28D9 52%,#C22B60 100%)!important}'+
+     '.sec15:before{background:var(--x141grad)!important}'+
+     '#readfill{background:var(--x141grad)!important}'+
+     '#x119-pill{background:linear-gradient(90deg,#229ED9,#7C3AED,#E1306C)!important;box-shadow:0 0 14px rgba(225,48,108,.45)!important}'+
+     '.bnav .bnav-btn .x97line{background:linear-gradient(90deg,#229ED9,#7C3AED,#E1306C)!important;box-shadow:0 0 6px 1px rgba(124,58,237,.65)!important}'+
+     /* أزرار صفحة الملف: تدرج موحد هادئ من الخليط نفسه (خارج الخطر والخروج) */
+     '.pv98 .btn:not(.pv98-out):not(.pv98-del):not(.btn-danger-ghost){border-color:rgba(124,58,237,.28)!important;background:linear-gradient(125deg,rgba(34,158,217,.13),rgba(124,58,237,.09),rgba(225,48,108,.07))!important}'+
+     /* عناوين أقسام الملف في الوسط */
+     '.pv98-t{text-align:center!important}'+
+     /* سطح المكتب: الشريط المتمركز كما هو */
+     '@media(min-width:900px){#x136bar{left:calc(50% - 320px)!important;right:calc(50% - 320px)!important}}';
+    (document.head||document.documentElement).appendChild(st);
+  }catch(eC1){}
+}
+try{x141Css()}catch(eS1){}
+
+/* ---------- 3) مصحح لغوي خفيف: أخطاء إملائية دقيقة لا تمس المعادلات ولا المفاتيح ---------- */
+var X141_TXT=[[/محفوطة/g,'محفوظة'],[/بالنسبه/g,'بالنسبة'],[/لروية/g,'لرؤية'],[/علمنًا/g,'علمًا']];
+function x141Sweep(root){
+  try{
+    var w=root||document.body;
+    if(!w||!w.querySelectorAll)return;
+    var els=w.querySelectorAll('h1,h2,h3,h4,p,span,button,li,a,b,div');
+    for(var i=0;i<els.length;i++){
+      var el=els[i];
+      if(el.getAttribute&&el.getAttribute('data-x141f')==='1')continue;
+      if(el.childNodes&&el.childNodes.length===1&&el.childNodes[0].nodeType===3){
+        var t=el.childNodes[0].nodeValue;
+        if(t&&t.length>2){
+          var o=t,chg=false;
+          for(var k=0;k<X141_TXT.length;k++){try{var n=o.replace(X141_TXT[k][0],X141_TXT[k][1]);if(n!==o){o=n;chg=true}}catch(eT0){}}
+          if(chg){
+            try{el.childNodes[0].nodeValue=o;el.setAttribute('data-x141f','1')}catch(eT1){}
+          }else{
+            try{el.setAttribute('data-x141f','1')}catch(eT2){}
+          }
+        }
+      }
+    }
+  }catch(eS2){}
+}
+var __x141R2=render;
+render=function(){var o=__x141R2();try{x141Sweep()}catch(eX2){}return o};
+try{x141Sweep()}catch(eS3){}
+try{setTimeout(function(){try{x141Sweep()}catch(eS4){}},500)}catch(eT2){}
+
+/* ---------- 4) ختم الإصدار 137.1 — الكلمة الأخيرة بعد كل الطبقات ---------- */
+try{APP_META.ver='137.1';APP_META.date='2026-12-17';APP_META.lastUpdate='2026-12-17';}catch(eVF){}
+try{
+  APP_META.notes='الإصدار 137.1 «الشريط الأمير وسلامة الواجهة»: الشريط العلوي يقيس ارتفاعه الحقيقي بنفسه ويفتح للمحتوى مساحة تامة فلا يحجب صورة ولا عنوانًا ولا زرًا على أي جهاز، وعنوان الشريط صار في الوسط تمامًا بأسلوب تيليغرام × إنستقرام وسهم الرجوع طائر على الحافة لا يقف في وجهه، ورسائل التنبيه نزلت أسفل الشاشة فوق الشريط السفلي فلا تغطي الرجوع ولا العنوان أبدًا، وصورة الملف في العرض الكبير عادت دائرةً تامة مع بقاء حلقتها الدوارة، وهوية ألوان موحدة لكل الأزرار والمؤشرات بخليط تيليغرام × إنستقرام (أزرق → بنفسجي → وردي)، وعناوين أقسام الملف في الوسط، مع تصحيحات إملائية دقيقة.';
+  if(APP_META.changelog&&APP_META.changelog.unshift){
+    APP_META.changelog.unshift({ver:'137.1',date:'2026-12-17',notes:'الشريط الأمير وسلامة الواجهة: الشريط العلوي يقيس ارتفاعه فلا يحجب شيئًا، عنوان في الوسط وسهم طائر، التوست أسفل الشاشة، صورة الملف دائرة تامة، ألوان أزرار موحدة تيليغرام × إنستقرام، عناوين الأقسام في الوسط، وتصحيحات إملائية.'});
+  }
+}catch(eN1){}
+window.x141t={ver:APP_META.ver};
 })();
