@@ -3,11 +3,17 @@
    أي عامل خدمة قديم على أي جهاز يُستبدل تلقائيًا من أول فتح (الشافي العالمي).
    135.0: نافذة التطبيق المثبت (standalone) تُخدَم من الذاكرة — لا تحديث صامت؛
    تبويب المتصفح يبقى شبكة أولًا (تحديث تلقائي). التحديث في التطبيق بزر المستخدم.
+   139.0-س: الجذر './' أزيل من مدخلات CORE/EXTRA (عدا الجذر نفسه) و'__mode' صار بلا './':
+   المسارات النسبية تعمل حرفيًا في عامل الخدمة، لكن محدّث الإصدارات القديمة (137.1/138.x)
+   كان يستخرجها بترديد '(./...)' فيحمّل x-app.js مرتين (3.9 ميغا) ويجرب __mode الوحيد بـ404
+   فيفشل كل تحديث ويبقى الجهاز عالقًا على إصداره — الآن قائمة المحدّث القديم 7 ملفات صغيرة (~350 كيلوبايت)
+   تكتمل دائمًا ثم يقفز الجهاز للإصدار الجديد من الشبكة، والتثبيت الكامل بلا إنترنت يبقى مكفولًا
+   بتثبيت عامل الخدمة نفسه (fetch+put بنفس المسارات النسبية).
    © 2026 مؤسسة X.HAK */
 var VERSION='x-v139.0';
-var CORE=['./','./index.html','./versions.json','./manifest.json','./icon-512.png','./css/x.css','./css/x.css?v=133.0','./js/00-keys.js'];
+var CORE=['./','index.html','versions.json','manifest.json','icon-512.png','css/x.css','css/x.css?v=133.0','js/00-keys.js'];
 /* 135.0: الملفات الكبيرة تُحفظ بعد التفعيل في الخلفية بمحاولات متكررة — فشل شبكة أثناءها لا يعطل شيئًا */
-var EXTRA=['./js/x-app.js','./js/x-app.js?v=139.0','./js/02-katex.min.js','./js/03-katex-auto.min.js'];
+var EXTRA=['js/x-app.js','js/x-app.js?v=139.0','js/02-katex.min.js','js/03-katex-auto.min.js'];
 /* 134.0: تثبيت لا يمكن أن يفشل — الملفات الحرجة الصغيرة فقط قبل التفعيل (3 محاولات لكل ملف)،
    فلا يبقى عامل خدمة قديم عالقًا لأن فشل تنزيل ملف كبير أبدًا. والملفات الكبيرة تُكمل في الخلفية بعد التفعيل. */
 function x132PutOne(c,u,tries){
@@ -48,7 +54,7 @@ var X135_MCACHE='x135mode';
 function x135Mode(){
   if(X135_MODE){return Promise.resolve(X135_MODE)}
   try{
-    return caches.open(X135_MCACHE).then(function(c){return c.match('./__mode')}).then(function(r){
+    return caches.open(X135_MCACHE).then(function(c){return c.match('__mode')}).then(function(r){
       return r?r.text():null;
     }).then(function(t){
       X135_MODE=(t==='sa'||t==='web')?t:null;
@@ -61,10 +67,10 @@ self.addEventListener('message',function(e){
   try{
     if(e.data==='x135sa'||(e.data&&e.data.x135sa)){
       X135_MODE='sa';
-      caches.open(X135_MCACHE).then(function(c){return c.put('./__mode',new Response('sa'))}).catch(function(eM1){});
+      caches.open(X135_MCACHE).then(function(c){return c.put('__mode',new Response('sa'))}).catch(function(eM1){});
     }else if(e.data==='x135web'||(e.data&&e.data.x135web)){
       X135_MODE='web';
-      caches.open(X135_MCACHE).then(function(c){return c.put('./__mode',new Response('web'))}).catch(function(eM2){});
+      caches.open(X135_MCACHE).then(function(c){return c.put('__mode',new Response('web'))}).catch(function(eM2){});
     }
   }catch(eM3){}
 });
