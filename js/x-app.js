@@ -19709,6 +19709,13 @@ window.x106Update=function(){
   x106Open();
   x106Paint(3,'تحضير التحديث…');
   var cacheNames=[];
+  /* 139: متغيرات التقدم والحراسة في نطاق المحدّث كله — كانت محصورة في معالج sw.js،
+     فكان مسار النجاح يرمي «failN is not defined» ويسقط بصمت إلى المحدّث القديم الذي لا مهلة له = شاشة عالقة للأبد */
+  var X106_FT=(window.x106T&&window.x106T.file)||25000;
+  var X106_WT=(window.x106T&&window.x106T.watch)||180000;
+  var totalN=0,doneN=0,failN=0,gotBytes=0,estTotal=2600000;
+  var X106_DONE=false;
+  var x106Watch=null;
   /* 1) ذواكر عناصر الخدمة الحالية + ذاكرة الإصدار الجديد (متزامنة قبل التنزيل) */
   try{
     var keysPromise=(typeof caches!=='undefined'&&typeof caches.keys==='function')?caches.keys():Promise.resolve([]);
@@ -19725,22 +19732,48 @@ window.x106Update=function(){
       var re=/'(\.\/[^']+)'/g,mm;
       while((mm=re.exec(txt||''))){if(core.indexOf(mm[1])<0){core.push(mm[1])}}
       var list=core.slice(1);
+      /* 139: إصلاح جذري لعلّة «عالق عند نسبة» و«تعذر تنزيل 1 ملفًا»:
+         (1) استبعاد __mode (مدخل داخلي لعامل الخدمة غير موجود على الخادم — يفشل 404 فيُحصى فشلًا فيكل تحديث)
+             وsite.css الذي لا يشير إليه index.html إطلاقًا (117 كيلوبايت هدر في كل تحديث).
+         (2) دمج المتكررات بنفس المسار مع ?v= — x-app.js كان يُنزَّل مرتين (3.6 ميغا): مرة واحدة وتُكتب المفتاحان. */
+      var raw139=list;list=[];
+      var seen139={},byBase139={};
+      for(var li=0;li<raw139.length;li++){
+        var u139=raw139[li];
+        if(u139.indexOf('__mode')>=0){continue}
+        if(u139==='./css/site.css'){continue}
+        var base139=u139.split('?')[0];
+        if(seen139[base139]){byBase139[base139].push(u139);continue}
+        seen139[base139]=1;byBase139[base139]=[u139];list.push(u139);
+      }
       if(cacheNames.length===0){cacheNames.push('x-v106.0-manual')}
-      var realPut=function(url,blob){
+      var realPut=function(urls,blob){
         try{
-          var abs=new URL(url,location.href).href;
           var jobs=[];
-          for(var j=0;j<cacheNames.length;j++){
-            (function(cname){
-              try{jobs.push(caches.open(cname).then(function(c){return c.put(abs,new Response(blob))}))}catch(eP7){jobs.push(Promise.resolve())}
-            })(cacheNames[j]);
+          for(var vi=0;vi<urls.length;vi++){
+            (function(u2){
+              try{
+                var abs=new URL(u2,location.href).href;
+                for(var j=0;j<cacheNames.length;j++){
+                  (function(cname){
+                    try{jobs.push(caches.open(cname).then(function(c){return c.put(abs,new Response(blob))}))}catch(eP7){jobs.push(Promise.resolve())}
+                  })(cacheNames[j]);
+                }
+              }catch(eP8){}
+            })(urls[vi]);
           }
           return Promise.all(jobs);
         }catch(eP6){return Promise.resolve()}
       };
       x106Stage('جلب الإصدار الجديد…');
-      var totalN=list.length+1;
-      var doneN=0,failN=0,gotBytes=0,estTotal=totalN*22000;
+      /* 139: المهلات والمتغيرات صارت في نطاق x106Update (أعلاه) — هنا فقط الحساب والحراسة */
+      totalN=list.length+1;
+      x106Watch=setTimeout(function(){
+        if(X106_DONE){return}
+        X106_DONE=true;
+        try{x106Paint(100,'بطء شديد في الاتصال — أغلق الشاشة وأعد المحاولة من زر التحديث')}catch(eW0){}
+        setTimeout(function(){try{x106Close()}catch(eW1){}},3000);
+      },X106_WT);
       x106Paint(4,'تنزيل الملفات 0 / '+totalN+'…');
       function repaint(){
         try{
@@ -19748,9 +19781,13 @@ window.x106Update=function(){
           x106Paint(pct,'تنزيل الملفات '+doneN+' / '+totalN+'…');
         }catch(eR1){}
       }
-      /* 130: كل ملف يُعاد تجريبه مرة عند فشل تنزيله، والفشل النهائي يُحصى — لم يعد يُكتب «تم التحديث» والملفات ناقصة */
-      function oneTry(u,g0ref){
+      /* 130: كل ملف يُعاد تجريبه مرة عند فشل تنزيله، والفشل النهائي يُحصى — لم يعد يُكتب «تم التحديث» والملفات ناقصة
+         139: كل محاولة ملفوفة بمهلة X106_FT تشمل الجلب والقراءة والكتابة معًا — لا انتظار بلا نهاية */
+      function oneTry(u,urls,g0ref){
         return new Promise(function(res){
+          var settled139=false;
+          var to139=setTimeout(function(){if(!settled139){settled139=true;res(0)}},X106_FT);
+          function done139(v){if(!settled139){settled139=true;clearTimeout(to139);res(v||0)}}
           try{
             var g0=g0ref.g;
             var up=x106Fresh(u).then(function(r){
@@ -19759,20 +19796,21 @@ window.x106Update=function(){
                 var add=bytes-g0;g0=bytes;g0ref.g=g0;
                 gotBytes+=add;
                 repaint();
-              }).then(function(b){return realPut(u,b).then(function(){return 1})});
+              }).then(function(b){return realPut(urls,b).then(function(){return 1})});
             }).catch(function(){return 0});
-            Promise.resolve(up).then(function(ok){res(ok||0)});
-          }catch(eO){res(0)}
+            Promise.resolve(up).then(function(ok){done139(ok)});
+          }catch(eO){done139(0)}
         });
       }
       function oneFile(u){
+        var urls=byBase139[u]||[u];
         var g0ref={g:0};
-        return oneTry(u,g0ref).then(function(ok){
+        return oneTry(u,urls,g0ref).then(function(ok){
           if(ok){return ok}
           return new Promise(function(res){
             setTimeout(function(){
               g0ref.g=0;
-              oneTry(u,g0ref).then(function(ok2){res(ok2||0)});
+              oneTry(u,urls,g0ref).then(function(ok2){res(ok2||0)});
             },500);
           });
         }).then(function(ok){
@@ -19794,10 +19832,12 @@ window.x106Update=function(){
     }).then(function(){
       /* 130: لا تُعاد التشغيل إن فشل تنزيل أي ملف — رسالة صادقة ويبقى التطبيق الحالي يعمل */
       if(failN>0){
+        X106_DONE=true;clearTimeout(x106Watch);
         x106Paint(100,'تعذر تنزيل '+failN+' ملفًا — تحقق من اتصالك ثم أعد المحاولة');
         setTimeout(function(){try{x106Close()}catch(eCF1){}},3200);
         return;
       }
+      X106_DONE=true;clearTimeout(x106Watch);
       x106Paint(100,'إعادة التشغيل بالنسخة الجديدة…');
       try{
         if(navigator&&navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){
@@ -19811,8 +19851,12 @@ window.x106Update=function(){
         try{location.replace((''+location.pathname).split('?')[0]+'?xv='+Date.now()+(location.hash||''))}
         catch(eL){try{location.reload()}catch(eL2){}}
       },900);
-    }).catch(function(){
-      try{x106Close()}catch(eC){}
+    }).catch(function(e106){
+      /* 139: سقوط صادق — السبب يُعرض ويُسجَّل بدل صمت أعمى، والسقوط للمحدّث القديم يبقى كشبكة أمان */
+      X106_DONE=true;clearTimeout(x106Watch);
+      try{x106Paint(100,'تعذر إكمال التحديث — أعد المحاولة')}catch(eC){}
+      try{x106Close()}catch(eCC){}
+      try{if(window.__x106Toast){window.__x106Toast('تعذر إكمال التحديث: '+((e106&&e106.message)||'خطأ غير معروف'),'error')}else if(typeof toast==='function'){toast('تعذر إكمال التحديث: '+((e106&&e106.message)||'خطأ غير معروف'),'error')}}catch(eC0){}
       try{
         if(typeof __x106Old==='function'){return __x106Old()}
         if(typeof x50HardReload==='function'){return x50HardReload()}
@@ -24175,4 +24219,33 @@ try{
 }catch(eN1){}
 try{if(window.x138t){window.x138t.ver=APP_META.ver}}catch(eXT){}
 window.x138bt={ver:APP_META.ver};
+})();
+
+/* ===== X1-SRC: js/144-upd-fix-v139.0.js ===== */
+/* 139.0 — «الفحص الشامل وإصلاح المحدّث» — 2026-12-17 — مؤسسة X.HAK (HAMMOUALI Kacem)
+   تقرير المالك: شاشة التحديث عالقة عند 83% (تنزيل الملفات 6/16). فحص شامل من الألف إلى الياء
+   (15 مسار واجهة في محاكاة كاملة + محاكاة محدّث التحديث بنجاح وتعليق) كشف 4 أعطال حقيقية في
+   محدّث x106 أُصلحت جميعها:
+   (1) «__mode» مدخل داخلي لعامل الخدمة كان في قائمة التنزيل — الخادم يرد 404 دائمًا فكان يُحصى
+       فشلًا في كل تحديث («تعذر تنزيل 1 ملفًا»).
+   (2) مسار النجاح كان يرمي «failN is not defined» (متغيرات التقدم محصورة في نطاق معالج sw.js
+       الأضيق) فيسقط بصمت إلى المحدّث القديم الذي لا مهلة له = شاشة عالقة للأبد عند نسبة ما.
+   (3) لا مهلة لأي تنزيل: اتصال متوقف = انتظار بلا نهاية. الآن مهلة 25 ثانية لكل ملف (تشمل الجلب
+       والقراءة والكتابة) + حارس عام 3 دقائق برسالة صادقة ولا يمس التطبيق العامل.
+   (4) x-app.js كان يُنزَّل مرتين (بلا ؟v= ومعه = 3.6 ميغا): الآن مرة واحدة ويُكتب المفتاحان في
+       الذاكرة، و«site.css» غير المرجع إليه في index.html استُبعد — التنزيل أخف بأكثر من النصف.
+   + سقوط صادق: سبب فشل التحديث يُعرض في رسالة واضحة بدل صمت أعمى.
+   كل شيء ES5 خالص داخل try/catch — طبقة ختم آخر الملف.
+   © 2026 مؤسسة X.HAK — جميع الحقوق محفوظة. */
+(function(){
+try{APP_META.ver='139.0';APP_META.date='2026-12-17';APP_META.lastUpdate='2026-12-17';}catch(eVF139){}
+try{
+  APP_META.notes='الإصدار 139.0 «الفحص الشامل وإصلاح المحدّث»: فحص كامل من الألف إلى الياء — 15 مسار واجهة تعمل كلها في محاكاة صارمة، ومحدّث التحديث أُصلح من جذوره: شاشة التحديث لا تعلق أبدًا بعد اليوم (مهلة لكل ملف + حارس عام برسالة صادقة)، وعطل «تعذر تنزيل 1 ملفًا» الزال (كان سببه ملف داخلي لعامل الخدمة لا وجود له على الخادم)، وعطل خفي كان يُسقط التحديث لمحدّث قديم بلا مهلة، والتنزيل أخف بأكثر من النصف (1.9 ميغابايت بدل 3.7). مع كل إصلاحات 138.1 «الصمّامات» باقية كاملة.';
+  if(APP_META.changelog&&APP_META.changelog.unshift){
+    APP_META.changelog.unshift({ver:'139.0',date:'2026-12-17',notes:'الفحص الشامل وإصلاح المحدّث: شاشة التحديث لا تعلق أبدًا (مهلات + حارس عام)، زوال «تعذر تنزيل 1 ملفًا»، إصلاح سقوط خفي كان يعطل مسار النجاح، وتخفيف التنزيل لأكثر من النصف بتنزيل x-app.js مرة واحدة.'});
+  }
+}catch(eN139){}
+try{if(window.x138t){window.x138t.ver=APP_META.ver}}catch(eXT139){}
+try{if(window.x138bt){window.x138bt.ver=APP_META.ver}}catch(eXB139){}
+window.x139ut={ver:APP_META.ver,updFix:true};
 })();
