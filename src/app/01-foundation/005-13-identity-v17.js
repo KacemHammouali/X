@@ -12,7 +12,7 @@ var X17I={
  chart:'<path d="M5 20v-6"/><path d="M12 20V7"/><path d="M19 20v-10"/><path d="M3 21h18"/>',
  user:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1-3.6 3.8-5.4 7-5.4s6 1.8 7 5.4"/>',
  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.7"/><path d="M12 18.8v2.7"/><path d="M2.5 12h2.7"/><path d="M18.8 12h2.7"/><path d="M5.3 5.3l1.9 1.9"/><path d="M16.8 16.8l1.9 1.9"/><path d="M18.7 5.3l-1.9 1.9"/><path d="M7.2 16.8l-1.9 1.9"/>',
- book:'<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>',
+ book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
  atom:'<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9.5" ry="4"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(120 12 12)"/>',
  arrow:'<path d="M19 12H6"/><path d="m13 6-6 6 6 6"/>',
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4 12H2"/><path d="M22 12h-2"/><path d="M5 5l1.5 1.5"/><path d="M17.5 17.5 19 19"/><path d="M19 5l-1.5 1.5"/><path d="M6.5 17.5 5 19"/>',

@@ -86,7 +86,7 @@ function x89Send(subject,body,from,onResult){
     try{navigator.clipboard.writeText('[منصة X] '+subject+'\n\n'+full)}catch(e3){}
     try{
       if(msg&&(''+msg).toLowerCase().indexOf('activat')>=0){
-        toast('📩 يتطلب الإرسال تفعيلًا لمرة واحدة: افتح بريد الإدارة واضغط زر التفعيل في رسالة FormSubmit ثم أعد المحاولة','info');
+        toast('⚠️ تعذر الإرسال الآن — تحقق من اتصال الإنترنت ثم أعد المحاولة (نُسخ نص رسالتك للحفظ)','info');
       }else{
         toast('⚠️ تعذر الإرسال التلقائي — تحقق من اتصال الإنترنت ثم أعد المحاولة (نُسخ نص رسالتك للحفظ)','error');
       }
@@ -94,13 +94,14 @@ function x89Send(subject,body,from,onResult){
     if(typeof onResult==='function'){try{onResult(false,true)}catch(e5){}}
   };
   try{
-    fetch('https://formsubmit.co/ajax/'+encodeURIComponent(em),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'[منصة X] '+subject,name:(from?('مستخدم منصة X — '+from):'زائر منصة X'),email:(from||em),_replyto:(from||em),message:full})})
-    .then(function(r){return r.json()})
-    .then(function(j){
-      if(j&&(j.success===true||j.success==='true')){okFn()}
-      else{failFn((j&&j.message)||'')}
-    })
-    .catch(function(err){failFn('')});
+    var ej89=function(){
+      try{
+        if(typeof x25EJSSend==='function'){x25EJSSend('[منصة X] '+subject,full,(from||''),okFn,function(){failFn('')});return}
+      }catch(eE1){}
+      failFn('');
+    };
+    if(typeof x25W3FSend==='function'){x25W3FSend('[منصة X] '+subject,full,(from||''),okFn,function(){ej89()});return}
+    ej89();
   }catch(eX){failFn('')}
 }
 window.x19Send=function(subject,body,from,onResult){try{x89Send(subject,body,from,onResult)}catch(e0){if(typeof onResult==='function'){try{onResult(false,false)}catch(e1){}}}};

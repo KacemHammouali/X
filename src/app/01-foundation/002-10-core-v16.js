@@ -208,16 +208,20 @@ function sendMsg(){
   var btn=document.getElementById('sendMsg');
   var old=(btn&&btn.textContent)||'';
   try{if(btn){btn.disabled=true;btn.textContent='⏳ جارٍ الإرسال…'}}catch(e3){}
-  fetch('https://formsubmit.co/ajax/kasembouhonali@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'[منصة X] '+ty,_replyto:em,email:em,message:bd})})
-  .then(function(r){
-    try{if(btn){btn.disabled=false;btn.textContent=old}}catch(e3){}
-    if(r&&r.ok){toast('✅ أُرسلت رسالتك بنجاح، شكرًا لك!','success');if(b)b.value='';if(e)e.value=''}
-    else{toast('⚠️ تعذر الإرسال — تحقق من الاتصال وأعد المحاولة','error')}
-  })
-  .catch(function(){
-    try{if(btn){btn.disabled=false;btn.textContent=old}}catch(e3){}
-    toast('⚠️ تعذر الإرسال — تحقق من الاتصال بالإنترنت ثم أعد المحاولة','error');
-  });
+  try{
+    if(typeof x25W3FSend==='function'){
+      x25W3FSend('[منصة X] '+ty,bd+'\n\n— من: '+em,em,function(){
+        try{if(btn){btn.disabled=false;btn.textContent=old}}catch(e3){}
+        toast('✅ أُرسلت رسالتك بنجاح، شكرًا لك!','success');if(b)b.value='';if(e)e.value='';
+      },function(){
+        try{if(btn){btn.disabled=false;btn.textContent=old}}catch(e3){}
+        toast('⚠️ تعذر الإرسال — تحقق من الاتصال وأعد المحاولة','error');
+      });
+      return;
+    }
+  }catch(eW0){}
+  try{if(btn){btn.disabled=false;btn.textContent=old}}catch(e3){}
+  toast('⚠️ خدمة الإرسال غير مهيأة — استخدم قنوات التواصل في صفحة الرسائل','error');
 }
 function renderNavbar(){
   var links=navLinkHTML('home','الرئيسية')+navLinkHTML('subject/math','الرياضيات')+navLinkHTML('subject/phys','الفيزياء والكيمياء')+navLinkHTML('dash','تقدّمي');

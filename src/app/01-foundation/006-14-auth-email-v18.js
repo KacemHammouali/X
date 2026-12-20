@@ -172,22 +172,43 @@ function logoutUser(){
 }
 function xChangeEmail(){
   var cur=(USER.session&&USER.session.user&&USER.session.user.email)||'';
-  var ne=window.prompt('بريدك الحالي: '+cur+'\nاكتب بريدك الجديد:',cur);
+  var ne=window.prompt('بريدك الحالي: '+cur+'\nاكتب بريدك الجديد — ستصل إليه رسالة تحقق ويكتمل التغيير بعد تأكيدها:',cur);
   if(ne===null)return;
   ne=(''+ne).trim();
   if(!ne){toast('❌ اكتب بريدًا صالحًا');return}
   if(!validEmail(ne)){toast('❌ بريد غير صالح');return}
-  XAUTH18.email=ne;
-  x18SaveUser(USER.profile);
-  toast('✅ تم تحديث بريدك — استعمله للدخول في المرة القادمة');
-  render();
+  if(!(typeof SB!=='undefined'&&SB&&SB.ready&&SB.client&&SB.client.auth&&SB.client.auth.updateUser)){toast('⚠️ تغيير البريد يحتاج خدمة الحسابات — تأكد من اتصالك ثم أعد المحاولة','error');return}
+  toast('⏳ جارٍ تحديث البريد على الخادم…','info');
+  SB.client.auth.updateUser({email:ne}).then(function(r){
+    if(r&&r.error){toast('❌ تعذر التغيير: '+((r.error&&r.error.message)||'خطأ من الخادم'),'error');return}
+    try{XAUTH18.email=ne;x18SaveUser(USER.profile)}catch(e0){}
+    toast('📩 وصل الطلب للخادم — أكّد بريدك الجديد من رسالة التحقق ليكتمل التغيير','success');
+    try{render()}catch(e1){}
+  }).catch(function(){toast('❌ انقطع الاتصال — أعد المحاولة','error')});
 }
 function xDeleteAccount(){
-  if(!window.confirm('سيُحذف حسابك وبياناتك الشخصية من هذا الجهاز نهائيًا. هل أنت متأكد؟'))return;
-  try{localStorage.removeItem('x18_user')}catch(e){stSet('x18_user',null)}
-  USER.session=null;USER.profile=null;
-  toast('🗑️ حُذف حسابك وبياناتك من هذا الجهاز');
-  navigate('home');
+  if(!window.confirm('سيُسجَّل «طلب حذف الحساب وبياناته» إلى إدارة المنصة وفق سياسة الخصوصية، ثم تُسجَّل خروجك وتُمسح بياناتك من هذا الجهاز. لا يمكن التراجع بعد تنفيذ الإدارة. هل أنت متأكد؟'))return;
+  if(!window.confirm('تأكيد أخير: هل تريد إرسال طلب حذف الحساب فعلًا؟'))return;
+  var finish=function(sent){
+    try{localStorage.removeItem('x18_user')}catch(e0){stSet('x18_user',null)}
+    try{USER.session=null;USER.profile=null}catch(e1){}
+    if(sent){toast('📨 سُجّل طلب حذف حسابك — ستنفذه الإدارة وفق سياسة الخصوصية وتم مسح بياناتك من هذا الجهاز','success')}
+    else{toast('🧹 مُسحت بياناتك من هذا الجهاز — تعذر إرسال الطلب للخادم، أعد المحاولة لاحقًا','error')}
+    try{navigate('home')}catch(e2){}
+  };
+  var uid='',uem='';
+  try{uid=USER.session.user.id||'';uem=USER.session.user.email||''}catch(e3){}
+  if(typeof SB!=='undefined'&&SB&&SB.ready&&SB.client&&SB.client.from){
+    SB.client.from('delete_requests').insert({user_id:uid,email:uem,note:'طلب حذف من الواجهة'}).then(function(r){
+      var sent=!(r&&r.error);
+      try{
+        if(sent&&SB.client.auth&&SB.client.auth.signOut){SB.client.auth.signOut()}
+      }catch(e4){}
+      finish(sent);
+    }).catch(function(){finish(false)});
+    return;
+  }
+  finish(false);
 }
 function xPickAvatar(){
   var inp=null;

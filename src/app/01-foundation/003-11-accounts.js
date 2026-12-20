@@ -547,7 +547,7 @@ function xSect(title,inner){return '<div class="set-card glass-strong"><h3>'+tit
 function renderSettingsPage12Base(){
   var h='<div class="fade-in set-wrap"><h2 class="sec15">⚙️ الإعدادات</h2>';
   h+=xSect('🎨 المظهر',
-   '<div class="set-line"><span>الوضع</span><div class="pills">'+xPill('theme',XCFG.theme,'dark','🌙 داكن')+xPill('theme',XCFG.theme,'light','☀️ فاتح')+xPill('theme',XCFG.theme,'auto','🌗 تلقائي (حسب الجهاز)')+'</div></div>'+
+   '<div class="set-line"><span>الوضع</span><div class="pills">'+xPill('theme',XCFG.theme,'dark','🌙 داكن')+xPill('theme',XCFG.theme,'light','☀️ فاتح')+xPill('theme',XCFG.theme,'auto','🌗 تلقائي')+'</div></div>'+
    '<div class="set-line"><span>لون التمييز</span><div class="pills">'+
    '<button class="xdot'+(XCFG.accent==='blue'?' on':'')+'" style="background:#6ab3f3" onclick="setX(\'accent\',\'blue\')" aria-label="أزرق"></button>'+
    '<button class="xdot'+(XCFG.accent==='teal'?' on':'')+'" style="background:#5ec8b8" onclick="setX(\'accent\',\'teal\')" aria-label="تركوازي"></button>'+

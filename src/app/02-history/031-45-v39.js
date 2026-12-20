@@ -294,13 +294,31 @@ x35Files=function(force,cb){
 /* 41.5 تحديث المكتبة يبقى في صفحته — لا قفز إلى الرئيسية */
 function x33LibReload(){
   X33_PDFS=null;
+  try{var b0=document.getElementById('x33-reload');if(b0){b0.disabled=true;b0.textContent='⏳ جارٍ التحديث…'}}catch(e0){}
   toast('🔄 نحدّث المكتبة…','info');
-  x30Files(true,function(){try{X30_HASH=ROUTE;render()}catch(e){}});
+  x30Files(true,function(list,why){
+    try{var b1=document.getElementById('x33-reload');if(b1){b1.disabled=false;b1.textContent='🔄 تحديث المكتبة'}}catch(e1){}
+    try{
+      if(list){toast(list.length?('✅ تم التحديث — '+list.length+' ملفًا'):('✅ تم التحديث — المكتبة فارغة حاليًا'),'success')}
+      else if(why==='e404'){toast('✅ تم التحديث — المكتبة فارغة حاليًا','success')}
+      else{toast('⚠️ تعذر الاتصال بالخادم — تُعرض النسخة المحفوظة على جهازك','error')}
+    }catch(e2){}
+    try{X30_HASH=ROUTE;render()}catch(e3){}
+  });
 }
 function x35VidReload(){
   X35_VIDS=null;
+  try{var c0=document.getElementById('x35-reload');if(c0){c0.disabled=true;c0.textContent='⏳ جارٍ التحديث…'}}catch(eC0){}
   toast('🔄 نحدّث مكتبة الفيديو…','info');
-  x35Files(true,function(){try{X30_HASH=ROUTE;render()}catch(e){}});
+  x35Files(true,function(list,why){
+    try{var c1=document.getElementById('x35-reload');if(c1){c1.disabled=false;c1.textContent='🔄 تحديث المكتبة'}}catch(eC1){}
+    try{
+      if(list){toast(list.length?('✅ تم التحديث — '+list.length+' فيديو'):('✅ تم التحديث — المكتبة فارغة حاليًا'),'success')}
+      else if(why==='e404'){toast('✅ تم التحديث — المكتبة فارغة حاليًا','success')}
+      else{toast('⚠️ تعذر الاتصال بالخادم — تُعرض النسخة المحفوظة على جهازك','error')}
+    }catch(eC2){}
+    try{X30_HASH=ROUTE;render()}catch(eC3){}
+  });
 }
 /* 41.6 الشاشة الكاملة مفتاح واحد: نفس الزر يدخل ويخرج + زر خروج ظاهر داخلها */
 function x41FSNow(){
@@ -752,7 +770,7 @@ renderAdminPage18=function(){
   return h;
 };
 /* 44.ح الإشعارات: أي مزوّد جديد يعمل عبر رابط سكربته — SendPulse أو Gravitec أو غيرهما */
-var X44_PUSH_SRC='https://web.webpushs.com/js/push/272eeb2577f3407a2bef12f4ec1c7769_1.js';
+var X44_PUSH_SRC='';
 function x44InitCustomPush(){
   if(!X44_PUSH_SRC){return}
   try{
@@ -1124,8 +1142,7 @@ function x45vMsgCenter(){
   return '<div class="set-card glass-strong"><h3>📩 رسائل التلاميذ</h3>'+
    '<p class="set-note">كل تسجيل جديد وكل إبلاغ يصل فورًا إلى بريد مؤسسة '+X45V_ORG+' — تُرسَل رسالة التسجيل من بريد التلميذ نفسه أو في الخلفية تلقائيًا، فلا تحتاج أي تهيئة: افتح Gmail وسترى كل التسجيلات.</p></div>'+
    '<div class="set-card glass-strong"><h3>📣 إشعارات Push</h3>'+
-   '<p class="set-note">إشعارات الدروس تُرسل من لوحة SendPulse: اختر «Send Notifications»، اكتب العنوان والنص، ثم اضغط «Send» — تصل لكل المشتركين باسم «منصة X التعليمية» وأيقونتها حتى والتطبيق مغلق.</p>'+
-   '<div class="btn-row"><a class="btn btn-sm btn-primary" href="https://sendpulse.com" target="_blank" rel="noopener">فتح لوحة SendPulse</a></div></div>';
+   '<p class="set-note">الإشعارات الفورية عبر خوادم المنصة (Web Push قياسي) قيد التهيئة وستُفعَّل في تحديث قادم. إذن الإشعارات على الجهاز يُدار من زر «إشعارات المنصة» في الإعدادات.</p></div>';
 }
 var __x45vAdmin=renderAdminPage18;
 renderAdminPage18=function(){
