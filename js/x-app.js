@@ -250,16 +250,20 @@ function sendMsg(){
   var btn=document.getElementById('sendMsg');
   var old=(btn&&btn.textContent)||'';
   try{if(btn){btn.disabled=true;btn.textContent='⏳ جارٍ الإرسال…'}}catch(e3){}
-  fetch('https://formsubmit.co/ajax/kasembouhonali@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'[منصة X] '+ty,_replyto:em,email:em,message:bd})})
-  .then(function(r){
-    try{if(btn){btn.disabled=false;btn.textContent=old}}catch(e3){}
-    if(r&&r.ok){toast('✅ أُرسلت رسالتك بنجاح، شكرًا لك!','success');if(b)b.value='';if(e)e.value=''}
-    else{toast('⚠️ تعذر الإرسال — تحقق من الاتصال وأعد المحاولة','error')}
-  })
-  .catch(function(){
-    try{if(btn){btn.disabled=false;btn.textContent=old}}catch(e3){}
-    toast('⚠️ تعذر الإرسال — تحقق من الاتصال بالإنترنت ثم أعد المحاولة','error');
-  });
+  try{
+    if(typeof x25W3FSend==='function'){
+      x25W3FSend('[منصة X] '+ty,bd+'\n\n— من: '+em,em,function(){
+        try{if(btn){btn.disabled=false;btn.textContent=old}}catch(e3){}
+        toast('✅ أُرسلت رسالتك بنجاح، شكرًا لك!','success');if(b)b.value='';if(e)e.value='';
+      },function(){
+        try{if(btn){btn.disabled=false;btn.textContent=old}}catch(e3){}
+        toast('⚠️ تعذر الإرسال — تحقق من الاتصال وأعد المحاولة','error');
+      });
+      return;
+    }
+  }catch(eW0){}
+  try{if(btn){btn.disabled=false;btn.textContent=old}}catch(e3){}
+  toast('⚠️ خدمة الإرسال غير مهيأة — استخدم قنوات التواصل في صفحة الرسائل','error');
 }
 function renderNavbar(){
   var links=navLinkHTML('home','الرئيسية')+navLinkHTML('subject/math','الرياضيات')+navLinkHTML('subject/phys','الفيزياء والكيمياء')+navLinkHTML('dash','تقدّمي');
@@ -1139,7 +1143,7 @@ function xSect(title,inner){return '<div class="set-card glass-strong"><h3>'+tit
 function renderSettingsPage12Base(){
   var h='<div class="fade-in set-wrap"><h2 class="sec15">⚙️ الإعدادات</h2>';
   h+=xSect('🎨 المظهر',
-   '<div class="set-line"><span>الوضع</span><div class="pills">'+xPill('theme',XCFG.theme,'dark','🌙 داكن')+xPill('theme',XCFG.theme,'light','☀️ فاتح')+xPill('theme',XCFG.theme,'auto','🌗 تلقائي (حسب الجهاز)')+'</div></div>'+
+   '<div class="set-line"><span>الوضع</span><div class="pills">'+xPill('theme',XCFG.theme,'dark','🌙 داكن')+xPill('theme',XCFG.theme,'light','☀️ فاتح')+xPill('theme',XCFG.theme,'auto','🌗 تلقائي')+'</div></div>'+
    '<div class="set-line"><span>لون التمييز</span><div class="pills">'+
    '<button class="xdot'+(XCFG.accent==='blue'?' on':'')+'" style="background:#6ab3f3" onclick="setX(\'accent\',\'blue\')" aria-label="أزرق"></button>'+
    '<button class="xdot'+(XCFG.accent==='teal'?' on':'')+'" style="background:#5ec8b8" onclick="setX(\'accent\',\'teal\')" aria-label="تركوازي"></button>'+
@@ -1588,7 +1592,7 @@ var X17I={
  chart:'<path d="M5 20v-6"/><path d="M12 20V7"/><path d="M19 20v-10"/><path d="M3 21h18"/>',
  user:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1-3.6 3.8-5.4 7-5.4s6 1.8 7 5.4"/>',
  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.7"/><path d="M12 18.8v2.7"/><path d="M2.5 12h2.7"/><path d="M18.8 12h2.7"/><path d="M5.3 5.3l1.9 1.9"/><path d="M16.8 16.8l1.9 1.9"/><path d="M18.7 5.3l-1.9 1.9"/><path d="M7.2 16.8l-1.9 1.9"/>',
- book:'<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>',
+ book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
  atom:'<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9.5" ry="4"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(120 12 12)"/>',
  arrow:'<path d="M19 12H6"/><path d="m13 6-6 6 6 6"/>',
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4 12H2"/><path d="M22 12h-2"/><path d="M5 5l1.5 1.5"/><path d="M17.5 17.5 19 19"/><path d="M19 5l-1.5 1.5"/><path d="M6.5 17.5 5 19"/>',
@@ -1991,22 +1995,43 @@ function logoutUser(){
 }
 function xChangeEmail(){
   var cur=(USER.session&&USER.session.user&&USER.session.user.email)||'';
-  var ne=window.prompt('بريدك الحالي: '+cur+'\nاكتب بريدك الجديد:',cur);
+  var ne=window.prompt('بريدك الحالي: '+cur+'\nاكتب بريدك الجديد — ستصل إليه رسالة تحقق ويكتمل التغيير بعد تأكيدها:',cur);
   if(ne===null)return;
   ne=(''+ne).trim();
   if(!ne){toast('❌ اكتب بريدًا صالحًا');return}
   if(!validEmail(ne)){toast('❌ بريد غير صالح');return}
-  XAUTH18.email=ne;
-  x18SaveUser(USER.profile);
-  toast('✅ تم تحديث بريدك — استعمله للدخول في المرة القادمة');
-  render();
+  if(!(typeof SB!=='undefined'&&SB&&SB.ready&&SB.client&&SB.client.auth&&SB.client.auth.updateUser)){toast('⚠️ تغيير البريد يحتاج خدمة الحسابات — تأكد من اتصالك ثم أعد المحاولة','error');return}
+  toast('⏳ جارٍ تحديث البريد على الخادم…','info');
+  SB.client.auth.updateUser({email:ne}).then(function(r){
+    if(r&&r.error){toast('❌ تعذر التغيير: '+((r.error&&r.error.message)||'خطأ من الخادم'),'error');return}
+    try{XAUTH18.email=ne;x18SaveUser(USER.profile)}catch(e0){}
+    toast('📩 وصل الطلب للخادم — أكّد بريدك الجديد من رسالة التحقق ليكتمل التغيير','success');
+    try{render()}catch(e1){}
+  }).catch(function(){toast('❌ انقطع الاتصال — أعد المحاولة','error')});
 }
 function xDeleteAccount(){
-  if(!window.confirm('سيُحذف حسابك وبياناتك الشخصية من هذا الجهاز نهائيًا. هل أنت متأكد؟'))return;
-  try{localStorage.removeItem('x18_user')}catch(e){stSet('x18_user',null)}
-  USER.session=null;USER.profile=null;
-  toast('🗑️ حُذف حسابك وبياناتك من هذا الجهاز');
-  navigate('home');
+  if(!window.confirm('سيُسجَّل «طلب حذف الحساب وبياناته» إلى إدارة المنصة وفق سياسة الخصوصية، ثم تُسجَّل خروجك وتُمسح بياناتك من هذا الجهاز. لا يمكن التراجع بعد تنفيذ الإدارة. هل أنت متأكد؟'))return;
+  if(!window.confirm('تأكيد أخير: هل تريد إرسال طلب حذف الحساب فعلًا؟'))return;
+  var finish=function(sent){
+    try{localStorage.removeItem('x18_user')}catch(e0){stSet('x18_user',null)}
+    try{USER.session=null;USER.profile=null}catch(e1){}
+    if(sent){toast('📨 سُجّل طلب حذف حسابك — ستنفذه الإدارة وفق سياسة الخصوصية وتم مسح بياناتك من هذا الجهاز','success')}
+    else{toast('🧹 مُسحت بياناتك من هذا الجهاز — تعذر إرسال الطلب للخادم، أعد المحاولة لاحقًا','error')}
+    try{navigate('home')}catch(e2){}
+  };
+  var uid='',uem='';
+  try{uid=USER.session.user.id||'';uem=USER.session.user.email||''}catch(e3){}
+  if(typeof SB!=='undefined'&&SB&&SB.ready&&SB.client&&SB.client.from){
+    SB.client.from('delete_requests').insert({user_id:uid,email:uem,note:'طلب حذف من الواجهة'}).then(function(r){
+      var sent=!(r&&r.error);
+      try{
+        if(sent&&SB.client.auth&&SB.client.auth.signOut){SB.client.auth.signOut()}
+      }catch(e4){}
+      finish(sent);
+    }).catch(function(){finish(false)});
+    return;
+  }
+  finish(false);
 }
 function xPickAvatar(){
   var inp=null;
@@ -2287,17 +2312,14 @@ APP_META.ver='19.0';APP_META.date='2026-10-30';APP_META.notes='الإصدار 19
 
 /* ---- 19.1 الإرسال الصامت عبر خدمة النماذج (بلا فتح تطبيق البريد) ---- */
 function x19Send(subject,body,from){
-  var payload={_subject:subject,_template:'box',message:body};
-  if(from){payload.email=from;payload.name='مستخدم منصة X'}else{payload.name='زائر منصة X'}
   try{
-    fetch('https://formsubmit.co/ajax/'+XOWNER_MAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
-    .then(function(r){return r.json()})
-    .then(function(j){
-      if(j&&(j.success===true||j.success==='true')){toast('✅ تم الإرسال مباشرة إلى بريد المنصة','success')}
-      else{toast('⚠️ تعذر الإرسال — استخدم زر «نسخ الرسالة» أو أعد المحاولة','error')}
-    })
-    .catch(function(e){toast('⚠️ تعذر الإرسال — تحقق من اتصالك بالإنترنت','error')});
-  }catch(e){toast('⚠️ تعذر الإرسال — استخدم زر «نسخ الرسالة»','error')}
+    if(typeof window.x89Send==='function'){window.x89Send(subject,body,from);return}
+    if(typeof x25W3FSend==='function'){
+      x25W3FSend('[منصة X] '+subject,body,(from||''),function(){toast('✅ تم الإرسال إلى إدارة المنصة','success')},function(){toast('⚠️ تعذر الإرسال — استخدم زر «نسخ الرسالة» أو أعد المحاولة','error')});
+      return;
+    }
+  }catch(e0){}
+  toast('⚠️ تعذر الإرسال — استخدم زر «نسخ الرسالة»','error');
 }
 
 /* ---- 19.2 تسجيل صامت: نفس خطوتي الإصدار 18 لكن الإرسال من داخل المنصة ---- */
@@ -2455,16 +2477,12 @@ function x20SendForm(p,ok,fail){
     try{(success?ok:fail)()}catch(e){}
   }
   try{
-    fetch('https://formsubmit.co/ajax/'+encodeURIComponent(XOWNER_MAIL),{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify(p)
-    }).then(function(r){
-      return r.text().then(function(t){
-        done(x20ResponseSucceeded(r.status,t));
-      });
-    }).catch(function(){done(false)});
-  }catch(e){done(false)}
+    var subj20=(''+((p&&p._subject)||'رسالة من منصة X'));
+    var bod20=(''+((p&&p.message)||''));
+    var frm20=(''+((p&&p.email)||''));
+    if(typeof x25W3FSend==='function'){x25W3FSend(subj20,bod20,frm20,function(){done(true)},function(){done(false)});return}
+  }catch(e0){}
+  done(false)
 }
 function x20SendFetch(p,ok,fail){
   /* Kept as a compatibility alias; do not send a second copy after an uncertain response. */
@@ -3792,14 +3810,12 @@ function x20SendForm(p,ok,fail){
     }catch(e){}
   }
   try{
-    fetch('https://formsubmit.co/ajax/'+encodeURIComponent(XOWNER_MAIL),{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify(p)
-    }).then(function(r){
-      return r.text().then(function(t){done(x22Detect(t,r.status))});
-    }).catch(function(){done('fail')});
-  }catch(e){done('fail')}
+    var subj22=(''+((p&&p._subject)||'رسالة من منصة X'));
+    var bod22=(''+((p&&p.message)||''));
+    var frm22=(''+((p&&p.email)||''));
+    if(typeof x25W3FSend==='function'){x25W3FSend(subj22,bod22,frm22,function(){done('ok')},function(){done('fail')});return}
+  }catch(e0){}
+  done('fail')
 }
 
 /* ---- 22.3 الإرسال الموحد: رسائل واضحة + حفظ مؤجل ---- */
@@ -3840,17 +3856,11 @@ function x22OutHTML(){
   var q=x22OutList(),ms=x22MailState(),h='';
   h+='<section class="x17-card fade-in" id="x22-outbox" style="margin:16px auto 0">';
   h+='<h3 style="margin:0 0 4px">📤 صندوق الرسائل المؤجلة</h3>';
-  h+=(ms.activated?'<span class="x22-badge x22-ok">✅ خدمة البريد مفعّلة</span>':'<span class="x22-badge x22-wait">⏳ خدمة البريد بانتظار تفعيل الإدارة (مرة واحدة)</span>');
-  h+='<div class="btn-row" style="margin:4px 0 8px"><button class="btn btn-sm" onclick="x22CheckMail()">🩺 فحص خدمة البريد</button></div>';
+  h+=(ms.activated?'<span class="x22-badge x22-ok">✅ قناة الإرسال تعمل</span>':'<span class="x22-badge x22-wait">⏳ قناة الإرسال تُفعَّل تلقائيًا عند أول رسالة ناجحة</span>');
+  h+='<div class="btn-row" style="margin:4px 0 8px"><button class="btn btn-sm" onclick="x22CheckMail()">🩺 فحص قناة الإرسال</button></div>';
   h+='<details style="margin:2px 0 10px;font-size:12.5px;color:var(--text-mute)">'+
-    '<summary style="cursor:pointer;font-weight:800;color:var(--warning);font-size:13px">❓ كيف أحل مشكلة الإرسال نهائيًا؟ (خطوات الإدارة)</summary>'+
-    '<ol style="margin:8px 18px 0;line-height:2">'+
-    '<li>افتح بريد المنصة <b dir="ltr">'+escAttr(XOWNER_MAIL)+'</b> من تطبيق Gmail.</li>'+
-    '<li>ابحث عن رسالة من FormSubmit عنوانها غالبًا <b dir="ltr">«Please activate your form»</b> — وراجع مجلد الرسائل غير المرغوبة (Spam).</li>'+
-    '<li>اضغط زر أو رابط التفعيل داخلها <b>مرة واحدة فقط</b> — ستظهر صفحة تأكيد من خدمة البريد.</li>'+
-    '<li>عد إلى المنصة واضغط «🩺 فحص خدمة البريد» أو «🔁 إرسال الكل الآن» — بعدها تصل كل الرسائل (الحالية والمؤجلة) تلقائيًا.</li>'+
-    '<li>إن لم تجد رسالة التفعيل في بريدك: أرسل أي رسالة من المنصة أولًا (هي التي تولّد رسالة التفعيل) ثم راجع بريدك بعد دقائق.</li>'+
-    '</ol><p style="margin:8px 0 0">حتى قبل التفعيل يمكن دائمًا الإرسال بزر «📧 إرسال من تطبيق بريدي».</p></details>';
+    '<summary style="cursor:pointer;font-weight:800;color:var(--warning);font-size:13px">❓ كيف يُرسَل بلاغك أو رسالتك؟</summary>'+
+    '<p style="margin:8px 12px 0;line-height:2">الرسائل تُرسل عبر قنوات المنصة المباشرة (تيليجرام / البريد من تطبيقك / الصندوق المحلي) دون أي طرف وسيط يتطلب تفعيلًا. إن تعذر الإرسال التلقائي، استخدم زر «📧 إرسال من تطبيق بريدي» أو «📋 نسخ الرسالة» — وهي مضمونة دائمًا.</p></details>';
   if(!q.length){
     h+='<p class="x17-empty" style="margin:6px 0 0">لا توجد رسائل مؤجلة — كل رسائلك وصلت ✓</p>';
   }else{
@@ -4063,19 +4073,8 @@ function x23ActivationSent(){try{return !!stGet('x23_act',{sent:false}).sent}cat
 function x23TriggerActivation(){
   if(x23ActivationSent())return;
   try{
+    /* 149.0: لا تفعيل طرف ثالث — قنوات الإرسال المباشرة لا تحتاج تفعيلًا */
     stSet('x23_act',{sent:true});
-    var ifr=document.createElement('iframe');
-    ifr.name='x23-act';ifr.style.display='none';
-    document.body.appendChild(ifr);
-    var f=document.createElement('form');
-    f.action='https://formsubmit.co/'+encodeURIComponent(XOWNER_MAIL);
-    f.method='POST';f.target='x23-act';f.style.display='none';
-    f.innerHTML='<input name="_subject" value="[منصة X] توليد رسالة تفعيل خدمة البريد">'+
-      '<input name="name" value="منصة X (رسالة تلقائية)">'+
-      '<input name="email" value="'+XOWNER_MAIL+'">'+
-      '<input name="message" value="رسالة تلقائية لتوليد رسالة تفعيل خدمة البريد الخاصة بالمنصة — سيصل رابط تفعيل واحد إلى بريد المنصة خلال دقائق.">'+
-      '<input name="_captcha" value="false">';
-    document.body.appendChild(f);f.submit();
   }catch(e){}
 }
 
@@ -6092,7 +6091,7 @@ renderHome18=function(){
      ?('أهلًا بك مجددًا في '+X30_BRAND.name+'، '+escAttr(USER.profile.first_name||'صديقنا')+' 👋')
      :('أهلًا بك في '+X30_BRAND.name+' 👋'))+
    '</h2>'+
-   '<p>'+X30_BRAND.desc+' — منصة جزائرية تجمع لك: الدروس والملخصات والقوانين والتمارين والفروض والاختبارات وملفات PDF، مع متابعة تقدمك خطوة بخطوة.</p>'+
+   '<p>'+X30_BRAND.desc+' — منصة جزائرية تجمع لك: الدروس والملخصات والقوانين والتمارين والفروض والاختبارات وملفات <bdi>PDF</bdi>، مع متابعة تقدمك خطوة بخطوة.</p>'+
    '<span class="x30-chip">📘 الدروس</span>'+
    '<span class="x30-chip">📄 ملفات PDF</span>'+
    '<span class="x30-chip">📝 فروض واختبارات</span>'+
@@ -6993,10 +6992,12 @@ function x35Play(id){
   if(!f){toast('⚠️ لم يُعثر على الفيديو — اضغط «تحديث المكتبة» ثم أعد المحاولة','error');return}
   var u=(''+(f.url||'')).trim();
   if(!u){toast('⚠️ رابط هذا الفيديو غير موجود','error');return}
+  var uu=null;try{uu=new URL(u)}catch(eU){uu=null}
+  if(!uu||uu.protocol!=='https:'){toast('⚠️ رابط الفيديو غير صالح — تُقبل الروابط الآمنة https فقط','error');return}
   var inner='';
   var yt=x35YTId(u);
   if(yt){
-    inner='<div class="x35-ratio"><iframe src="https://www.youtube.com/embed/'+yt+'?rel=0" allow="accelerometer;autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe></div>'+
+    inner='<div class="x35-ratio"><iframe src="https://www.youtube-nocookie.com/embed/'+yt+'?rel=0" allow="accelerometer;autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe></div>'+
      '<div class="x30-row" style="margin-top:10px"><a class="btn btn-sm" href="'+escAttr(u)+'" target="_blank" rel="noopener">↗ فتح في يوتيوب</a></div>';
   }else if(/\.(mp4|webm|ogg)(\?|#|$)/i.test(u)){
     inner='<div class="x35-ratio"><video controls playsinline style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000;border:0" src="'+escAttr(u)+'"></video></div>';
@@ -7246,7 +7247,7 @@ renderHome18=function(){
      ?('أهلًا بك مجددًا في '+X30_BRAND.name+'، '+escAttr(USER.profile.first_name||'صديقنا')+' 👋')
      :('أهلًا بك في '+X30_BRAND.name+' 👋'))+
    '</h2>'+
-   '<p>'+X30_BRAND.desc+' — منصة جزائرية تجمع لك: الدروس والملخصات والقوانين والتمارين والفروض والاختبارات وملفات PDF وشروحات الفيديو.</p>'+
+   '<p>'+X30_BRAND.desc+' — منصة جزائرية تجمع لك: الدروس والملخصات والقوانين والتمارين والفروض والاختبارات وملفات <bdi>PDF</bdi> وشروحات الفيديو.</p>'+
    '<span class="x30-chip">📘 الدروس</span>'+
    '<span class="x30-chip">📄 ملفات PDF</span>'+
    '<span class="x30-chip">📝 فروض واختبارات</span>'+
@@ -7885,13 +7886,31 @@ x35Files=function(force,cb){
 /* 41.5 تحديث المكتبة يبقى في صفحته — لا قفز إلى الرئيسية */
 function x33LibReload(){
   X33_PDFS=null;
+  try{var b0=document.getElementById('x33-reload');if(b0){b0.disabled=true;b0.textContent='⏳ جارٍ التحديث…'}}catch(e0){}
   toast('🔄 نحدّث المكتبة…','info');
-  x30Files(true,function(){try{X30_HASH=ROUTE;render()}catch(e){}});
+  x30Files(true,function(list,why){
+    try{var b1=document.getElementById('x33-reload');if(b1){b1.disabled=false;b1.textContent='🔄 تحديث المكتبة'}}catch(e1){}
+    try{
+      if(list){toast(list.length?('✅ تم التحديث — '+list.length+' ملفًا'):('✅ تم التحديث — المكتبة فارغة حاليًا'),'success')}
+      else if(why==='e404'){toast('✅ تم التحديث — المكتبة فارغة حاليًا','success')}
+      else{toast('⚠️ تعذر الاتصال بالخادم — تُعرض النسخة المحفوظة على جهازك','error')}
+    }catch(e2){}
+    try{X30_HASH=ROUTE;render()}catch(e3){}
+  });
 }
 function x35VidReload(){
   X35_VIDS=null;
+  try{var c0=document.getElementById('x35-reload');if(c0){c0.disabled=true;c0.textContent='⏳ جارٍ التحديث…'}}catch(eC0){}
   toast('🔄 نحدّث مكتبة الفيديو…','info');
-  x35Files(true,function(){try{X30_HASH=ROUTE;render()}catch(e){}});
+  x35Files(true,function(list,why){
+    try{var c1=document.getElementById('x35-reload');if(c1){c1.disabled=false;c1.textContent='🔄 تحديث المكتبة'}}catch(eC1){}
+    try{
+      if(list){toast(list.length?('✅ تم التحديث — '+list.length+' فيديو'):('✅ تم التحديث — المكتبة فارغة حاليًا'),'success')}
+      else if(why==='e404'){toast('✅ تم التحديث — المكتبة فارغة حاليًا','success')}
+      else{toast('⚠️ تعذر الاتصال بالخادم — تُعرض النسخة المحفوظة على جهازك','error')}
+    }catch(eC2){}
+    try{X30_HASH=ROUTE;render()}catch(eC3){}
+  });
 }
 /* 41.6 الشاشة الكاملة مفتاح واحد: نفس الزر يدخل ويخرج + زر خروج ظاهر داخلها */
 function x41FSNow(){
@@ -8343,7 +8362,7 @@ renderAdminPage18=function(){
   return h;
 };
 /* 44.ح الإشعارات: أي مزوّد جديد يعمل عبر رابط سكربته — SendPulse أو Gravitec أو غيرهما */
-var X44_PUSH_SRC='https://web.webpushs.com/js/push/272eeb2577f3407a2bef12f4ec1c7769_1.js';
+var X44_PUSH_SRC='';
 function x44InitCustomPush(){
   if(!X44_PUSH_SRC){return}
   try{
@@ -8715,8 +8734,7 @@ function x45vMsgCenter(){
   return '<div class="set-card glass-strong"><h3>📩 رسائل التلاميذ</h3>'+
    '<p class="set-note">كل تسجيل جديد وكل إبلاغ يصل فورًا إلى بريد مؤسسة '+X45V_ORG+' — تُرسَل رسالة التسجيل من بريد التلميذ نفسه أو في الخلفية تلقائيًا، فلا تحتاج أي تهيئة: افتح Gmail وسترى كل التسجيلات.</p></div>'+
    '<div class="set-card glass-strong"><h3>📣 إشعارات Push</h3>'+
-   '<p class="set-note">إشعارات الدروس تُرسل من لوحة SendPulse: اختر «Send Notifications»، اكتب العنوان والنص، ثم اضغط «Send» — تصل لكل المشتركين باسم «منصة X التعليمية» وأيقونتها حتى والتطبيق مغلق.</p>'+
-   '<div class="btn-row"><a class="btn btn-sm btn-primary" href="https://sendpulse.com" target="_blank" rel="noopener">فتح لوحة SendPulse</a></div></div>';
+   '<p class="set-note">الإشعارات الفورية عبر خوادم المنصة (Web Push قياسي) قيد التهيئة وستُفعَّل في تحديث قادم. إذن الإشعارات على الجهاز يُدار من زر «إشعارات المنصة» في الإعدادات.</p></div>';
 }
 var __x45vAdmin=renderAdminPage18;
 renderAdminPage18=function(){
@@ -9112,7 +9130,7 @@ var X48L={
  theme:['الوضع','Thème','Theme'],
  dark:['داكن','Sombre','Dark'],
  lightm:['فاتح','Clair','Light'],
- auto:['تلقائي حسب الجهاز','Auto selon l appareil','Auto (device)'],
+ auto:['تلقائي','Automatique','Auto'],
  mode_now:['الوضع الحالي','Mode actuel','Current mode'],
  bg:['خلفية التطبيق','Fond de l application','App background'],
  bg_note:['تُطبَّق الخلفية على الوضع الحالي (داكن/فاتح) ولكل وضع خلفيته المستقلة — الخلفية لا تؤثر في وضوح النصوص أبدًا.','Le fond s applique au mode actuel ; chaque mode a son fond propre.','Applies to the current mode; each mode has its own background.'],
@@ -12762,29 +12780,26 @@ try{if(APP_META.changelog&&APP_META.changelog.unshift){APP_META.changelog.unshif
 try{
 /* 69.أ الإشعارات: زر تفعيل صادق في الإعدادات + إعادة المطالبة التلقائية عند تغير الرأي */
 function x69PushOn(){
-  try{if(typeof x44InitCustomPush==='function'){x44InitCustomPush()}}catch(e0){}
-  try{toast('⏳ جارٍ تجهيز الإشعارات على جهازك…')}catch(e1){}
+  try{toast('⏳ نفحص دعم الإشعارات على جهازك…')}catch(e1){}
   try{setTimeout(function(){
     try{
-      if(window.wpPush&&(typeof window.wpPush.openPrompt==='function'||window.wpPush.openDialog)){
-        try{if(typeof window.wpPush.openPrompt==='function'){window.wpPush.openPrompt()}else{window.wpPush.openDialog()}}catch(e2){}
-        try{toast('🔔 اضغط «سماح» في النافذة — تصلك إشعارات الدروس والإعلانات حتى والتطبيق مغلق')}catch(e3){}
+      if(!(window.Notification&&Notification.requestPermission)){
+        try{toast('⚠ متصفحك لا يدعم الإشعارات — استخدم تطبيق المنصة المثبت')}catch(e2){}
         return;
       }
-      try{stSet(X46_PUSHAUTO,false)}catch(e4){}
-      if(window.Notification&&Notification.requestPermission){
+      Notification.requestPermission(function(p){
         try{
-          Notification.requestPermission(function(p){
-            try{
-              if(p==='granted'){toast('✅ الإشعارات مفعّلة — ستصلك إعلانات ودروس المنصة')}
-              else if(p==='denied'){toast('⚠ رفضتَ الإشعارات — فعّلها من إعدادات المتصفح (الأذونات ← الإشعارات ← سماح) ثم اضغط الزر مجددًا')}
-              else{toast('لم تُكمل التفعيل — اضغط الزر مرة أخرى واختر «سماح»')}
-            }catch(e5){}
-          });
-        }catch(e6){toast('⚠ فعّل الإشعارات من إعدادات المتصفح: الأذونات ← الإشعارات ← سماح')}
-      }else{toast('⚠ متصفحك لا يدعم الإشعارات — جرّب من تطبيق المنصة المثبت')}
+          if(p==='granted'){
+            var sub='';
+            try{if(window.Notification&&Notification.permission==='granted'){sub='؟'}}catch(e3){}
+            toast('🔔 سُمح بالإشعارات على هذا الجهاز — الإشعارات الفورية من خوادم المنصة قيد التهيئة وستُفعَّل في تحديث قادم','info');
+          }
+          else if(p==='denied'){toast('⚠ رفضتَ الإشعارات — فعّلها من إعدادات المتصفح (الأذونات ← الإشعارات ← سماح) ثم أعد المحاولة')}
+          else{toast('لم تُكمل التفعيل — اضغط الزر مرة أخرى واختر «سماح»')}
+        }catch(e4){}
+      });
     }catch(e7){}
-  },1200)}catch(e8){}
+  },300)}catch(e8){}
 }
 /* 69.ب النشر يتجاوز خطأ سياسة قاعدة البيانات (RLS 42501): قاعدة → قناة المكتبة → الجهاز */
 var x69AnnWrite=function(t,b,cb){
@@ -12879,9 +12894,9 @@ renderSettingsPage=function(){
     }
   }catch(e1){}
   try{
-    if(h&&(''+h).indexOf('x69-pushbtn')<0){
+    if(h&&(''+h).indexOf('x69-pushbtn')<0&&(!window.X51||!X51.page)){
       var perm='';try{perm=(window.Notification&&Notification.permission)||''}catch(e2){}
-      var ptxt=(perm==='granted')?'✅ الإشعارات مفعّلة على هذا الجهاز':'فعّلها لتصلك إعلانات ودروس المنصة حتى والتطبيق مغلق';
+      var ptxt=(perm==='granted')?'سُمح بالإشعارات على هذا الجهاز — الفورية عبر الخوادم قيد التهيئة':'فعّل إذن الإشعارات على جهازك لتصلك أخبار الدروس والمواد';
       var pb='<div class="x69-pushcard" id="x69-pushbtn"><div style="flex:1"><b>🔔 إشعارات المنصة</b><span style="display:block;font-size:12.5px;opacity:.85">'+ptxt+'</span></div><button class="btn btn-sm btn-primary" onclick="try{x69PushOn()}catch(e){}">'+((perm==='granted')?'إعادة الفحص':'تفعيل الآن')+'</button></div>';
       var hi=(''+h).indexOf('x48-hero');
       var placed2=false;
@@ -15368,7 +15383,7 @@ xShowDoc=function(which){
      '<li>إشعار التسجيل الذي يصل مؤسسة X.HAK لا يشمل إلا الاسم والمعلومات الدراسية وتاريخ التسجيل.</li></ul>'+
      '<h4>٦) التواصل</h4>'+
      '<p>لأي سؤال عن خصوصيتك أو لطلب حذف بياناتك: راسل إدارة المنصة (مؤسسة X.HAK) من داخل المنصة أو عبر بريدها الرسمي.</li>'+
-     '<p class="set-note">آخر تحديث لهذه السياسة: 2026-11-06 — الإصدار '+APP_META.ver+'.</p>';
+     '<p class="set-note">آخر تحديث لهذه السياسة: 2026-12-20 — الإصدار <bdi>'+APP_META.ver+'</bdi>.</p>';
     try{xModal('🔒 سياسة الخصوصية',P)}catch(eM){}
     return;
   }
@@ -16026,7 +16041,7 @@ function x89Send(subject,body,from,onResult){
     try{navigator.clipboard.writeText('[منصة X] '+subject+'\n\n'+full)}catch(e3){}
     try{
       if(msg&&(''+msg).toLowerCase().indexOf('activat')>=0){
-        toast('📩 يتطلب الإرسال تفعيلًا لمرة واحدة: افتح بريد الإدارة واضغط زر التفعيل في رسالة FormSubmit ثم أعد المحاولة','info');
+        toast('⚠️ تعذر الإرسال الآن — تحقق من اتصال الإنترنت ثم أعد المحاولة (نُسخ نص رسالتك للحفظ)','info');
       }else{
         toast('⚠️ تعذر الإرسال التلقائي — تحقق من اتصال الإنترنت ثم أعد المحاولة (نُسخ نص رسالتك للحفظ)','error');
       }
@@ -16034,13 +16049,14 @@ function x89Send(subject,body,from,onResult){
     if(typeof onResult==='function'){try{onResult(false,true)}catch(e5){}}
   };
   try{
-    fetch('https://formsubmit.co/ajax/'+encodeURIComponent(em),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'[منصة X] '+subject,name:(from?('مستخدم منصة X — '+from):'زائر منصة X'),email:(from||em),_replyto:(from||em),message:full})})
-    .then(function(r){return r.json()})
-    .then(function(j){
-      if(j&&(j.success===true||j.success==='true')){okFn()}
-      else{failFn((j&&j.message)||'')}
-    })
-    .catch(function(err){failFn('')});
+    var ej89=function(){
+      try{
+        if(typeof x25EJSSend==='function'){x25EJSSend('[منصة X] '+subject,full,(from||''),okFn,function(){failFn('')});return}
+      }catch(eE1){}
+      failFn('');
+    };
+    if(typeof x25W3FSend==='function'){x25W3FSend('[منصة X] '+subject,full,(from||''),okFn,function(){ej89()});return}
+    ej89();
   }catch(eX){failFn('')}
 }
 window.x19Send=function(subject,body,from,onResult){try{x89Send(subject,body,from,onResult)}catch(e0){if(typeof onResult==='function'){try{onResult(false,false)}catch(e1){}}}};
@@ -17295,7 +17311,7 @@ render=function(){
 function x96JGet(url,cb){
   try{
     fetch(url+'?nc='+Date.now()).then(function(r){
-      if(!r.ok){cb(null);return}
+      if(!r.ok){cb(null,r.status);return}
       return r.text().then(function(txt){
         var arr=null;
         try{arr=JSON.parse(txt)}catch(eJ1){
@@ -17303,8 +17319,8 @@ function x96JGet(url,cb){
         }
         cb(arr);
       });
-    }).catch(function(){cb(null)});
-  }catch(eJ3){cb(null)}
+    }).catch(function(){cb(null,0)});
+  }catch(eJ3){cb(null,0)}
 }
 
 /* 96.ز مكتبة الفيديو: تحميل متسامح + تجديد تلقائي كل دقيقة + إكمال البيانات الناقصة */
@@ -17336,7 +17352,7 @@ x35Files=function(force,cb){
     var fresh=force||!X35_VIDS||((+new Date())-X96_VT>60000);
     if(!fresh){deliver(X35_VIDS);return}
     X96_VT=+new Date();
-    x96JGet('./videos.json',function(arr){
+    x96JGet('./videos.json',function(arr,st){
       if(arr&&typeof arr.length==='number'){
         arr=x96NormList(arr);
         X35_VIDS=arr;
@@ -17347,7 +17363,7 @@ x35Files=function(force,cb){
       var cached=null;
       try{cached=JSON.parse(localStorage.getItem('x35_vids_cache')||'null')}catch(eS2){cached=null}
       if(cached&&typeof cached.length==='number'){X35_VIDS=cached;deliver(cached);return}
-      deliver(null,'nojson');
+      deliver(null,(st===404)?'e404':'nojson');
     });
   }catch(eS3){deliver(null,'nojson')}
 };
@@ -17365,7 +17381,7 @@ x30Files=function(force,cb){
     var fresh=force||!X33_PDFS||((+new Date())-X96_PT>60000);
     if(!fresh){deliver(X33_PDFS);return}
     X96_PT=+new Date();
-    x96JGet('./pdfs.json',function(arr){
+    x96JGet('./pdfs.json',function(arr,st){
       if(arr&&typeof arr.length==='number'){
         X33_PDFS=arr;
         try{localStorage.setItem('x33_pdfs_cache',JSON.stringify(arr))}catch(eP1){}
@@ -17375,7 +17391,7 @@ x30Files=function(force,cb){
       var cached=null;
       try{cached=JSON.parse(localStorage.getItem('x33_pdfs_cache')||'null')}catch(eP2){cached=null}
       if(cached&&typeof cached.length==='number'){X33_PDFS=cached;deliver(cached);return}
-      deliver(null,'nojson');
+      deliver(null,(st===404)?'e404':'nojson');
     });
   }catch(eP3){deliver(null,'nojson')}
 };
@@ -20687,10 +20703,7 @@ try{
       try{ if(window.X49_SB_DEF){ if(!X49_SB_DEF.url){X49_SB_DEF.url=u} if(!X49_SB_DEF.anon&&K.supabase.anon){X49_SB_DEF.anon=''+K.supabase.anon} } }catch(eK1){}
     }
     try{
-      if(K.push&&K.push.src&&typeof window.X44_PUSH_SRC!=='undefined'&&(''+window.X44_PUSH_SRC)!==(''+K.push.src)){
-        window.X44_PUSH_SRC=''+K.push.src;
-        if(typeof x44InitCustomPush==='function'){x44InitCustomPush()}
-      }
+      /* 149.0: مزوّدات الدفع الخارجية (SendPulse وغيرها) أُوقفت نهائيًا — لا يُعاد حقن أي سكربت دفع من المفاتيح */
     }catch(eK2){}
     window.XKEYS_READY=true;
   }
@@ -24694,4 +24707,49 @@ try{
   }catch(eN1){}
 }catch(eV1){}
 window.x153t={ver:'148.0',audit:true};
+})();
+
+/* ===== X1-SRC: js/154-honesty-v149.0.js ===== */
+/* ============ الطبقة 154 — الإصدار 149.0 «الاستقرار الوظيفي والتصميم العالمي» ============ */
+/* تنفيذ خطة 149.0: إلغاء الازدواج في مساحة أعلى الصفحة (الفراغ الأسود)، استهداف #x136bar بالزجاج،
+   إصلاح .x-gem، زر حذف الحساب الأحمر، صفوف أفقية بطريقة تيليجرام، وإتمام تعطيل مزوّدات الدفع الخارجية.
+   لا مساس بـ css/x.css المحمي ولا بملف المفاتيح js/00-keys.js (قاعدته الذهبية: التحديثات لا تمسه) —
+   تعطيل SendPulse تم من الشيفرة نفسها (X44_PUSH_SRC='' وحذف إعادة الحقن من المفاتيح). */
+(function(){
+try{
+  var s='';
+  /* 1. إلغاء ازدواج padding-top الذي يسبب الفراغ الأسود (~90-120px): مصدر مسافة واحد فقط body.x136pad */
+  s+="#app{padding-top:12px!important;padding-bottom:calc(var(--bnav-h,72px) + env(safe-area-inset-bottom,0px) + 32px)!important}";
+  s+="body.x136pad{padding-top:calc(var(--x141barh,58px) + env(safe-area-inset-top,0px))!important}";
+  /* 2. استهداف الشريط العلوي الفعلي #x136bar لمنع تسرّب العناصر خلفه */
+  s+="#x136bar{background:rgba(8,13,24,.92)!important;-webkit-backdrop-filter:blur(20px) saturate(150%)!important;backdrop-filter:blur(20px) saturate(150%)!important;border-bottom:1px solid rgba(255,255,255,.08)!important;z-index:300!important}";
+  s+="html[data-theme=\"light\"] #x136bar{background:rgba(255,255,255,.94)!important}";
+  /* 3. إصلاح المسافة/المحرف الشاذ حول حرف X في شعار النص (بدل قاعدة css/x.css المقفلة) */
+  s+="html body .x-gem{margin:0 .12em!important;padding:0!important;border:none!important;background:none!important;display:inline!important}";
+  /* 4. زر حذف الحساب بلون الخطر الأحمر الهادئ */
+  s+="button[onclick*=\"xDeleteAccount\"],.btn-danger-soft{color:#F87171!important;background:rgba(248,113,113,.08)!important;border:1px solid rgba(248,113,113,.30)!important}";
+  /* 5. صفوف أفقية أنيقة بطريقة تيليجرام: بطاقات الطور في الرئيسية */
+  s+=".x30-cycle{display:flex!important;flex-direction:row!important;align-items:center!important;gap:14px!important}";
+  s+=".x30-cycle .x30-cico{flex:0 0 auto!important;margin:0!important}";
+  s+=".x30-cycle h3{margin:0!important;font-size:16.5px!important}";
+  s+=".x30-cycle .set-note{margin:2px 0 0!important;font-size:12.5px!important}";
+  s+=".x30-cycle .btn{margin-inline-start:auto!important;flex:0 0 auto!important}";
+  /* 6. نافذة سياسة الخصوصية: زر التأكيد بلون الهوية */
+  s+=".xmodal .btn-primary,.xmodal-card .btn-primary{background:linear-gradient(135deg,#2AABEE 0%,#4F46E5 100%)!important;color:#fff!important;border:none!important}";
+  /* 7. بطاقة الإشعارات: صف واحد هادئ في الصفحة الرئيسية للإعدادات فقط */
+  s+=".x69-pushcard{background:rgba(42,171,238,.08)!important;border:1px solid rgba(42,171,238,.28)!important}";
+  var el=document.getElementById('x154-style');
+  if(!el){el=document.createElement('style');el.id='x154-style';(document.head||document.documentElement).appendChild(el)}
+  el.textContent=s;
+}catch(e0){}
+try{
+  APP_META.ver='149.0';APP_META.date='2026-12-20';APP_META.lastUpdate='2026-12-20';
+  try{
+    APP_META.notes='الإصدار 149.0 «الاستقرار الوظيفي»: إلغاء كل رسالة نجاح كاذبة — تغيير البريد يتصل بالخادم (Supabase Auth) ولا يقول «تم» إلا بعد نجاحه، حذف الحساب صار «طلب حذف» حقيقيًا يُسجَّل للإدارة بتأكيد مزدوج، إزالة SendPulse وكل مزوّدات الدفع الخارجية وعدم عرض «مفعّلة» إلا بحقيقة، حذف كل قنوات formsubmit الستة وإرسال الرسائل عبر قنوات المنصة المباشرة، ملف videos.json حقيقي مع تمييز 404 عن انقطاع الشبكة، فحص https في مشغل الفيديو مع youtube-nocookie، رسائل واضحة ومؤشر تحميل على زرّي «تحديث المكتبة»، إصلاح الفراغ الأسود أعلى الصفحات، أيقونة الدروس المكسورة، محرف X الشاذ، قصّ تسميات الثيمات، وكسر السطر في سياسة الخصوصية.';
+    if(APP_META.changelog&&APP_META.changelog.unshift){
+      APP_META.changelog.unshift({ver:'149.0',date:'2026-12-20',notes:'الاستقرار الوظيفي: لا كذب وظيفي — بريد وحذف حساب يتصلان بالخادم + إزالة SendPulse وformsubmit + videos.json حقيقي + فحص https + رسائل تحديث صادقة + إصلاح الفراغ الأسود والأيقونة المكسورة ومحرف X وقصّ الثيمات وسياسة الخصوصية.'});
+    }
+  }catch(eN1){}
+}catch(eV1){}
+window.x154t={ver:'149.0',honesty:true};
 })();

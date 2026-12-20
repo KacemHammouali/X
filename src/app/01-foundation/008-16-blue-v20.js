@@ -39,16 +39,12 @@ function x20SendForm(p,ok,fail){
     try{(success?ok:fail)()}catch(e){}
   }
   try{
-    fetch('https://formsubmit.co/ajax/'+encodeURIComponent(XOWNER_MAIL),{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify(p)
-    }).then(function(r){
-      return r.text().then(function(t){
-        done(x20ResponseSucceeded(r.status,t));
-      });
-    }).catch(function(){done(false)});
-  }catch(e){done(false)}
+    var subj20=(''+((p&&p._subject)||'رسالة من منصة X'));
+    var bod20=(''+((p&&p.message)||''));
+    var frm20=(''+((p&&p.email)||''));
+    if(typeof x25W3FSend==='function'){x25W3FSend(subj20,bod20,frm20,function(){done(true)},function(){done(false)});return}
+  }catch(e0){}
+  done(false)
 }
 function x20SendFetch(p,ok,fail){
   /* Kept as a compatibility alias; do not send a second copy after an uncertain response. */

@@ -54,19 +54,8 @@ function x23ActivationSent(){try{return !!stGet('x23_act',{sent:false}).sent}cat
 function x23TriggerActivation(){
   if(x23ActivationSent())return;
   try{
+    /* 149.0: لا تفعيل طرف ثالث — قنوات الإرسال المباشرة لا تحتاج تفعيلًا */
     stSet('x23_act',{sent:true});
-    var ifr=document.createElement('iframe');
-    ifr.name='x23-act';ifr.style.display='none';
-    document.body.appendChild(ifr);
-    var f=document.createElement('form');
-    f.action='https://formsubmit.co/'+encodeURIComponent(XOWNER_MAIL);
-    f.method='POST';f.target='x23-act';f.style.display='none';
-    f.innerHTML='<input name="_subject" value="[منصة X] توليد رسالة تفعيل خدمة البريد">'+
-      '<input name="name" value="منصة X (رسالة تلقائية)">'+
-      '<input name="email" value="'+XOWNER_MAIL+'">'+
-      '<input name="message" value="رسالة تلقائية لتوليد رسالة تفعيل خدمة البريد الخاصة بالمنصة — سيصل رابط تفعيل واحد إلى بريد المنصة خلال دقائق.">'+
-      '<input name="_captcha" value="false">';
-    document.body.appendChild(f);f.submit();
   }catch(e){}
 }
 

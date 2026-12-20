@@ -102,7 +102,7 @@ var X48L={
  theme:['الوضع','Thème','Theme'],
  dark:['داكن','Sombre','Dark'],
  lightm:['فاتح','Clair','Light'],
- auto:['تلقائي حسب الجهاز','Auto selon l appareil','Auto (device)'],
+ auto:['تلقائي','Automatique','Auto'],
  mode_now:['الوضع الحالي','Mode actuel','Current mode'],
  bg:['خلفية التطبيق','Fond de l application','App background'],
  bg_note:['تُطبَّق الخلفية على الوضع الحالي (داكن/فاتح) ولكل وضع خلفيته المستقلة — الخلفية لا تؤثر في وضوح النصوص أبدًا.','Le fond s applique au mode actuel ; chaque mode a son fond propre.','Applies to the current mode; each mode has its own background.'],

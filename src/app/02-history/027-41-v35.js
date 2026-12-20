@@ -43,10 +43,12 @@ function x35Play(id){
   if(!f){toast('⚠️ لم يُعثر على الفيديو — اضغط «تحديث المكتبة» ثم أعد المحاولة','error');return}
   var u=(''+(f.url||'')).trim();
   if(!u){toast('⚠️ رابط هذا الفيديو غير موجود','error');return}
+  var uu=null;try{uu=new URL(u)}catch(eU){uu=null}
+  if(!uu||uu.protocol!=='https:'){toast('⚠️ رابط الفيديو غير صالح — تُقبل الروابط الآمنة https فقط','error');return}
   var inner='';
   var yt=x35YTId(u);
   if(yt){
-    inner='<div class="x35-ratio"><iframe src="https://www.youtube.com/embed/'+yt+'?rel=0" allow="accelerometer;autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe></div>'+
+    inner='<div class="x35-ratio"><iframe src="https://www.youtube-nocookie.com/embed/'+yt+'?rel=0" allow="accelerometer;autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe></div>'+
      '<div class="x30-row" style="margin-top:10px"><a class="btn btn-sm" href="'+escAttr(u)+'" target="_blank" rel="noopener">↗ فتح في يوتيوب</a></div>';
   }else if(/\.(mp4|webm|ogg)(\?|#|$)/i.test(u)){
     inner='<div class="x35-ratio"><video controls playsinline style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000;border:0" src="'+escAttr(u)+'"></video></div>';

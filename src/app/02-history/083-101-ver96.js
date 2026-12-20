@@ -91,7 +91,7 @@ render=function(){
 function x96JGet(url,cb){
   try{
     fetch(url+'?nc='+Date.now()).then(function(r){
-      if(!r.ok){cb(null);return}
+      if(!r.ok){cb(null,r.status);return}
       return r.text().then(function(txt){
         var arr=null;
         try{arr=JSON.parse(txt)}catch(eJ1){
@@ -99,8 +99,8 @@ function x96JGet(url,cb){
         }
         cb(arr);
       });
-    }).catch(function(){cb(null)});
-  }catch(eJ3){cb(null)}
+    }).catch(function(){cb(null,0)});
+  }catch(eJ3){cb(null,0)}
 }
 
 /* 96.ز مكتبة الفيديو: تحميل متسامح + تجديد تلقائي كل دقيقة + إكمال البيانات الناقصة */
@@ -132,7 +132,7 @@ x35Files=function(force,cb){
     var fresh=force||!X35_VIDS||((+new Date())-X96_VT>60000);
     if(!fresh){deliver(X35_VIDS);return}
     X96_VT=+new Date();
-    x96JGet('./videos.json',function(arr){
+    x96JGet('./videos.json',function(arr,st){
       if(arr&&typeof arr.length==='number'){
         arr=x96NormList(arr);
         X35_VIDS=arr;
@@ -143,7 +143,7 @@ x35Files=function(force,cb){
       var cached=null;
       try{cached=JSON.parse(localStorage.getItem('x35_vids_cache')||'null')}catch(eS2){cached=null}
       if(cached&&typeof cached.length==='number'){X35_VIDS=cached;deliver(cached);return}
-      deliver(null,'nojson');
+      deliver(null,(st===404)?'e404':'nojson');
     });
   }catch(eS3){deliver(null,'nojson')}
 };
@@ -161,7 +161,7 @@ x30Files=function(force,cb){
     var fresh=force||!X33_PDFS||((+new Date())-X96_PT>60000);
     if(!fresh){deliver(X33_PDFS);return}
     X96_PT=+new Date();
-    x96JGet('./pdfs.json',function(arr){
+    x96JGet('./pdfs.json',function(arr,st){
       if(arr&&typeof arr.length==='number'){
         X33_PDFS=arr;
         try{localStorage.setItem('x33_pdfs_cache',JSON.stringify(arr))}catch(eP1){}
@@ -171,7 +171,7 @@ x30Files=function(force,cb){
       var cached=null;
       try{cached=JSON.parse(localStorage.getItem('x33_pdfs_cache')||'null')}catch(eP2){cached=null}
       if(cached&&typeof cached.length==='number'){X33_PDFS=cached;deliver(cached);return}
-      deliver(null,'nojson');
+      deliver(null,(st===404)?'e404':'nojson');
     });
   }catch(eP3){deliver(null,'nojson')}
 };

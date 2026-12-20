@@ -1562,10 +1562,7 @@ try{
       try{ if(window.X49_SB_DEF){ if(!X49_SB_DEF.url){X49_SB_DEF.url=u} if(!X49_SB_DEF.anon&&K.supabase.anon){X49_SB_DEF.anon=''+K.supabase.anon} } }catch(eK1){}
     }
     try{
-      if(K.push&&K.push.src&&typeof window.X44_PUSH_SRC!=='undefined'&&(''+window.X44_PUSH_SRC)!==(''+K.push.src)){
-        window.X44_PUSH_SRC=''+K.push.src;
-        if(typeof x44InitCustomPush==='function'){x44InitCustomPush()}
-      }
+      /* 149.0: مزوّدات الدفع الخارجية (SendPulse وغيرها) أُوقفت نهائيًا — لا يُعاد حقن أي سكربت دفع من المفاتيح */
     }catch(eK2){}
     window.XKEYS_READY=true;
   }

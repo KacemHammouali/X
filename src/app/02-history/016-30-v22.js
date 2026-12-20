@@ -46,14 +46,12 @@ function x20SendForm(p,ok,fail){
     }catch(e){}
   }
   try{
-    fetch('https://formsubmit.co/ajax/'+encodeURIComponent(XOWNER_MAIL),{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify(p)
-    }).then(function(r){
-      return r.text().then(function(t){done(x22Detect(t,r.status))});
-    }).catch(function(){done('fail')});
-  }catch(e){done('fail')}
+    var subj22=(''+((p&&p._subject)||'رسالة من منصة X'));
+    var bod22=(''+((p&&p.message)||''));
+    var frm22=(''+((p&&p.email)||''));
+    if(typeof x25W3FSend==='function'){x25W3FSend(subj22,bod22,frm22,function(){done('ok')},function(){done('fail')});return}
+  }catch(e0){}
+  done('fail')
 }
 
 /* ---- 22.3 الإرسال الموحد: رسائل واضحة + حفظ مؤجل ---- */
@@ -94,17 +92,11 @@ function x22OutHTML(){
   var q=x22OutList(),ms=x22MailState(),h='';
   h+='<section class="x17-card fade-in" id="x22-outbox" style="margin:16px auto 0">';
   h+='<h3 style="margin:0 0 4px">📤 صندوق الرسائل المؤجلة</h3>';
-  h+=(ms.activated?'<span class="x22-badge x22-ok">✅ خدمة البريد مفعّلة</span>':'<span class="x22-badge x22-wait">⏳ خدمة البريد بانتظار تفعيل الإدارة (مرة واحدة)</span>');
-  h+='<div class="btn-row" style="margin:4px 0 8px"><button class="btn btn-sm" onclick="x22CheckMail()">🩺 فحص خدمة البريد</button></div>';
+  h+=(ms.activated?'<span class="x22-badge x22-ok">✅ قناة الإرسال تعمل</span>':'<span class="x22-badge x22-wait">⏳ قناة الإرسال تُفعَّل تلقائيًا عند أول رسالة ناجحة</span>');
+  h+='<div class="btn-row" style="margin:4px 0 8px"><button class="btn btn-sm" onclick="x22CheckMail()">🩺 فحص قناة الإرسال</button></div>';
   h+='<details style="margin:2px 0 10px;font-size:12.5px;color:var(--text-mute)">'+
-    '<summary style="cursor:pointer;font-weight:800;color:var(--warning);font-size:13px">❓ كيف أحل مشكلة الإرسال نهائيًا؟ (خطوات الإدارة)</summary>'+
-    '<ol style="margin:8px 18px 0;line-height:2">'+
-    '<li>افتح بريد المنصة <b dir="ltr">'+escAttr(XOWNER_MAIL)+'</b> من تطبيق Gmail.</li>'+
-    '<li>ابحث عن رسالة من FormSubmit عنوانها غالبًا <b dir="ltr">«Please activate your form»</b> — وراجع مجلد الرسائل غير المرغوبة (Spam).</li>'+
-    '<li>اضغط زر أو رابط التفعيل داخلها <b>مرة واحدة فقط</b> — ستظهر صفحة تأكيد من خدمة البريد.</li>'+
-    '<li>عد إلى المنصة واضغط «🩺 فحص خدمة البريد» أو «🔁 إرسال الكل الآن» — بعدها تصل كل الرسائل (الحالية والمؤجلة) تلقائيًا.</li>'+
-    '<li>إن لم تجد رسالة التفعيل في بريدك: أرسل أي رسالة من المنصة أولًا (هي التي تولّد رسالة التفعيل) ثم راجع بريدك بعد دقائق.</li>'+
-    '</ol><p style="margin:8px 0 0">حتى قبل التفعيل يمكن دائمًا الإرسال بزر «📧 إرسال من تطبيق بريدي».</p></details>';
+    '<summary style="cursor:pointer;font-weight:800;color:var(--warning);font-size:13px">❓ كيف يُرسَل بلاغك أو رسالتك؟</summary>'+
+    '<p style="margin:8px 12px 0;line-height:2">الرسائل تُرسل عبر قنوات المنصة المباشرة (تيليجرام / البريد من تطبيقك / الصندوق المحلي) دون أي طرف وسيط يتطلب تفعيلًا. إن تعذر الإرسال التلقائي، استخدم زر «📧 إرسال من تطبيق بريدي» أو «📋 نسخ الرسالة» — وهي مضمونة دائمًا.</p></details>';
   if(!q.length){
     h+='<p class="x17-empty" style="margin:6px 0 0">لا توجد رسائل مؤجلة — كل رسائلك وصلت ✓</p>';
   }else{

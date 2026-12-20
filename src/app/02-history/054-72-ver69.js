@@ -3,29 +3,26 @@
 try{
 /* 69.أ الإشعارات: زر تفعيل صادق في الإعدادات + إعادة المطالبة التلقائية عند تغير الرأي */
 function x69PushOn(){
-  try{if(typeof x44InitCustomPush==='function'){x44InitCustomPush()}}catch(e0){}
-  try{toast('⏳ جارٍ تجهيز الإشعارات على جهازك…')}catch(e1){}
+  try{toast('⏳ نفحص دعم الإشعارات على جهازك…')}catch(e1){}
   try{setTimeout(function(){
     try{
-      if(window.wpPush&&(typeof window.wpPush.openPrompt==='function'||window.wpPush.openDialog)){
-        try{if(typeof window.wpPush.openPrompt==='function'){window.wpPush.openPrompt()}else{window.wpPush.openDialog()}}catch(e2){}
-        try{toast('🔔 اضغط «سماح» في النافذة — تصلك إشعارات الدروس والإعلانات حتى والتطبيق مغلق')}catch(e3){}
+      if(!(window.Notification&&Notification.requestPermission)){
+        try{toast('⚠ متصفحك لا يدعم الإشعارات — استخدم تطبيق المنصة المثبت')}catch(e2){}
         return;
       }
-      try{stSet(X46_PUSHAUTO,false)}catch(e4){}
-      if(window.Notification&&Notification.requestPermission){
+      Notification.requestPermission(function(p){
         try{
-          Notification.requestPermission(function(p){
-            try{
-              if(p==='granted'){toast('✅ الإشعارات مفعّلة — ستصلك إعلانات ودروس المنصة')}
-              else if(p==='denied'){toast('⚠ رفضتَ الإشعارات — فعّلها من إعدادات المتصفح (الأذونات ← الإشعارات ← سماح) ثم اضغط الزر مجددًا')}
-              else{toast('لم تُكمل التفعيل — اضغط الزر مرة أخرى واختر «سماح»')}
-            }catch(e5){}
-          });
-        }catch(e6){toast('⚠ فعّل الإشعارات من إعدادات المتصفح: الأذونات ← الإشعارات ← سماح')}
-      }else{toast('⚠ متصفحك لا يدعم الإشعارات — جرّب من تطبيق المنصة المثبت')}
+          if(p==='granted'){
+            var sub='';
+            try{if(window.Notification&&Notification.permission==='granted'){sub='؟'}}catch(e3){}
+            toast('🔔 سُمح بالإشعارات على هذا الجهاز — الإشعارات الفورية من خوادم المنصة قيد التهيئة وستُفعَّل في تحديث قادم','info');
+          }
+          else if(p==='denied'){toast('⚠ رفضتَ الإشعارات — فعّلها من إعدادات المتصفح (الأذونات ← الإشعارات ← سماح) ثم أعد المحاولة')}
+          else{toast('لم تُكمل التفعيل — اضغط الزر مرة أخرى واختر «سماح»')}
+        }catch(e4){}
+      });
     }catch(e7){}
-  },1200)}catch(e8){}
+  },300)}catch(e8){}
 }
 /* 69.ب النشر يتجاوز خطأ سياسة قاعدة البيانات (RLS 42501): قاعدة → قناة المكتبة → الجهاز */
 var x69AnnWrite=function(t,b,cb){
@@ -120,9 +117,9 @@ renderSettingsPage=function(){
     }
   }catch(e1){}
   try{
-    if(h&&(''+h).indexOf('x69-pushbtn')<0){
+    if(h&&(''+h).indexOf('x69-pushbtn')<0&&(!window.X51||!X51.page)){
       var perm='';try{perm=(window.Notification&&Notification.permission)||''}catch(e2){}
-      var ptxt=(perm==='granted')?'✅ الإشعارات مفعّلة على هذا الجهاز':'فعّلها لتصلك إعلانات ودروس المنصة حتى والتطبيق مغلق';
+      var ptxt=(perm==='granted')?'سُمح بالإشعارات على هذا الجهاز — الفورية عبر الخوادم قيد التهيئة':'فعّل إذن الإشعارات على جهازك لتصلك أخبار الدروس والمواد';
       var pb='<div class="x69-pushcard" id="x69-pushbtn"><div style="flex:1"><b>🔔 إشعارات المنصة</b><span style="display:block;font-size:12.5px;opacity:.85">'+ptxt+'</span></div><button class="btn btn-sm btn-primary" onclick="try{x69PushOn()}catch(e){}">'+((perm==='granted')?'إعادة الفحص':'تفعيل الآن')+'</button></div>';
       var hi=(''+h).indexOf('x48-hero');
       var placed2=false;

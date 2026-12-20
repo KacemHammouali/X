@@ -12,17 +12,14 @@ APP_META.ver='19.0';APP_META.date='2026-10-30';APP_META.notes='الإصدار 19
 
 /* ---- 19.1 الإرسال الصامت عبر خدمة النماذج (بلا فتح تطبيق البريد) ---- */
 function x19Send(subject,body,from){
-  var payload={_subject:subject,_template:'box',message:body};
-  if(from){payload.email=from;payload.name='مستخدم منصة X'}else{payload.name='زائر منصة X'}
   try{
-    fetch('https://formsubmit.co/ajax/'+XOWNER_MAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
-    .then(function(r){return r.json()})
-    .then(function(j){
-      if(j&&(j.success===true||j.success==='true')){toast('✅ تم الإرسال مباشرة إلى بريد المنصة','success')}
-      else{toast('⚠️ تعذر الإرسال — استخدم زر «نسخ الرسالة» أو أعد المحاولة','error')}
-    })
-    .catch(function(e){toast('⚠️ تعذر الإرسال — تحقق من اتصالك بالإنترنت','error')});
-  }catch(e){toast('⚠️ تعذر الإرسال — استخدم زر «نسخ الرسالة»','error')}
+    if(typeof window.x89Send==='function'){window.x89Send(subject,body,from);return}
+    if(typeof x25W3FSend==='function'){
+      x25W3FSend('[منصة X] '+subject,body,(from||''),function(){toast('✅ تم الإرسال إلى إدارة المنصة','success')},function(){toast('⚠️ تعذر الإرسال — استخدم زر «نسخ الرسالة» أو أعد المحاولة','error')});
+      return;
+    }
+  }catch(e0){}
+  toast('⚠️ تعذر الإرسال — استخدم زر «نسخ الرسالة»','error');
 }
 
 /* ---- 19.2 تسجيل صامت: نفس خطوتي الإصدار 18 لكن الإرسال من داخل المنصة ---- */
