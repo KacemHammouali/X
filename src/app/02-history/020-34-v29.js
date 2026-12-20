@@ -128,7 +128,7 @@ function x29AppCard(){
   return '<section class="x17-card fade-in" id="x29-app-card" style="margin:16px auto 0">'+
    '<h3 style="margin:0 0 4px">📱 تطبيق منصة X</h3>'+
    '<p class="x17-mute" style="font-size:12.5px;margin:8px 0 10px">ثبّت المنصة كتطبيق حقيقي على هاتفك: أيقونة على الشاشة الرئيسية، ملء الشاشة، وتعمل بلا إنترنت — كأي تطبيق عالمي.</p>'+
-   '<div class="btn-row" style="margin:8px 0 0"><button class="btn btn-sm btn-primary" onclick="x29Install()">📥 تثبيت التطبيق الآن</button></div>'+
+   '<div class="btn-row" style="margin:8px 0 0"><button class="btn btn-sm btn-primary" onclick="x29Install()">⬇️ تثبيت التطبيق الآن</button></div>'+
    '</section>';
 }
 /* ---- 29.7 صفحة الإعدادات: نظيفة — بطاقة الاتصال + بطاقة التطبيق ---- */
