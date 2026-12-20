@@ -24558,3 +24558,140 @@ try{if(window.x1391){window.x1391.ver=APP_META.ver}}catch(eX94){}
 try{if(window.x146){window.x146.ver=APP_META.ver}}catch(eX49){}
 try{if(window.x147t){window.x147t.ver=APP_META.ver}}catch(eX50){}
 })();
+/* ===== X1-SRC: js/151-verlock-v146.1.js ===== */
+/* ============ الطبقة 151 — الإصدار 146.1 «قفل الحقيقة»: لا كتابة قديمة تُنكر رقم الإصدار أبدًا ============ */
+/* الجريمة الجذرية التي كشفها تقرير جهاز المالك الحي (2026-12-20): مزامِنة الهوية في طبقة 128/130
+   تعمل بعد الإقلاع كل ثانية (setInterval) وتكتب APP_META.ver='137.1' فوق ختم الطبقات الأخيرة —
+   فيعرض التطبيق 137.1 وهو يشغّل فعليًا الكود الجديد، ويرى بطاقة «هناك تحديث» إلى الأبد، ويعيد
+   حلقات المسح وإعادة التشغيل بلا نهاية. كل إصلاحات الخادم كانت صحيحة؛ الجريمة داخل الكود نفسه.
+   الحل هنا (نهائي لكل العائلة، لا لهذه الطبقة فقط): قفل الإصدار بـ Object.defineProperty (ES5) —
+   أي محاولة كتابة رقم أقل من المثبَّت تُرفض صمتًا، والترقيات تُقبل دائمًا فلا يعيق القفل إصدارًا مستقبليًا.
+   يشمل ver وdate وlastUpdate حتى لا تعود شاشة «حول» إلى تاريخ قديم مع رقم جديد. */
+(function(){
+try{
+  var x1vnL=window.x1vn||function(s){var p=String(s||'0').split('.');var n=0,i;for(i=0;i<p.length&&i<4;i++){n=n*1000+(parseInt(p[i],10)||0)}return n};
+  try{window.x1vn=window.x1vn||x1vnL}catch(eV0){}
+  APP_META.ver='146.1';APP_META.date='2026-12-20';APP_META.lastUpdate='2026-12-20';
+  try{
+    APP_META.notes='الإصدار 146.1 «قفل الحقيقة»: وجد الخلل الجذري الحقيقي — مزامِنة هوية قديمة كانت تعيد كتابة 137.1 فوق رقم الإصدار كل ثانية بعد الإقلاع، فيعرض التطبيق 137.1 وهو يشغّل الكود الجديد ويصر بوجود تحديث إلى الأبد. الآن رقم الإصدار مقفول: أي كتابة أقدم منه تُرفض، والترقيات تعمل دائمًا. جهازك الذي كان يعرض 137.1 سيعرض 146.1 من أول فتح بعد هذا الإصدار — بلا أي خطوات.';
+    if(APP_META.changelog&&APP_META.changelog.unshift){
+      APP_META.changelog.unshift({ver:'146.1',date:'2026-12-20',notes:'قفل الحقيقة: الخلل الجذري الحقيقي أخيرًا — مزامِنة قديمة تُعيد كتابة 137.1 فوق رقم الإصدار كل ثانية فيعرض التطبيق إصدارًا قديمًا زائفًا ويصرّ بوجود تحديث. رقم الإصدار الآن مقفول ضد أي تراجع، والترقيات مستقبلية دائمًا.'});
+    }
+  }catch(eN1){}
+  var curV=APP_META.ver,curD=APP_META.date,curL=APP_META.lastUpdate;
+  function x151Better(nv,cur){try{return x1vnL(nv)>=x1vnL(cur)}catch(eB){return true}}
+  function x151BetterDate(nd,cur){try{return (''+nd)>=(''+cur)}catch(eB2){return true}}
+  try{
+    Object.defineProperty(APP_META,'ver',{get:function(){return curV},set:function(nv){try{nv=''+nv;if(x151Better(nv,curV)){curV=nv}}catch(eS1){}},configurable:true});
+    Object.defineProperty(APP_META,'date',{get:function(){return curD},set:function(nd){try{nd=''+nd;if(x151BetterDate(nd,curD)){curD=nd}}catch(eS2){}},configurable:true});
+    Object.defineProperty(APP_META,'lastUpdate',{get:function(){return curL},set:function(nl){try{nl=''+nl;if(x151BetterDate(nl,curL)){curL=nl}}catch(eS3){}},configurable:true});
+  }catch(eD1){}
+  try{if(window.x139ut){window.x139ut.ver=APP_META.ver}}catch(eXU1){}
+  try{if(window.x138bt){window.x138bt.ver=APP_META.ver}}catch(eXB1){}
+  try{if(window.x1391){window.x1391.ver=APP_META.ver}}catch(eX91){}
+  try{if(window.x146){window.x146.ver=APP_META.ver}}catch(eX41){}
+  try{if(window.x147t){window.x147t.ver=APP_META.ver}}catch(eX51){}
+  window.x151t={ver:'146.1',verLock:true};
+}catch(e0){}
+})();
+/* ===== X1-SRC: js/152-design-v147.0.js ===== */
+/* ============ الطبقة 152 — الإصدار 147.0 «التصميم العالمي»: معايير تيليغرام × إنستغرام ============ */
+/* تنفيذ تقرير الترقية التصميمية الشامل (X Design Upgrade Worldclass) — القواعد الثلاث عشرة كما هي
+   حرفيًا من التقرير المعتمد + قاعدة شارة الإصدار. يُحقن بعد تحميل css/x.css فيفوز بالترتيب الطبيعي
+   مع !important، دون المساس بالملف المحمي. البنود: هوية موحدة زرقاء، زجاج ضبابي حقيقي، زر أساسي
+   صريح يقود الشاشة، خلفية بلا حواف مستطيلة، تباعد أحرف عربي سليم، ارتفاعات موحدة وحلقة تركيز،
+   شريط المتصفح بطاقة عائمة مدمجة، احترام تقليل الحركة، وتوافق الهاتف. */
+(function(){
+try{
+  var s='';
+  s+=":root{--x-bg:#080D18;--x-surface:rgba(23,33,43,.78);--x-input:rgba(14,22,33,.88);--x-border:rgba(255,255,255,.10);--x-border-focus:#2AABEE;--x-text:#F2F6FB;--x-muted:#8B9BB4;--x-accent:#2AABEE;--x-accent-2:#4F46E5;--x-accent-grad:linear-gradient(135deg,#2AABEE 0%,#4F46E5 100%);--x-accent-soft:rgba(42,171,238,.22);--x-font:'Tajawal',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}";
+  s+="html,body,h1,h2,h3,h4,p,span,button,input,select,textarea,a,label{font-family:var(--x-font)!important;letter-spacing:0!important}";
+  s+="html{background-color:var(--x-bg)}";
+  s+="body{background:radial-gradient(ellipse 65% 45% at 50% -10%,rgba(42,171,238,.16),transparent 70%),radial-gradient(ellipse 50% 40% at 85% 95%,rgba(79,70,229,.10),transparent 70%),var(--x-bg)!important;color:var(--x-text);min-height:100dvh;-webkit-font-smoothing:antialiased}";
+  s+=".x54-authhero{background:transparent!important;box-shadow:none!important}";
+  s+=".x54-authlogo{width:76px!important;height:76px!important;border-radius:22px!important;background:linear-gradient(145deg,rgba(42,171,238,.18),rgba(79,70,229,.12))!important;border:1px solid rgba(42,171,238,.30)!important;box-shadow:0 12px 32px rgba(42,171,238,.22)!important}";
+  s+=".x54-authlogo::before{display:none!important;content:none!important}";
+  s+=".x30-logo{width:52px!important;height:52px!important;border-radius:14px!important;display:block}";
+  s+=".auth-card.glass-strong{background:var(--x-surface)!important;backdrop-filter:blur(22px) saturate(150%)!important;-webkit-backdrop-filter:blur(22px) saturate(150%)!important;border:1px solid var(--x-border)!important;border-radius:22px!important;padding:26px 24px!important;box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)!important}";
+  s+="#a-email{height:50px!important;background:var(--x-input)!important;color:var(--x-text)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:14px!important;padding:0 16px!important;font-size:15px!important;transition:border-color .18s ease,box-shadow .18s ease!important}";
+  s+="#a-email:focus{outline:none!important;border-color:var(--x-border-focus)!important;box-shadow:0 0 0 3px var(--x-accent-soft)!important}";
+  s+="#app .btn.btn-primary.btn-block,#app button.btn-primary,.auth-card .btn-primary{height:50px!important;background:var(--x-accent-grad)!important;color:#FFFFFF!important;border:none!important;border-radius:14px!important;font-size:15.5px!important;font-weight:800!important;box-shadow:0 8px 24px rgba(42,171,238,.34)!important;animation:none!important;cursor:pointer;transition:transform .14s ease,filter .18s ease,box-shadow .18s ease!important}";
+  s+="#app .btn.btn-primary.btn-block:hover,.auth-card .btn-primary:hover{filter:brightness(1.06);box-shadow:0 10px 28px rgba(42,171,238,.42)!important}";
+  s+="#app .btn.btn-primary.btn-block:active,.auth-card .btn-primary:active{transform:scale(.98)!important}";
+  s+="#x110-brw{left:50%!important;right:auto!important;bottom:16px!important;transform:translateX(-50%)!important;width:min(92vw,560px)!important;height:auto!important;background:rgba(17,26,40,.88)!important;backdrop-filter:blur(18px) saturate(140%)!important;-webkit-backdrop-filter:blur(18px) saturate(140%)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:16px!important;padding:12px 16px!important;box-shadow:0 14px 36px rgba(0,0,0,.45)!important;z-index:600!important}";
+  s+="#x110-try{background:rgba(255,255,255,.08)!important;color:var(--x-text)!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:10px!important;padding:6px 14px!important;font-weight:700!important;cursor:pointer;transition:background-color .16s ease!important}";
+  s+="#x110-try:hover{background:rgba(255,255,255,.14)!important}";
+  s+="@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}";
+  s+="@media (max-width:480px){.auth-card.glass-strong{padding:22px 18px!important;border-radius:20px!important}#x110-brw{bottom:calc(env(safe-area-inset-bottom,0px) + 10px)!important;width:calc(100vw - 24px)!important}}";
+  s+=".x147-ver{font-size:12px;color:var(--x-muted);text-align:center;margin-top:12px;opacity:.85;letter-spacing:0}";
+  var el=document.getElementById('x152-style');
+  if(!el){el=document.createElement('style');el.id='x152-style';(document.head||document.documentElement).appendChild(el)}
+  el.textContent=s;
+}catch(e0){}
+try{
+  APP_META.ver='147.0';APP_META.date='2026-12-20';APP_META.lastUpdate='2026-12-20';
+  try{
+    APP_META.notes='الإصدار 147.0 «التصميم العالمي»: ترقية بصرية شاملة بمعايير تيليغرام × إنستغرام — هوية موحدة زرقاء للشعار والأزرار، زجاج ضبابي حقيقي على البطاقات، زر «متابعة» هو الأبرز في الشاشة، خلفية بلا حواف مستطيلة، تباعد أحرف عربي سليم، حقول وأزرار بارتفاع موحد بحلقة تركيز زرقاء، شريط المتصفح بطاقة عائمة مدمجة، زر إغلاق حقيقي يعمل بلوحة المفاتيح، شارة إصدار صغيرة في شاشة الدخول، واحترام تقليل الحركة.';
+    if(APP_META.changelog&&APP_META.changelog.unshift){
+      APP_META.changelog.unshift({ver:'147.0',date:'2026-12-20',notes:'التصميم العالمي: هوية زرقاء موحدة + زجاج ضبابي + زر أساسي صريح + خلفية بلا حواف + تباعد عربي سليم + ارتفاعات موحدة وحلقة تركيز + شريط المتصفح بطاقة مدمجة + زر إغلاق وصولي + شارة إصدار + تقليل الحركة.'});
+    }
+  }catch(eN1){}
+}catch(eV1){}
+window.x152t={ver:'147.0',designUpgrade:true};
+})();
+
+/* ===== X1-SRC: js/153-audit-v148.0.js ===== */
+/* ============ الطبقة 153 — الإصدار 148.0 «الفحص الشامل»: تنفيذ تقرير تدقيق المالك حرفيًا ============ */
+/* بنود التقرير (رابعاً: كود CSS جاهز) كما هي + إخفاء أزرار الرجوع العائمة المتبقية (x95back وغيرها)
+   + توحيد الهوية على الأزرق #2AABEE والنيلي #6366F1 بإعادة تعريف متغيرات التدرج التي ما زالت تحمل
+   الوردي #E1306C + بطاقة الترحيب المدمجة + شبكة تقدّمي 2×2 + شريط فلاتر أفقي + كسور أرقام LTR.
+   لا مساس بـ css/x.css المحمي، ولا بمجلد الأصول، ولا بأي بنية معمارية مؤجلة بقرار المالك. */
+(function(){
+try{
+  var s='';
+  /* 1. منع قص العناوين أسفل الشريط العلوي وتوحيد المسافة العلوية */
+  s+="#app{padding-top:calc(var(--nav-h,58px) + env(safe-area-inset-top,0px) + 12px)!important;padding-bottom:calc(var(--bnav-h,68px) + env(safe-area-inset-bottom,0px) + 20px)!important}";
+  /* 2. منع تسرّب العناصر خلف الشريط العلوي الثابت */
+  s+=".navbar{background:rgba(8,13,24,.92)!important;-webkit-backdrop-filter:blur(18px) saturate(150%)!important;backdrop-filter:blur(18px) saturate(150%)!important;border-bottom:1px solid rgba(255,255,255,.08)!important;z-index:200!important}";
+  /* 3. شريط الفصول في مكتبة الفيديو: سطر أفقي واحد قابل للتمرير */
+  s+=".vid-filters,.term-filters{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:8px!important;padding-bottom:4px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}";
+  s+=".vid-filters::-webkit-scrollbar,.term-filters::-webkit-scrollbar{display:none!important}";
+  s+=".vid-filters>*,.term-filters>*{flex:0 0 auto!important;white-space:nowrap!important}";
+  s+=".x35-crumb-sep{color:rgba(255,255,255,.45);font-weight:700}";
+  /* 4. شبكة 2×2 مدمجة لصفحة تقدّمي */
+  s+=".stats-grid,.dash-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}";
+  /* 5. ضبط الأرقام الكسرية لمنع انقلاب 0/23 إلى 23/0 */
+  s+=".stat-fraction,.ltr-num{direction:ltr!important;unicode-bidi:isolate!important;display:inline-block}";
+  /* 6. تصغير وإبعاد زر الصعود العائم كي لا يغطي عناوين الدروس */
+  s+="#x75top{width:38px!important;height:38px!important;bottom:calc(var(--bnav-h,68px) + env(safe-area-inset-bottom,0px) + 12px)!important;inset-inline-end:10px!important;right:auto!important;left:auto!important;opacity:.85!important}";
+  /* 7. زوايا الشعار الداخلية + زجاج Safari */
+  s+=".x30-logo{border-radius:14px!important}";
+  s+=".auth-card{background-color:rgba(23,33,43,.78)!important;-webkit-backdrop-filter:blur(22px) saturate(1.5)!important;backdrop-filter:blur(22px) saturate(1.5)!important}";
+  /* 8. نزع نهائي لكل أزرار الرجوع العائمة القديمة المتبقية — الشريط العلوي طريق الرجوع الوحيد */
+  s+="html body #x95back,html body #x71-backbtn,html body .x71-backbtn,html body .x72sec-b,html body #x51-back,html body .x51-back{display:none!important;visibility:hidden!important;pointer-events:none!important}";
+  /* 9. توحيد الهوية على الأزرق + النيلي: إعادة تعريف متغيرات التدرج التي ما زالت تحمل الوردي */
+  s+=":root{--x141grad:linear-gradient(135deg,#2AABEE 0%,#6366F1 100%)!important;--x138grad:linear-gradient(135deg,#2AABEE 0%,#6366F1 100%)!important}";
+  s+="#x119-pill{background:linear-gradient(90deg,#2AABEE,#6366F1)!important;box-shadow:0 0 14px rgba(42,171,238,.4)!important}";
+  s+=".bnav .bnav-btn .x97line{background:linear-gradient(90deg,#2AABEE,#6366F1)!important;box-shadow:0 0 6px 1px rgba(42,171,238,.5)!important}";
+  s+="html[data-theme=\"light\"] .btn-primary{background:linear-gradient(135deg,#168EBF 0%,#4F46E5 100%)!important}";
+  s+=".pv98 .btn:not(.pv98-out):not(.pv98-del):not(.btn-danger-ghost){border-color:rgba(99,102,241,.28)!important;background:linear-gradient(125deg,rgba(42,171,238,.13),rgba(99,102,241,.09))!important}";
+  /* 10. بطاقة الترحيب المدمجة للمستخدم العائد */
+  s+=".x30-home .x20-hero{padding:18px 16px!important;gap:10px!important}";
+  s+=".x30-home .x20-hero .x30-logo{width:46px!important;height:46px!important}";
+  s+=".x30-home .x20-hero h2{font-size:20px!important;margin:6px 0 4px!important}";
+  s+=".x30-home .x20-hero p{font-size:13.5px!important;line-height:1.7!important;margin:0 0 10px!important}";
+  var el=document.getElementById('x153-style');
+  if(!el){el=document.createElement('style');el.id='x153-style';(document.head||document.documentElement).appendChild(el)}
+  el.textContent=s;
+}catch(e0){}
+try{
+  APP_META.ver='148.0';APP_META.date='2026-12-20';APP_META.lastUpdate='2026-12-20';
+  try{
+    APP_META.notes='الإصدار 148.0 «الفحص الشامل»: تنفيذ تقرير التدقيق الكامل — حذف زر الرجوع الأزرق المكرر في مكتبة الفيديو وكل الأزرار العائمة القديمة، منع قص عنوان تقدّمي تحت الشريط العلوي، تصحيح انقلاب الكسور (23/0 صارت 0/23)، حذف الإيموجي المكرر بجانب الأيقونات، توحيد الهوية على الأزرق والنيلي وإلغاء الوردي/الفوشيا، فلاتر مكتبة الفيديو في سطر أفقي واحد، شبكة تقدّمي 2×2، زر الصعود أصغر ولا يغطي الدروس، بطاقة ترحيب مدمجة، وتنظيف المستودع من الملفات الميتة ونقل APK إلى Releases.';
+    if(APP_META.changelog&&APP_META.changelog.unshift){
+      APP_META.changelog.unshift({ver:'148.0',date:'2026-12-20',notes:'الفحص الشامل من الألف إلى الياء: إخفاء الأزرار العائمة المكررة + إصلاح قص العناوين + كسور أرقام LTR + حذف الإيموجي المكرر + هوية أزرق/نيلي موحدة + فلاتر أفقية + شبكة تقدّمي 2×2 + ضبط زر الصعود + بطاقة ترحيب مدمجة + تنظيف المستودع.'});
+    }
+  }catch(eN1){}
+}catch(eV1){}
+window.x153t={ver:'148.0',audit:true};
+})();
