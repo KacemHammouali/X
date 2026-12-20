@@ -8022,11 +8022,8 @@ x35Files=function(force,cb){
 };
 /* 42.2 تنزيل التطبيق APK مباشرة من داخل المنصة + رابط قابل للنسخ والمشاركة */
 function x42ApkUrl(){
-  try{
-    var u=(''+location.href).replace(/#.*$/,'').replace(/\?.*$/,'');
-    if(u.charAt(u.length-1)!=='/'){u=u.replace(/[^\/]*$/,'')}
-    return u+'X.apk';
-  }catch(e){return './X.apk'}
+  /* 149.1: الملف نُقل من جذر المستودع إلى GitHub Releases (وسم app-v149) */
+  return 'https://github.com/KacemHammouali/X/releases/download/app-v149/X.apk';
 }
 function x42CopyApk(){
   var u=x42ApkUrl();
@@ -24743,13 +24740,13 @@ try{
   el.textContent=s;
 }catch(e0){}
 try{
-  APP_META.ver='149.0';APP_META.date='2026-12-20';APP_META.lastUpdate='2026-12-20';
+  APP_META.ver='149.1';APP_META.date='2026-12-20';APP_META.lastUpdate='2026-12-20';
   try{
     APP_META.notes='الإصدار 149.0 «الاستقرار الوظيفي»: إلغاء كل رسالة نجاح كاذبة — تغيير البريد يتصل بالخادم (Supabase Auth) ولا يقول «تم» إلا بعد نجاحه، حذف الحساب صار «طلب حذف» حقيقيًا يُسجَّل للإدارة بتأكيد مزدوج، إزالة SendPulse وكل مزوّدات الدفع الخارجية وعدم عرض «مفعّلة» إلا بحقيقة، حذف كل قنوات formsubmit الستة وإرسال الرسائل عبر قنوات المنصة المباشرة، ملف videos.json حقيقي مع تمييز 404 عن انقطاع الشبكة، فحص https في مشغل الفيديو مع youtube-nocookie، رسائل واضحة ومؤشر تحميل على زرّي «تحديث المكتبة»، إصلاح الفراغ الأسود أعلى الصفحات، أيقونة الدروس المكسورة، محرف X الشاذ، قصّ تسميات الثيمات، وكسر السطر في سياسة الخصوصية.';
     if(APP_META.changelog&&APP_META.changelog.unshift){
-      APP_META.changelog.unshift({ver:'149.0',date:'2026-12-20',notes:'الاستقرار الوظيفي: لا كذب وظيفي — بريد وحذف حساب يتصلان بالخادم + إزالة SendPulse وformsubmit + videos.json حقيقي + فحص https + رسائل تحديث صادقة + إصلاح الفراغ الأسود والأيقونة المكسورة ومحرف X وقصّ الثيمات وسياسة الخصوصية.'});
+      APP_META.changelog.unshift({ver:'149.1',date:'2026-12-20',notes:'الاستقرار الوظيفي: لا كذب وظيفي — بريد وحذف حساب يتصلان بالخادم + إزالة SendPulse وformsubmit + videos.json حقيقي + فحص https + رسائل تحديث صادقة + إصلاح الفراغ الأسود والأيقونة المكسورة ومحرف X وقصّ الثيمات وسياسة الخصوصية.'});
     }
   }catch(eN1){}
 }catch(eV1){}
-window.x154t={ver:'149.0',honesty:true};
+window.x154t={ver:'149.1',honesty:true};
 })();
