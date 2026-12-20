@@ -8022,11 +8022,8 @@ x35Files=function(force,cb){
 };
 /* 42.2 تنزيل التطبيق APK مباشرة من داخل المنصة + رابط قابل للنسخ والمشاركة */
 function x42ApkUrl(){
-  try{
-    var u=(''+location.href).replace(/#.*$/,'').replace(/\?.*$/,'');
-    if(u.charAt(u.length-1)!=='/'){u=u.replace(/[^\/]*$/,'')}
-    return u+'X.apk';
-  }catch(e){return './X.apk'}
+  /* 149.1: الملف نُقل من جذر المستودع إلى GitHub Releases (وسم app-v149) */
+  return 'https://github.com/KacemHammouali/X/releases/download/app-v149/X.apk';
 }
 function x42CopyApk(){
   var u=x42ApkUrl();
