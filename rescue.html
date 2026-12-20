@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة X — صفحة الإنقاذ والتشخيص</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0e1621;color:#f5f7fc;font-family:Tajawal,-apple-system,'Segoe UI',Tahoma,sans-serif;padding:20px 16px 60px;box-sizing:border-box}
+  .box{max-width:560px;margin:0 auto}
+  h1{font-size:20px;margin:14px 0 6px;text-align:center}
+  .sub{text-align:center;color:#a2aec0;font-size:13px;margin-bottom:16px}
+  .nuke{display:block;width:100%;box-sizing:border-box;border:0;border-radius:16px;padding:18px 14px;font-size:16.5px;font-weight:900;font-family:inherit;color:#fff;background:linear-gradient(135deg,#e1306c,#833ab4);box-shadow:0 10px 30px rgba(225,48,108,.35);cursor:pointer;margin:6px 0 18px}
+  .nuke:active{transform:scale(.985)}
+  .card{background:rgba(13,22,37,.97);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;margin-bottom:12px;font-size:13.5px;line-height:1.9;overflow-wrap:anywhere}
+  .card b{color:#35bdf2}
+  .ok{color:#39d98a}.bad{color:#ff6b81}.warn{color:#ffc24b}
+  pre{white-space:pre-wrap;font-size:11.5px;color:#a2aec0;margin:6px 0 0;max-height:220px;overflow:auto}
+  textarea{width:100%;box-sizing:border-box;height:120px;background:#0a111c;color:#cfe0ff;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px;font-size:11px;font-family:monospace}
+  .st{font-size:14px;font-weight:800;text-align:center;margin:8px 0;min-height:20px}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>🚑 صفحة الإنقاذ والتشخيص</h1>
+  <div class="sub">منصة X — أداة مستقلة عن التطبيق وعامل الخدمة — 2026-12-20</div>
+
+  <button class="nuke" id="nukeBtn" onclick="doNuke()">🚨 الإصلاح الجذري: امسح كل النسخ القديمة وأزِل عوامل الخدمة ثم افتح المنصة من الشبكة</button>
+  <div class="st" id="st"></div>
+
+  <div class="card" id="rep">جارٍ الفحص…</div>
+  <div class="card"><b>كيف أصلتَ هنا؟</b> إن كانت هذه الصفحة قد ظهرت أمامك فالشبكة تعمل. أرسل لقطة شاشة لما في الأعلى.</div>
+  <div class="card"><b>التقرير الكامل (للنسخ)</b><textarea id="ta" readonly></textarea></div>
+</div>
+<script>
+(function(){
+  var R={url:location.href,ua:navigator.userAgent,sw:[],caches:[],ls:{},quota:null,live:null,mode:null,err:[]};
+  function gx(re){var m=re.exec(document.documentElement.innerHTML);return m?m[1]:null}
+  function safe(fn){try{return fn()}catch(e){R.err.push(''+e);return null}}
+  function paint(){
+    var h='';
+    h+='<div><b>العنوان:</b> '+R.url+'</div>';
+    h+='<div><b>عوامل الخدمة المسجلة:</b> '+(R.sw.length?R.sw.join('؛ '):'<span class="warn">لا شيء (إن كانت القائمة فارغة فالمشكلة ليست عامل خدمة)</span>')+'</div>';
+    h+='<div><b>الذواكر:</b> '+(R.caches.length?R.caches.join('؛ '):'<span class="warn">لا شيء</span>')+'</div>';
+    if(R.mode!==null){h+='<div><b>وضع 135 (sa=حبس في الذاكرة):</b> '+(R.mode==='sa'?'<span class="bad">sa — هذا هو الحبس</span>':R.mode)+'</div>'}
+    h+='<div><b>عدّادات الإنقاذ:</b> الهدف='+(R.ls.t===null?'<span class="bad">غير مضبوط</span>':R.ls.t)+' المحاولات='+(R.ls.a===null?'0':R.ls.a)+'</div>';
+    h+='<div><b>نسخة الخادم الحية:</b> '+(R.live||'<span class="bad">تعذر جلبها</span>')+'</div>';
+    h+='<div><b>مساحة التخزين:</b> '+(R.quota||'غير متاح')+'</div>';
+    if(R.err.length){h+='<div class="bad">أخطاء: '+R.err.join(' | ')+'</div>'}
+    document.getElementById('rep').innerHTML=h;
+    document.getElementById('ta').value=JSON.stringify(R,null,1);
+  }
+  function diag(){
+    var p=[];
+    p.push(new Promise(function(res){safe(function(){
+      if(!navigator.serviceWorker||!navigator.serviceWorker.getRegistrations){R.sw.push('غير مدعوم');res();return}
+      navigator.serviceWorker.getRegistrations().then(function(rs){
+        for(var i=0;i<rs.length;i++){var g=rs[i];var s=(g.active?g.active.scriptURL+' [active]':'')+(g.waiting?' +waiting':'')+(g.installing?' +installing':'');R.sw.push(s||'(فارغ)')}
+        res();
+      }).catch(function(e){R.err.push('sw:'+e);res()});
+    })||res()}));
+    p.push(new Promise(function(res){safe(function(){
+      if(typeof caches==='undefined'||!caches.keys){R.err.push('caches غير متاح');res();return}
+      caches.keys().then(function(ks){
+        R.caches=ks;
+        var inner=[];
+        for(var i=0;i<ks.length;i++){(function(k){
+          inner.push(caches.open(k).then(function(c){return c.match('./__mode')}).then(function(m){if(m){return m.text()}return null}).then(function(t){if(t){R.mode=t+' ('+k+')'}}).catch(function(){}));
+        })(ks[i])}
+        return Promise.all(inner).then(function(){res()});
+      }).catch(function(e){R.err.push('caches:'+e);res()});
+    })||res()}));
+    p.push(new Promise(function(res){safe(function(){
+      R.ls.t=(function(){try{return localStorage.getItem('x108_target')}catch(e){return 'محجوب:'+e}})();
+      R.ls.a=(function(){try{return localStorage.getItem('x108_att')}catch(e){return 'محجوب'}})();
+      res();
+    })||res()}));
+    p.push(new Promise(function(res){safe(function(){
+      if(navigator.storage&&navigator.storage.estimate){navigator.storage.estimate().then(function(es){R.quota='مستخدم '+Math.round((es.usage||0)/1048576)+' ميغا من '+Math.round((es.quota||0)/1048576)+' ميغا';paint();res()}).catch(function(){res()})}else{res()}
+    })||res()}));
+    p.push(new Promise(function(res){safe(function(){
+      fetch('versions.json?xheal=rescue',{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){R.live=v&&v.ver?v.ver:'?';paint();res()}).catch(function(e){R.err.push('json:'+e);paint();res()});
+    })||res()}));
+    Promise.all(p).then(function(){paint()});
+  }
+  function doNuke(){
+    var st=document.getElementById('st');
+    st.className='st warn';st.textContent='جارٍ المسح… لا تغلق الصفحة';
+    var jobs=[];
+    safe(function(){
+      if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){
+        jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){
+          var u=[];for(var i=0;i<rs.length;i++){try{u.push(rs[i].unregister())}catch(e){}}
+          return Promise.all(u);
+        }).catch(function(){}));
+      }
+      if(typeof caches!=='undefined'&&caches.keys){
+        jobs.push(caches.keys().then(function(ks){
+          var d=[];for(var i=0;i<ks.length;i++){d.push(caches.delete(ks[i]))}
+          return Promise.all(d);
+        }).catch(function(){}));
+      }
+      try{localStorage.removeItem('x108_target')}catch(e){}
+      try{localStorage.removeItem('x108_att')}catch(e){}
+      try{localStorage.removeItem('x32_upd_seen')}catch(e){}
+      try{sessionStorage.clear()}catch(e){}
+    });
+    Promise.all(jobs).then(function(){
+      st.className='st ok';st.textContent='✅ تم المسح — جارٍ فتح المنصة من الشبكة…';
+      setTimeout(function(){
+        try{location.replace('./?xv='+Date.now())}catch(e){try{location.href='./'}catch(e2){}}
+      },1200);
+    }).catch(function(e){
+      st.className='st bad';st.textContent='تعذر المسح: '+e;
+    });
+  }
+  window.doNuke=doNuke;
+  diag();
+})();
+</script>
+</body>
+</html>
