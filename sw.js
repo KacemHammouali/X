@@ -1,4 +1,6 @@
 /* منصة X التعليمية — Service Worker — الإصدار 145.0 «النجدة»
+   145.0-ب: الصاعقة — تفعيل عامل خدمة جديد يعيد النوافذ المفتوحة قسريًا للشبكة (x135up)
+   — إنقاذ العالقين على النسخ القديمة بأول ضغطة تحديث دون أي خطوة إضافية.
    145.0: سطر النجدة (x106-rescue) — محدّث الأجهزة القديمة (137.1/138.x) يستخرج مساراته
    بترديد '(./...)' من نص sw.js الحي؛ القائمة الحقيقية بلا './' فلا يراها. السطر المعلَّم
    يحمل المسارات الفعلية مقتبسةً مفردةً فينزّل الإصدار الجديد كاملًا (index.html أولًا يُكتب
@@ -20,11 +22,11 @@
    بتثبيت عامل الخدمة نفسه (fetch+put بنفس المسارات النسبية).
    © 2026 مؤسسة X.HAK */
 var VERSION='x-v145.0';
-/* x106-rescue: لا يُحذف — مستخرج المحدّث القديم (137.1/138.x) يقرأ هذه المسارات المفردة المقتبسة وينزّل الإصدار الحقيقي: './index.html' './versions.json' './manifest.json' './css/site.css' './css/x.css' './js/00-keys.js' './js/02-katex.min.js' './js/03-katex-auto.min.js' './assets/x.5520ec31.css' './assets/x-app.fb6b7bc5.js' */
+/* x106-rescue: لا يُحذف — مستخرج المحدّث القديم (137.1/138.x) يقرأ هذه المسارات المفردة المقتبسة وينزّل الإصدار الحقيقي: './index.html' './versions.json' './manifest.json' './css/site.css' './css/x.css' './js/00-keys.js' './js/02-katex.min.js' './js/03-katex-auto.min.js' './assets/x.5520ec31.css' './assets/x-app.eb83ea85.js' */
 var CORE=['./','index.html','versions.json','manifest.json','icon-512.png','icon-192.png','assets/x.5520ec31.css','js/00-keys.js'];
 /* 135.0: الملفات الكبيرة تُحفظ بعد التفعيل في الخلفية بمحاولات متكررة — فشل شبكة أثناءها لا يعطل شيئًا
    139.1: بلا تكرار — js/x-app.js مرة واحدة (المفتاح ذو ?v= تكتبه ذاكرة وقت التشغيل تلقائيًا) */
-var EXTRA=['assets/x-app.fb6b7bc5.js','js/02-katex.min.js','js/03-katex-auto.min.js'];
+var EXTRA=['assets/x-app.eb83ea85.js','js/02-katex.min.js','js/03-katex-auto.min.js'];
 /* 134.0: تثبيت لا يمكن أن يفشل — الملفات الحرجة الصغيرة فقط قبل التفعيل (3 محاولات لكل ملف)،
    فلا يبقى عامل خدمة قديم عالقًا لأن فشل تنزيل ملف كبير أبدًا. والملفات الكبيرة تُكمل في الخلفية بعد التفعيل. */
 function x132PutOne(c,u,tries){
@@ -47,6 +49,25 @@ self.addEventListener('install',function(e){
 /* 134.0: نفس التفعيل الآمن (كاش الإصدار الأقدم يبقى حتى يكتمل الجديد)
    139.1: استلام العميل فوري (clients.claim) قبل إكمال الملفات الكبيرة في الخلفية —
    فلا تنتظر شبكات بطيئة التحديث الفوري للتبويبات المفتوحة */
+/* 145.0-ب: «الصاعقة» — عند تفعيل عامل خدمة جديد تُعاد النوافذ المفتوحة قسريًا إلى الشبكة
+   (x135up ضمن قائمة forceNet) — هكذا يُنقَذ أي جهاز عالق على نسخة قديمة بأول ضغطة تحديث:
+   المحدّث القديم يستدعي update() فيثبّت هذا العامل، وتفعيله يوجّه الصفحة المفتوحة نفسها
+   إلى نسخة الشبكة الحية دون أي خطوة إضافية من المستخدم، ويكتب صفحة الشبكة في الذاكرة. */
+function x135ClaimNav(){
+  return self.clients.matchAll({includeUncontrolled:true,type:'window'}).then(function(cs){
+    for(var i=0;i<cs.length;i++){
+      try{
+        var u=''+(cs[i].url||'');
+        if(u.indexOf('x135up=')>=0||u.indexOf('xv=')>=0||u.indexOf('x106=')>=0){continue}
+        if(u.indexOf(location.origin)!==0){continue}
+        var clean=u.split('#')[0].split('?')[0];
+        var p=cs[i].navigate(clean+'?x135up='+Date.now());
+        if(p&&p.catch){p.catch(function(){})}
+      }catch(eN1){}
+    }
+    return true;
+  }).catch(function(){return false});
+}
 self.addEventListener('activate',function(e){
   e.waitUntil(caches.keys().then(function(ks){
     var keep={};keep[VERSION]=1;
@@ -57,7 +78,7 @@ self.addEventListener('activate',function(e){
     }
     if(prev){keep[prev]=1}
     return Promise.all(ks.map(function(k){if(!keep[k]){return caches.delete(k)}}));
-  }).then(function(){return self.clients.claim()}).then(function(){return caches.open(VERSION)}).then(function(c){return x132PutAll(c,EXTRA,3)}));
+  }).then(function(){return self.clients.claim()}).then(function(){return x135ClaimNav()}).then(function(){return caches.open(VERSION)}).then(function(c){return x132PutAll(c,EXTRA,3)}));
 });
 
 /* 135.0: حالة النافذة — «sa» تطبيق مثبت (يُخدَم من الذاكرة، لا تحديث صامت) أو «web» متصفح (شبكة أولًا).
