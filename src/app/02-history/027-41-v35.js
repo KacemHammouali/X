@@ -162,7 +162,7 @@ var __x35Branch=renderX32Branch;
 renderX32Branch=function(cycle,year,branch){
   var h=__x35Branch(cycle,year,branch);
   try{
-    var btn='<section class="x17-card" style="margin-top:12px"><button class="btn btn-primary" style="width:100%" onclick="x30Go({page:\'vidlib\',cycle:\''+cycle+'\',year:\''+year+'\',branch:\''+branch+'\',subject:\'\',term:0})">🎬 مكتبة الفيديو الخاصة بالشعبة</button></section>';
+    var btn='<section class="x17-card" style="margin-top:12px"><button class="btn btn-primary" style="width:100%" onclick="x30Go({page:\'vidlib\',cycle:\''+cycle+'\',year:\''+year+'\',branch:\''+branch+'\',subject:\'\',term:0})">▶ مكتبة الفيديو الخاصة بالشعبة</button></section>';
     var k=h.lastIndexOf('</div>');
     if(k>0){h=h.slice(0,k)+btn+h.slice(k)}
   }catch(e){}
