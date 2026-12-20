@@ -9,6 +9,11 @@
 /* ===== X1-SRC: js/01-diag.js ===== */
 /* ---- 17.0 التشخيص الذاتي v2: يجمع كل الأخطاء بالترتيب ولا يمحو أي رسالة سابقة ---- */
 function __xDiag(m){try{
+/* 139.1: الشريط الأحمر للمطوّر فقط (?debug=1) — المستخدم النهائي لا يرى أي شريط خطأ؛
+   الأخطاء تُسجَّل بصمت في window.__xDiagLog (آخر 20) ويمكن للمطوّر قراءتها من الكونسول */
+var L=window.__xDiagLog||(window.__xDiagLog=[]);if(L.length<20){L.push(''+m)}
+var dbg=false;try{dbg=location.search.indexOf('debug=1')>=0}catch(eD){dbg=false}
+if(!dbg){return}
 var d=document.getElementById('xdiag');
 if(!d){d=document.createElement('div');d.id='xdiag';d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#b3261e;color:#fff;font:13px/1.6 sans-serif;padding:8px 14px;direction:rtl;text-align:right;max-height:45vh;overflow:auto';(document.body||document.documentElement).appendChild(d);}
 if(!d.getAttribute('data-n')){d.setAttribute('data-n','0');d.innerHTML='<div style="font-weight:900">⚠ تقرير التشخيص — اضغط زر النسخ ثم أرسل التقرير للمطور:</div>';
@@ -8347,7 +8352,18 @@ function x44InitCustomPush(){
     (document.head||document.documentElement).appendChild(s);
   }catch(e){}
 }
-if(X44_PUSH_SRC){x44InitCustomPush()}
+/* 139.1: سكربت الإشعارات لا يُحمَّل عند الفتح — فقط بعد تسجيل الدخول،
+   فلا تظهر نافذة SendPulse البيضاء على شاشة الدخول ولا تتداخل مع الواجهة */
+if(X44_PUSH_SRC){(function(){
+  var n139=0;
+  var t139=setInterval(function(){
+    n139++;
+    try{
+      if(typeof USER!=='undefined'&&USER&&USER.session){clearInterval(t139);x44InitCustomPush();return}
+    }catch(e139){}
+    if(n139>240){try{clearInterval(t139)}catch(e139b){}}
+  },5000);
+})()}
 /* 46.أ الإشعارات التلقائية: بعد تسجيل الدخول فقط — معدلة 125.0 بأمر المالك
    (كانت تفتح نافذة SendPulse فور فتح الصفحة قبل تسجيل الدخول وتتداخل مع الواجهة) */
 var X46_PUSHAUTO='x46_pushauto';
@@ -9744,7 +9760,7 @@ function x49SbSync(){
     else if(X49_SB_DEF.url&&X49_SB_DEF.anon){SB_CFG.url=x49Url(X49_SB_DEF.url);SB_CFG.anon=''+X49_SB_DEF.anon}
     if(SB_CFG.url&&SB_CFG.url.slice(-8)==='/rest/v1'){SB_CFG.url=x49Url(SB_CFG.url);try{SB.client=null;SB.ready=false}catch(e4){}}
     if(!SB.ready&&SB_CFG.url&&SB_CFG.anon&&typeof window.supabase!=='undefined'&&window.supabase&&typeof window.supabase.createClient==='function'){
-      try{SB.client=window.supabase.createClient(SB_CFG.url,SB_CFG.anon);SB.ready=true;try{render()}catch(e2){}}catch(e3){}
+      try{SB.client=window.supabase.createClient(SB_CFG.url,SB_CFG.anon);SB.ready=true;try{setTimeout(function(){try{render()}catch(e2b){}},0)}catch(e2){}}catch(e3){}
     }
     return SB.ready;
   }catch(e){return false}
@@ -9754,9 +9770,13 @@ var X49_CDNS=[
  'https://unpkg.com/@supabase/supabase-js@2/dist/supabase.min.js',
  'https://fastly.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js'
 ];
-var X49_CDNI=0,X49_TRIES=0;
+var X49_CDNI=0,X49_TRIES=0,X49_INJ=0;
 function x49SbInject(){
   try{
+    if(typeof window.supabase!=='undefined'&&window.supabase&&typeof window.supabase.createClient==='function'){return}
+    /* 139.1: سقف صارم على حقن سكربتات Supabase — كانت onerror تدور إلى ما لا نهاية (آلاف الوسوم بـ?xr=) عند حجب CDN */
+    if(X49_INJ>=X49_CDNS.length){return}
+    X49_INJ++;
     var s=document.createElement('script');
     s.src=X49_CDNS[X49_CDNI];s.async=true;
     s.onerror=function(){X49_CDNI=(X49_CDNI+1)%X49_CDNS.length;x49SbInject()};
@@ -9768,8 +9788,8 @@ function x49SbTick(){
     if(SB_CFG.url&&SB_CFG.url.slice(-8)==='/rest/v1'){SB_CFG.url=x49Url(SB_CFG.url);try{SB.client=null;SB.ready=false}catch(e9){}}
     if(SB.ready)return;
     if(typeof window.supabase==='undefined'){
-      if(X49_TRIES===8&&X49_CDNI<1){X49_CDNI=1;x49SbInject()}
-      else if(X49_TRIES===16&&X49_CDNI<2){X49_CDNI=2;x49SbInject()}
+      if(X49_TRIES===8&&X49_CDNI<1){X49_CDNI=1;X49_INJ=0;x49SbInject()}
+      else if(X49_TRIES===16&&X49_CDNI<2){X49_CDNI=2;X49_INJ=0;x49SbInject()}
     }
     x49SbSync();
     if(!SB.ready&&X49_TRIES<45){X49_TRIES++;setTimeout(x49SbTick,700)}
@@ -10781,6 +10801,8 @@ var __x54UB=updBanner;
 updBanner=function(){
   try{
     if(!XUPD||!XUPD.newer){return ''}
+    /* 139.1: بطاقة التحديث لا تظهر على شاشة الدخول — لا تشتيت للمستخدم الجديد */
+    if(typeof ROUTE!=='undefined'&&ROUTE&&ROUTE.page==='auth'){return ''}
     var j=XUPD.newer;
     return '<div class="x54-upd fade-in"><div class="x54-upd-ic">🔄</div><div class="x54-upd-tx">'+
      '<b>إصدار جديد متوفر: '+escAttr(j.ver||'')+'</b><p>'+escAttr(j.notes||'')+'</p>'+
@@ -20355,9 +20377,10 @@ try{
         var bn=document.createElement('div');
         bn.id='x110-brw';
         bn.setAttribute('dir','rtl');
-        bn.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:2147483500;background:rgba(13,22,37,.97);color:#F5F7FC;font-family:Tajawal,-apple-system,sans-serif;font-size:13px;line-height:1.7;padding:13px 16px;padding-bottom:calc(13px + env(safe-area-inset-top,0px));border-bottom:1px solid rgba(255,255,255,.14);box-shadow:0 6px 22px rgba(2,8,18,.45);display:none');
-        bn.innerHTML='<b>أنت داخل المتصفح الآن؟</b><br>هذا الشريط العلوي من كروم نفسه ولا يستطيع أي موقع إزالته. افتح المنصة من <b>أيقونة تطبيق «منصة X» (X.HAK)</b> على شاشتك الرئيسية وستفتح بملء الشاشة دون شريط، وبتخزين ثابت يحفظ خلفيتك وإعداداتك دائمًا.'
-          +'<br><span id="x110-try" style="display:inline-block;margin-top:8px;padding:6px 14px;border-radius:10px;background:#229ED9;color:#fff;font-weight:700;cursor:pointer">فهمت — لَن أفتحها من المتصفح مرة أخرى</span>';
+        /* 139.1: شريط سفلي مدمج بدل الشريط العلوي الذي كان يغطي الشعار ونافذة الإشعارات (z-index أسفل النوافذ كلها) */
+        bn.setAttribute('style','position:fixed;bottom:0;left:0;right:0;z-index:600;background:rgba(13,22,37,.97);color:#F5F7FC;font-family:Tajawal,-apple-system,sans-serif;font-size:12.5px;line-height:1.65;padding:11px 16px;padding-bottom:calc(11px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.14);box-shadow:0 -6px 22px rgba(2,8,18,.45);display:none');
+        bn.innerHTML='<b>أنت داخل المتصفح الآن؟</b> افتح المنصة من <b>أيقونة تطبيق «منصة X» (X.HAK)</b> على شاشتك الرئيسية وستفتح بملء الشاشة وبتخزين ثابت يحفظ خلفيتك وإعداداتك دائمًا.'
+          +' <span id="x110-try" style="display:inline-block;margin-top:6px;padding:5px 13px;border-radius:10px;background:#229ED9;color:#fff;font-weight:700;cursor:pointer">فهمت — لن أفتحها من المتصفح مرة أخرى</span>';
         document.body.appendChild(bn);
         bn.style.display='block';
         var close110=function(){
@@ -20907,8 +20930,12 @@ window.x112t={ver:'112.0',keysBridge:true,otpPatient:true,glassPolish:true};
   var RETRIED = {};
   function retryScript(p) {
     try {
+      if (!p) { return; }
+      /* 139.1: مفتاح العدّاد هو المسار الأساسي بلا ?xr= — كان الطابع الزمني المتغير يجعل كل محاولة «ملفًا جديدًا» فيدور الحقن إلى ما لا نهاية */
+      var baseKey = String(p).split('?')[0];
+      if ((RETRIED[baseKey] || 0) >= 2) { return; }
       var s = document.createElement('script');
-      s.src = p + ((p.indexOf('?') >= 0) ? '&' : '?') + 'xr=' + Date.now();
+      s.src = baseKey + ((baseKey.indexOf('?') >= 0) ? '&' : '?') + 'xr=' + Date.now();
       s.onload = function () {
         try { toast('✅ تم إصلاح ملف ناقص تلقائيًا — أعد المحاولة بثقة', 'success'); } catch (e) {}
       };
@@ -20920,9 +20947,11 @@ window.x112t={ver:'112.0',keysBridge:true,otpPatient:true,glassPolish:true};
       var el = ev && ev.target;
       if (!el || el.tagName !== 'SCRIPT') { return; }
       var p = el.getAttribute && el.getAttribute('src');
-      if (!p || RETRIED[p] >= 4) { return; }
-      RETRIED[p] = (RETRIED[p] || 0) + 1;
-      setTimeout(function () { retryScript(p); }, 900 * RETRIED[p]);
+      if (!p) { return; }
+      var baseKey = String(p).split('?')[0];
+      if ((RETRIED[baseKey] || 0) >= 2) { return; }
+      RETRIED[baseKey] = (RETRIED[baseKey] || 0) + 1;
+      setTimeout(function () { retryScript(baseKey); }, 900 * RETRIED[baseKey]);
     } catch (e) {}
   }, true);
 
@@ -24248,4 +24277,60 @@ try{
 try{if(window.x138t){window.x138t.ver=APP_META.ver}}catch(eXT139){}
 try{if(window.x138bt){window.x138bt.ver=APP_META.ver}}catch(eXB139){}
 window.x139ut={ver:APP_META.ver,updFix:true};
+})();
+
+/* ===== X1-SRC: js/145-audit-v139.1.js ===== */
+/* 139.1 — «الصقل العالمي: تقرير الفحص الكامل» — 2026-12-17 — مؤسسة X.HAK (HAMMOUALI Kacem)
+   تنفيذ بنود تقرير الفحص الشامل الذي أرسله المالك:
+   (1) تباين الأزرار: الزر الأساسي تدرج أزرق متوهج مميز (CTA واضح للعين) والثانوي زجاجي هادئ.
+   (2) تنظيف وسوم <style> الفارغة الميتة من الذاكرة بعد الإقلاع.
+   (3) شاشة الدخول نقية: لا شريط سفلي عائم ولا زر صعود ولا بطاقة تحديث فيها.
+   باقي بنود التقرير (حلقة Supabase وretryScript والتشخيص والشريط العلوي وSendPulse) أُصلحت
+   في مواضعها الأصلية داخل الملف. كل شيء ES5 خالص داخل try/catch — طبقة ختم آخر الملف.
+   © 2026 مؤسسة X.HAK — جميع الحقوق محفوظة. */
+(function(){
+/* ---------- 1) تباين الأزرار الرئيسية بمستوى التطبيقات العالمية ---------- */
+try{
+  var x1391s=document.createElement('style');x1391s.id='x1391-cta';
+  x1391s.textContent=
+   'html body .btn-primary,html body button.btn-primary{background:linear-gradient(135deg,#2AABEE 0%,#229ED9 55%,#6366F1 100%)!important;border:0!important;color:#fff!important;font-weight:800!important;border-radius:14px!important;box-shadow:0 4px 16px rgba(42,171,238,.30)!important}'+
+   'html body .btn-primary:active{transform:scale(.97)}'+
+   'html body .btn,html body button.btn{border-radius:14px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.14)!important;color:#E8EEF6!important}'+
+   'html[data-theme="light"] body .btn,html[data-theme="light"] body button.btn{background:rgba(20,40,70,.05)!important;border:1px solid rgba(35,125,200,.30)!important;color:#1b2430!important}'+
+   'html body .btn[disabled],html body .btn.disabled{opacity:.55;pointer-events:none}';
+  (document.head||document.documentElement).appendChild(x1391s);
+}catch(eC1){}
+/* ---------- 2) تنظيف وسوم الأنماط الفارغة الميتة بعد الإقلاع ---------- */
+try{
+  setTimeout(function(){
+    try{
+      var tags=document.getElementsByTagName('style');
+      for(var i=tags.length-1;i>=0;i--){
+        var el=tags[i];
+        if(el&&el.id&&(''+el.id).indexOf('x')===0&&!(''+el.textContent).trim()){if(el.parentNode){el.parentNode.removeChild(el)}}
+      }
+    }catch(eS1){}
+  },3000);
+}catch(eS0){}
+/* ---------- 3) شاشة الدخول نقية: لا عناصر ميتة فيها ---------- */
+try{
+  setInterval(function(){
+    try{
+      if(typeof ROUTE==='undefined'||!ROUTE||ROUTE.page!=='auth'){return}
+      var bn=document.querySelector('.bnav');if(bn&&bn.parentNode){bn.parentNode.removeChild(bn)}
+      var tp=document.getElementById('x75top');if(tp&&tp.parentNode){tp.parentNode.removeChild(tp)}
+    }catch(eA1){}
+  },2000);
+}catch(eA0){}
+/* ---------- 4) ختم الإصدار 139.1 — الكلمة الأخيرة بعد كل الطبقات ---------- */
+try{APP_META.ver='139.1';APP_META.date='2026-12-17';APP_META.lastUpdate='2026-12-17';}catch(eVF1391){}
+try{
+  APP_META.notes='الإصدار 139.1 «الصقل العالمي»: تنفيذ كامل بنود تقرير الفحص — إيقاف حلقة حقن سكربتات Supabase اللانهائية من جذريها، وتحديث ذاتي أذكى لا يمسح شيئًا في أول زيارة ولا يتعارض مع وضع ملء الشاشة، وشريط «أنت داخل المتصفح» صار شريطًا سفليًا هادئًا لا يغطي شيئًا، ونافذة الإشعارات لا تظهر إلا بعد تسجيل الدخول، وأزرار رئيسية بتدرج أزرق متوهج واضح للعين، وشاشة دخول نقية بلا بطاقات ولا عناصر ميتة، وشريط التشخيص الأحمر صار للمطوّر فقط، وعامل خدمة بلا أي ازدواجية. كل إصلاحات 139.0 باقية كاملة.';
+  if(APP_META.changelog&&APP_META.changelog.unshift){
+    APP_META.changelog.unshift({ver:'139.1',date:'2026-12-17',notes:'الصقل العالمي: إيقاف حلقة حقن Supabase اللانهائية، تحديث ذاتي بلا مسح في أول زيارة، شريط المتصفح صار سفليًا هادئًا، إشعارات بعد الدخول فقط، أزرار CTA متوهجة مميزة، وشاشة دخول نقية.'});
+  }
+}catch(eN1391){}
+try{if(window.x139ut){window.x139ut.ver=APP_META.ver}}catch(eXU1){}
+try{if(window.x138bt){window.x138bt.ver=APP_META.ver}}catch(eXB1){}
+window.x1391={ver:APP_META.ver,audit:true};
 })();

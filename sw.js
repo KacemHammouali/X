@@ -1,4 +1,8 @@
-/* منصة X التعليمية — Service Worker — الإصدار 139.0 «الفحص الشامل وإصلاح المحدّث»
+/* منصة X التعليمية — Service Worker — الإصدار 139.1 «الصقل العالمي»
+   139.1: صفر ازدواجية (كان css/x.css مرتين في CORE وjs/x-app.js مرتين في EXTRA)،
+   واستلام العميل فوري (clients.claim قبل تحميل الملفات الكبيرة في الخلفية) —
+   والملفات الحرجة الصغيرة فقط قبل التفعيل + icon-192.png (يطلبه manifest).
+   قواعد كسر حلقة الأجهزة القديمة باقية حرفيًا: لا './' في أي مدخل عدا الجذر.
    6 ملفات فقط في الكاش بدل 111. شبكة أولًا للصفحة. حارس CDN. تثبيت فوري واستلام فوري:
    أي عامل خدمة قديم على أي جهاز يُستبدل تلقائيًا من أول فتح (الشافي العالمي).
    135.0: نافذة التطبيق المثبت (standalone) تُخدَم من الذاكرة — لا تحديث صامت؛
@@ -10,10 +14,11 @@
    تكتمل دائمًا ثم يقفز الجهاز للإصدار الجديد من الشبكة، والتثبيت الكامل بلا إنترنت يبقى مكفولًا
    بتثبيت عامل الخدمة نفسه (fetch+put بنفس المسارات النسبية).
    © 2026 مؤسسة X.HAK */
-var VERSION='x-v139.0';
-var CORE=['./','index.html','versions.json','manifest.json','icon-512.png','css/x.css','css/x.css?v=133.0','js/00-keys.js'];
-/* 135.0: الملفات الكبيرة تُحفظ بعد التفعيل في الخلفية بمحاولات متكررة — فشل شبكة أثناءها لا يعطل شيئًا */
-var EXTRA=['js/x-app.js','js/x-app.js?v=139.0','js/02-katex.min.js','js/03-katex-auto.min.js'];
+var VERSION='x-v139.1';
+var CORE=['./','index.html','versions.json','manifest.json','icon-512.png','icon-192.png','css/x.css','js/00-keys.js'];
+/* 135.0: الملفات الكبيرة تُحفظ بعد التفعيل في الخلفية بمحاولات متكررة — فشل شبكة أثناءها لا يعطل شيئًا
+   139.1: بلا تكرار — js/x-app.js مرة واحدة (المفتاح ذو ?v= تكتبه ذاكرة وقت التشغيل تلقائيًا) */
+var EXTRA=['js/x-app.js','js/02-katex.min.js','js/03-katex-auto.min.js'];
 /* 134.0: تثبيت لا يمكن أن يفشل — الملفات الحرجة الصغيرة فقط قبل التفعيل (3 محاولات لكل ملف)،
    فلا يبقى عامل خدمة قديم عالقًا لأن فشل تنزيل ملف كبير أبدًا. والملفات الكبيرة تُكمل في الخلفية بعد التفعيل. */
 function x132PutOne(c,u,tries){
@@ -33,7 +38,9 @@ function x132PutAll(c,list,tries){
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(VERSION).then(function(c){return x132PutAll(c,CORE,3)}).then(function(){return self.skipWaiting()}));
 });
-/* 134.0: نفس التفعيل الآمن (كاش الإصدار الأقدم يبقى حتى يكتمل الجديد) + إكمال حفظ الملفات الكبيرة في الخلفية */
+/* 134.0: نفس التفعيل الآمن (كاش الإصدار الأقدم يبقى حتى يكتمل الجديد)
+   139.1: استلام العميل فوري (clients.claim) قبل إكمال الملفات الكبيرة في الخلفية —
+   فلا تنتظر شبكات بطيئة التحديث الفوري للتبويبات المفتوحة */
 self.addEventListener('activate',function(e){
   e.waitUntil(caches.keys().then(function(ks){
     var keep={};keep[VERSION]=1;
@@ -44,7 +51,7 @@ self.addEventListener('activate',function(e){
     }
     if(prev){keep[prev]=1}
     return Promise.all(ks.map(function(k){if(!keep[k]){return caches.delete(k)}}));
-  }).then(function(){return caches.open(VERSION)}).then(function(c){return x132PutAll(c,EXTRA,3)}).then(function(){return self.clients.claim()}));
+  }).then(function(){return self.clients.claim()}).then(function(){return caches.open(VERSION)}).then(function(c){return x132PutAll(c,EXTRA,3)}));
 });
 
 /* 135.0: حالة النافذة — «sa» تطبيق مثبت (يُخدَم من الذاكرة، لا تحديث صامت) أو «web» متصفح (شبكة أولًا).
