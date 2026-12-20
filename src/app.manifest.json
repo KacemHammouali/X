@@ -103,6 +103,7 @@
     "src/app/03-current/100-145-audit-v139.1.js",
     "src/app/03-current/101-146-assets-v143.0.js",
     "src/app/03-current/102-147-hashed-switch-v144.0.js",
-    "src/app/03-current/103-148-rescue-v145.0.js"
+    "src/app/03-current/103-148-rescue-v145.0.js",
+    "src/app/03-current/104-149-url-clean-v145.0.js"
   ]
 }
