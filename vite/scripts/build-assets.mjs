@@ -75,6 +75,14 @@ if (write) {
   writeFileSync(indexFile, h, 'utf8');
 
   let s = readFileSync(swFile, 'utf8');
+  const rescuePaths = ['./index.html', './versions.json', './manifest.json', './css/site.css', './css/x.css', './js/00-keys.js', './js/02-katex.min.js', './js/03-katex-auto.min.js', './' + css.path, './' + app.path];
+  const rescueLine = '/* x106-rescue: لا يُحذف — مستخرج المحدّث القديم (137.1/138.x) يقرأ هذه المسارات المفردة المقتبسة وينزّل الإصدار الحقيقي: ' + rescuePaths.map(function (p) { return "'" + p + "'"; }).join(' ') + ' */';
+  if (/\/\* x106-rescue:.*\*\//.test(s)) {
+    s = s.replace(/\/\* x106-rescue:.*\*\//, function () { return rescueLine; });
+  } else {
+    s = s.replace(/(var VERSION='[^']*';)/, function (m1) { return m1 + '\n' + rescueLine; });
+  }
+  s = s.replace(/var VERSION='x-v[\d.]+';/, function () { return "var VERSION='x-v" + v.ver + "';"; });
   s = s.replace(/var CORE=\[([^\]]*)\]/, function (m, inner) {
     const parts = inner.split(',').map(x => x.trim()).filter(x => x && !/^'(\.\/)?css\/x\.css'$/.test(x) && !/^'assets\/x\.[0-9a-f]{8}\.css'$/.test(x));
     parts.splice(parts.indexOf("'js/00-keys.js'"), 0, "'" + css.path + "'");
@@ -113,6 +121,15 @@ if (check || !write) {
     if (!e) { console.log('CHECK-FAIL: لا بيان لـ ' + src); fail = 1; continue; }
     if (idx.indexOf('"' + e.path + '"') === -1) { console.log('CHECK-FAIL: index.html لا يحيل إلى ' + e.path); fail = 1; }
     if (sw.indexOf("'" + e.path + "'") === -1) { console.log('CHECK-FAIL: sw.js لا يخزّن ' + e.path); fail = 1; }
+  }
+  const rescueM = /\/\* x106-rescue:.*\*\//.exec(sw);
+  if (!rescueM) { console.log('CHECK-FAIL: سطر النجدة x106-rescue مفقود من sw.js'); fail = 1; }
+  else {
+    for (const src of Object.keys(SWITCHED)) {
+      const e = listed.find(x => x.src === src);
+      if (e && rescueM[0].indexOf("'./" + e.path + "'") === -1) { console.log('CHECK-FAIL: سطر النجدة لا يحمل ' + './' + e.path); fail = 1; }
+    }
+    if (rescueM[0].indexOf("'./css/site.css'") === -1) { console.log('CHECK-FAIL: سطر النجدة لا يحمل ./css/site.css'); fail = 1; }
   }
   if (!fail) console.log('ASSETS-CHECK-OK: ' + listed.length + ' أصول مهشّمة مطابقة (md5+ck+محتوى+المراجع في index.html وsw.js)');
   process.exit(fail);

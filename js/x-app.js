@@ -24493,3 +24493,30 @@ try{if(window.x138bt){window.x138bt.ver=APP_META.ver}}catch(eXB3){}
 try{if(window.x1391){window.x1391.ver=APP_META.ver}}catch(eX92){}
 try{if(window.x146){window.x146.ver=APP_META.ver}}catch(eX46){}
 })();
+
+/* ===== X1-SRC: js/148-rescue-v145.0.js ===== */
+/* 145.0 — «النجدة» — 2026-12-17 — مؤسسة X.HAK (HAMMOUALI Kacem)
+   إنقاذ الأجهزة العالقة على 137.1/138.x من الخادم دون لمس كودها:
+   (1) css/site.css عاد إلى الجذر — كان نقله إلى legacy/ في 140.0 يكسر قائمة
+       المحدّث القديم المضمّنة (./css/site.css ضمنها إجباريًا) فيفشل كل تنزيل بـ«تعذر تنزيل 1 ملفًا».
+   (2) سطر نجدة في sw.js يحمل مسارات الملفات الحقيقية بصيغة './…' فيلتقطها مستخرج
+       المحدّث القديم وينزّل الإصدار الجديد كاملًا — ومن أول ملف يُكتب index.html الجديد
+       في ذاكرة الجهاز، فحتى لو تعطّل ما بعده يخدم الفتح التالي النسخة الجديدة.
+   (3) ختم الإصدار 145.0 — الكلمة الأخيرة بعد كل الطبقات.
+   كل شيء ES5 خالص داخل try/catch.
+   © 2026 مؤسسة X.HAK — جميع الحقوق محفوظة. */
+(function(){
+/* ---------- ختم الإصدار 145.0 — الكلمة الأخيرة بعد كل الطبقات ---------- */
+try{APP_META.ver='145.0';APP_META.date='2026-12-17';APP_META.lastUpdate='2026-12-17';}catch(eVF1450){}
+try{
+  APP_META.notes='الإصدار 145.0 «النجدة»: عودة css/site.css إلى الجذر (كان 404 يفشل به كل تنزيل على الأجهزة القديمة منذ 140.0)، وسطر نجدة في sw.js يوجّه محدّث الإصدارات القديمة إلى قائمة الملفات الحقيقية فينزل الإصدار الجديد كاملًا ويكتب index.html الجديد في ذاكرة الجهاز من أول ملف — فتنقذ الأجهزة العالقة على 137.1 من الخادم نفسه دون أي خطوة من المستخدم. كل إصلاحات 144.0 باقية كاملة.';
+  if(APP_META.changelog&&APP_META.changelog.unshift){
+    APP_META.changelog.unshift({ver:'145.0',date:'2026-12-17',notes:'النجدة: إحياء css/site.css + سطر نجدة في sw.js يوجه محدّث الأجهزة القديمة إلى القائمة الحقيقية — إنقاذ العالقين على 137.1 من الخادم.'});
+  }
+}catch(eN1450){}
+try{if(window.x139ut){window.x139ut.ver=APP_META.ver}}catch(eXU4){}
+try{if(window.x138bt){window.x138bt.ver=APP_META.ver}}catch(eXB4){}
+try{if(window.x1391){window.x1391.ver=APP_META.ver}}catch(eX93){}
+try{if(window.x146){window.x146.ver=APP_META.ver}}catch(eX47){}
+try{if(window.x147t){window.x147t.ver=APP_META.ver}}catch(eX48){}
+})();
