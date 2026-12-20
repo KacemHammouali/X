@@ -1,4 +1,7 @@
-/* منصة X التعليمية — Service Worker — الإصدار 145.0 «النجدة»
+/* منصة X التعليمية — Service Worker — الإصدار 146.0 «التحرير»
+   146.0: إلغاء حصر التطبيق المثبت في الذاكرة — الصفحة الحية من الشبكة أولًا للجميع
+   (المتصفح والتطبيق المثبت معًا) بمهلة 4 ثوانٍ وسقوط للذاكرة عند الانقطاع فقط،
+   والشافي العالمي يفحص الإصدار في كل إقلاع بلا استثناء. إطلاق نهائي لفخ 135.0.
    145.0-ب: الصاعقة — تفعيل عامل خدمة جديد يعيد النوافذ المفتوحة قسريًا للشبكة (x135up)
    — إنقاذ العالقين على النسخ القديمة بأول ضغطة تحديث دون أي خطوة إضافية.
    145.0: سطر النجدة (x106-rescue) — محدّث الأجهزة القديمة (137.1/138.x) يستخرج مساراته
@@ -21,12 +24,12 @@
    تكتمل دائمًا ثم يقفز الجهاز للإصدار الجديد من الشبكة، والتثبيت الكامل بلا إنترنت يبقى مكفولًا
    بتثبيت عامل الخدمة نفسه (fetch+put بنفس المسارات النسبية).
    © 2026 مؤسسة X.HAK */
-var VERSION='x-v145.0';
-/* x106-rescue: لا يُحذف — مستخرج المحدّث القديم (137.1/138.x) يقرأ هذه المسارات المفردة المقتبسة وينزّل الإصدار الحقيقي: './index.html' './versions.json' './manifest.json' './css/site.css' './css/x.css' './js/00-keys.js' './js/02-katex.min.js' './js/03-katex-auto.min.js' './assets/x.5520ec31.css' './assets/x-app.eb83ea85.js' */
+var VERSION='x-v146.0';
+/* x106-rescue: لا يُحذف — مستخرج المحدّث القديم (137.1/138.x) يقرأ هذه المسارات المفردة المقتبسة وينزّل الإصدار الحقيقي: './index.html' './versions.json' './manifest.json' './css/site.css' './css/x.css' './js/00-keys.js' './js/02-katex.min.js' './js/03-katex-auto.min.js' './assets/x.5520ec31.css' './assets/x-app.b454fc57.js' */
 var CORE=['./','index.html','versions.json','manifest.json','icon-512.png','icon-192.png','assets/x.5520ec31.css','js/00-keys.js'];
 /* 135.0: الملفات الكبيرة تُحفظ بعد التفعيل في الخلفية بمحاولات متكررة — فشل شبكة أثناءها لا يعطل شيئًا
    139.1: بلا تكرار — js/x-app.js مرة واحدة (المفتاح ذو ?v= تكتبه ذاكرة وقت التشغيل تلقائيًا) */
-var EXTRA=['assets/x-app.eb83ea85.js','js/02-katex.min.js','js/03-katex-auto.min.js'];
+var EXTRA=['assets/x-app.b454fc57.js','js/02-katex.min.js','js/03-katex-auto.min.js'];
 /* 134.0: تثبيت لا يمكن أن يفشل — الملفات الحرجة الصغيرة فقط قبل التفعيل (3 محاولات لكل ملف)،
    فلا يبقى عامل خدمة قديم عالقًا لأن فشل تنزيل ملف كبير أبدًا. والملفات الكبيرة تُكمل في الخلفية بعد التفعيل. */
 function x132PutOne(c,u,tries){
@@ -142,11 +145,6 @@ self.addEventListener('fetch',function(e){
     /* 135.0: التطبيق المثبت (standalone) يُخدَم من الذاكرة دائمًا — لا تحديث صامت؛
        التحديث فيه بزر المستخدم الذي يعيد التشغيل برابط ?xv= فريد يفرض الشبكة. تبويب المتصفح يبقى شبكة أولًا. */
     e.respondWith((function(){
-      var forceNet=false;
-      try{
-        var sp=url.search||'';
-        forceNet=sp.indexOf('xv=')>=0||sp.indexOf('xheal')>=0||sp.indexOf('x106=')>=0||sp.indexOf('x135up')>=0;
-      }catch(eS0){}
       var navChain=function(){
         var net=fetch(req.url,{cache:'no-store',credentials:'same-origin'}).then(function(r){
           if(r&&r.ok){var cl=r.clone();caches.open(VERSION).then(function(c){c.put('./index.html',cl)})}
@@ -164,17 +162,9 @@ self.addEventListener('fetch',function(e){
           });
         });
       };
-      if(forceNet){return navChain()}
-      return x135Mode().then(function(mode){
-        if(mode!=='sa'){return navChain()}
-        return caches.match('./index.html').then(function(cached){
-          if(cached){return cached}
-          return caches.match('./').then(function(root){
-            if(root){return root}
-            return navChain();
-          });
-        });
-      }).catch(function(){return navChain()});
+      /* 146.0 «التحرير»: شبكة أولًا للجميع — المتصفح والتطبيق المثبت معًا.
+         الكاش سقوطٌ عند الانقطاع فقط لا مصدرٌ دائم، وتُحدَّث الذاكرة بكل فتح ناجح. */
+      return navChain();
     })());
     return;
   }
