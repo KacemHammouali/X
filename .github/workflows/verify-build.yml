@@ -18,6 +18,9 @@ jobs:
       - name: بوابة تطابق الوحدات (src/app ضد js/x-app.js بايتًا ببايت)
         run: node vite/scripts/build-app.mjs
 
+      - name: بوابة الأصول المهشّمة (assets/ ضد versions.json وjs/)
+        run: node vite/scripts/build-assets.mjs --check
+
       - name: إثبات بناء Vite الكامل
         working-directory: vite
         run: |
