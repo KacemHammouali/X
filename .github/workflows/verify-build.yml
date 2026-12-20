@@ -1,0 +1,25 @@
+name: verify-build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: بوابة تطابق الوحدات (src/app ضد js/x-app.js بايتًا ببايت)
+        run: node vite/scripts/build-app.mjs
+
+      - name: إثبات بناء Vite الكامل
+        working-directory: vite
+        run: |
+          npm ci
+          npm run build

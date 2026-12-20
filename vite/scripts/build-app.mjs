@@ -1,26 +1,28 @@
 /*
- * build-app.mjs — إعادة تجميع وحدات src/app/ بالترتيب ومطابقتها مع js/x-app.js.
+ * build-app.mjs — إعادة تجميع وحدات src/app/ وفق src/app.manifest.json
+ * ومطابقتها مع js/x-app.js بايتًا ببايت (بوابة التحقق).
  * الاستعمال: node vite/scripts/build-app.mjs [--out dist/app/x-app.js]
- * يفشل (exit 1) إن لم يكن الناتج مطابقًا بايتًا ببايت للأصل.
  */
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'fs';
-import { join, dirname } from 'path';
+import { readFileSync, writeFileSync, mkdirSync } from 'fs';
+import { join, resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { createHash } from 'crypto';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const appDir = join(root, 'src', 'app');
+const manifestFile = join(root, 'src', 'app.manifest.json');
 const liveFile = join(root, 'js', 'x-app.js');
 
 const outArg = process.argv.indexOf('--out');
-const outFile = outArg !== -1 ? join(root, process.argv[outArg + 1]) : null;
+const outFile = outArg !== -1 ? resolve(root, process.argv[outArg + 1]) : null;
 
-const parts = readdirSync(appDir).filter(f => f.endsWith('.js')).sort();
-if (parts.length === 0) throw new Error('src/app فارغ — شغّل split-app.mjs أولًا');
+const manifest = JSON.parse(readFileSync(manifestFile, 'utf8'));
+if (!Array.isArray(manifest.order) || manifest.order.length === 0) {
+  throw new Error('manifest فارغ أو تالف — شغّل split-app.mjs أولًا');
+}
 
 let buf = Buffer.alloc(0);
-for (const f of parts) {
-  buf = Buffer.concat([buf, readFileSync(join(appDir, f))]);
+for (const rel of manifest.order) {
+  buf = Buffer.concat([buf, readFileSync(join(root, rel))]);
 }
 
 const live = readFileSync(liveFile);
@@ -32,7 +34,7 @@ if (outFile) {
   writeFileSync(outFile, buf);
 }
 
-console.log('modules: ' + parts.length);
+console.log('modules: ' + manifest.order.length);
 console.log('assembled: ' + buf.length + ' bytes, md5=' + md5(buf));
 console.log('live file: ' + live.length + ' bytes, md5=' + md5(live));
 console.log(identical ? 'VERIFY-OK: مطابق بايتًا ببايت' : 'VERIFY-FAIL: اختلاف عن الأصل!');
