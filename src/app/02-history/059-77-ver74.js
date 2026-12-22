@@ -86,8 +86,8 @@ function x74SocHtml(){
    '<a class="x74-si x74-ig" href="'+X74_SOC.ig+'" target="_blank" rel="noopener" aria-label="صفحة الإنستغرام">'+ig+'</a>'+
    '<a class="x74-si x74-fb" href="'+X74_SOC.fb+'" target="_blank" rel="noopener" aria-label="صفحة الفيسبوك">'+fb+'</a>'+
    '</div>'+
-   '<div class="x74-corp">منصة X التعليمية — من <b>مؤسسة X.HAK التقنية</b> (X.HAK Technologies)</div>'+
-   '<div class="x74-corp2">تديرها مؤسسة X.HAK التقنية · جميع الحقوق محفوظة © 2026</div>';
+   '<div class="x74-corp">منصة X التعليمية — من <b>مؤسسة <bdi>X.HAK</bdi> للتقنية</b></div>'+
+   '<div class="x74-corp2">تديرها مؤسسة <bdi>X.HAK</bdi> · جميع الحقوق محفوظة © 2026</div>';
 }
 
 /* ---------- 74.هـ بيانات ربط الإشعارات — نسخ مباشر للمنصة (SendPulse) ---------- */

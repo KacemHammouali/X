@@ -55,7 +55,7 @@ try{x74PushDataHtml=function(){return ''}}catch(ePC2){}
 function x75NotifHtml(){
   return '<div class="set-card glass" id="x75push-card">'+
    '<h4>🔔 إشعارات المنصة</h4>'+
-   '<p class="set-note">فعّلها لتصلك الدروس والإعلانات الجديدة حتى والتطبيق مغلق — بضغطة واحدة.</p>'+
+   '<p class="set-note">فعّلها لتصلك تنبيهات الدروس الجديدة داخل المنصة عند توفر الخدمة — الإشعارات الخارجية (حتى والتطبيق مغلق) قيد التجهيز ولم تُفعَّل بعد.</p>'+
    '<button class="btn btn-primary btn-block" onclick="try{x75PushOn()}catch(e){}">🔔 تفعيل الإشعارات</button>'+
    '</div>';
 }

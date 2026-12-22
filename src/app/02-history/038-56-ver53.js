@@ -191,13 +191,14 @@ var x52NetWarn=function(){
     x52NetT=setTimeout(function(){
       try{
         if(navigator.onLine!==false){return}
+        try{if(typeof x150OfflineBar==='function'){x150OfflineBar(true);return}}catch(eX33d){}
         toast('📡 يبدو أن الاتصال منقطع — الدروس التي فتحتها سابقًا تعمل بلا مشكلة');
       }catch(eX33c){}
     },1500);
   }catch(eX33a){}
 };
 window.addEventListener('offline',x52NetWarn);
-window.addEventListener('online',function(){try{clearTimeout(x52NetT)}catch(eX34b){}try{toast('📡 عاد الاتصال بالإنترنت')}catch(eX34){}});
+window.addEventListener('online',function(){try{clearTimeout(x52NetT)}catch(eX34b){}try{if(typeof x150OfflineBar==='function'){x150OfflineBar(false)}else{toast('📡 عاد الاتصال بالإنترنت')}}catch(eX34){}});
 if(!navigator.onLine){x52NetWarn()}
 }catch(eX37){}
 /* 52.ي التحقق بلا مكتبات خارجية: شاشة رمز التحقق تظهر دائمًا حتى لو حُجب CDN -

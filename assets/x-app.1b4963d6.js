@@ -161,7 +161,7 @@ function navigate5Base(page,subject,chapter){
   var h='#/'+page+(subject?'/'+subject:'')+(chapter?'/'+chapter:'');
   if(location.hash===h){render()}else{location.hash=h}
 }
-window.addEventListener('hashchange',function(){parseHash();render();window.scrollTo({top:0,behavior:'smooth'})});
+window.addEventListener('hashchange',function(){parseHash();render();try{window.scrollTo(0,0)}catch(eS155){var sc=document.getElementById('app');if(sc)sc.scrollTop=0}});
 
 /* ---------------- 6. الواجهات ---------------- */
 function navLinkHTML(page,label){
@@ -391,7 +391,7 @@ function renderDash(){
   return '<div class="dashboard fade-in" style="max-width:1000px;margin:0 auto;padding:22px 16px">'+
    '<div class="section-header" style="padding:10px 0 20px"><h2>'+xi('chart',22)+' تقدّمي</h2><p>إحصائيات دراستك ونتائج اختباراتك.</p></div>'+
    '<div class="dash-grid">'+
-     '<div class="stat-card glass"><div class="label">الدروس المكتملة</div><div class="value">'+doneIds.length+' / '+totalLessons()+'</div><div class="sub">'+Math.round(100*doneIds.length/totalLessons())+'% من المنهاج</div></div>'+
+     '<div class="stat-card glass"><div class="label">الدروس المكتملة</div><div class="value"><span dir="ltr" style="unicode-bidi:isolate;display:inline-block">'+doneIds.length+' / '+totalLessons()+'</span></div><div class="sub">'+Math.round(100*doneIds.length/totalLessons())+'% من المنهاج</div></div>'+
      '<div class="stat-card glass"><div class="label">الاختبارات المنجزة</div><div class="value">'+qKeys.length+'</div><div class="sub">من '+totalLessons()+' اختبارًا متاحًا</div></div>'+
      '<div class="stat-card glass"><div class="label">متوسط النتائج</div><div class="value">'+avg+'%</div><div class="sub">'+(avg>=80?'ممتاز! استمر 👏':(avg>=50?'جيد، واصل المراجعة 💪':'راجع الدروس ثم أعد الاختبار 📖'))+'</div></div>'+
      '<div class="stat-card glass"><div class="label">دروس محفوظة</div><div class="value">'+STATE.saved.length+'</div><div class="sub">للرجوع إليها لاحقًا</div></div>'+
@@ -1285,7 +1285,7 @@ function adPublish(){
 function xModal(title,html){
   var old=gid('xmodal');if(old)old.remove();
   var d=document.createElement('div');d.id='xmodal';d.className='xmodal';
-  d.innerHTML='<div class="xmodal-bg" onclick="xCloseModal()"></div><div class="xmodal-card glass-strong"><h3>'+title+'</h3><div class="xmodal-body">'+html+'</div><button class="btn btn-primary btn-block" onclick="xCloseModal()">فهمت</button></div>';
+  d.innerHTML='<div class="xmodal-bg" onclick="xCloseModal()"></div><div class="xmodal-card glass-strong" style="position:relative"><button onclick="xCloseModal()" aria-label="إغلاق" style="position:absolute;top:10px;inset-inline-end:12px;background:none;border:none;color:#748399;font-size:20px;font-weight:900;line-height:1;cursor:pointer;padding:4px">×</button><h3>'+title+'</h3><div class="xmodal-body">'+html+'</div><button class="btn btn-ghost btn-block" onclick="xCloseModal()">إلغاء</button></div>';
   document.body.appendChild(d);
 }
 function xCloseModal(){
@@ -8060,7 +8060,7 @@ function x42AskPush(){
   try{
     if(window.OneSignal){window.OneSignal.Slidedown.promptPush();return}
   }catch(e){}
-  toast('🔔 خدمة الإشعارات تُفعَّل من الإدارة في خطوة واحدة — عندها يصلك إشعار الدرس الجديد حتى والتطبيق مغلق','info');
+  toast('🔔 مركز الإشعارات قيد التجهيز من الإدارة — ستصلك تنبيهات الدروس داخل المنصة عند توفر الخدمة','info');
 }
 function x42InitPush(){
   if(!x42OSID()){return}
@@ -8156,15 +8156,15 @@ try{
   x43boot.innerHTML='<img src="./icon-512.png" alt="منصة X التعليمية">';
   document.body.appendChild(x43boot);
   var x43bs=document.createElement('style');
-  x43bs.textContent='#x43-boot{position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#0e1621;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease}#x43-boot img{width:140px;height:140px;object-fit:contain}#x43-boot.x43-off{opacity:0;pointer-events:none}';
+  x43bs.textContent='#x43-boot{position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#080D18;display:flex;align-items:center;justify-content:center;transition:opacity .3s ease}#x43-boot img{width:132px;height:132px;object-fit:contain;border-radius:28px}#x43-boot.x43-off{opacity:0;pointer-events:none}';
   (document.head||document.documentElement).appendChild(x43bs);
   X43_BOOT=true;
   setTimeout(function(){
     try{
       var b=document.getElementById('x43-boot');
-      if(b){b.className='x43-off';setTimeout(function(){try{if(b.parentNode){b.parentNode.removeChild(b)}}catch(e){}},550)}
+      if(b){b.className='x43-off';setTimeout(function(){try{if(b.parentNode){b.parentNode.removeChild(b)}}catch(e){}},350)}
     }catch(e){}
-  },5000);
+  },700);
 }catch(e){X43_BOOT=false}
 /* 43.5 بيانات الإصدار 43 */
 APP_META.ver='43.0';APP_META.date='2026-11-01';APP_META.lastUpdate='2026-11-01';
@@ -8176,10 +8176,10 @@ function fallbackNews18(){
     date:APP_META.date}];
 }
 /* ============ الطبقة 44 — الطبقة الاحترافية الكبرى: افتتاح ملء الشاشة + مشاركة أصلية + تبويبات مرتبة + دخول بالرمز ============ */
-/* 44.أ شاشة الافتتاح: صورتك نفسها تتمدد فتملأ شاشة الهاتف كلها ثم تذوب نحو الرئيسية — بلا أي تغيير في الأيقونة */
+/* 44.أ شاشة الافتتاح: شعار contained أنيق على خلفية الهوية #080D18 — بلا قصّ ولا تمدد (تصحيح 150.0) */
 try{
   var x44bcss=document.createElement('style');
-  x44bcss.textContent='#x43-boot img{width:100% !important;height:100% !important;object-fit:cover !important;object-position:center}';
+  x44bcss.textContent='#x43-boot img{width:132px !important;height:132px !important;object-fit:contain !important;object-position:center !important;border-radius:28px !important}';
   (document.head||document.documentElement).appendChild(x44bcss);
 }catch(e){}
 /* 44.ب لمسات تصميم عالمية إضافية: تدرج في الأزرار الرئيسية + توهج حقول الإدخال + تبويبات متوهجة */
@@ -9460,7 +9460,7 @@ var X48_FAQ=[
  [['هل المنصة مجانية؟','نعم — كل المحتوى مجاني بالكامل لتلاميذ الطورين المتوسط والثانوي.'],['Où sont mes données ?','Sur votre appareil uniquement — aucune base externe.'],['Where is my data?','On your device only — no external database.']],
  [['هل أحتاج إنترنت للاستخدام؟','بعد أول زيارة تعمل الدروس بلا إنترنت، والمكتبات تحتاج اتصالًا لجلب الملفات أول مرة.'],['Faut-il Internet ?','Après la première visite, les leçons fonctionnent hors ligne.'],['Do I need Internet?','After the first visit, lessons work offline.']],
  [['نسيت بريدي المسجل؟','من صفحة ملفي جرّب الدخول ببريدك — رمز التحقق يصل إلى بريدك مباشرة.'],['E-mail oublié ?','Essayez la connexion ; le code arrive sur votre e-mail.'],['Forgot email?','Try signing in; the code is sent to your e-mail.']],
- [['كيف أتلقى الإشعارات؟','اضغط «موافق» عند طلب التفعيل أول مرة — وتصل الإشعارات حتى والتطبيق مغلق.'],['Notifications ?','Acceptez la demande au premier lancement.'],['Notifications?','Accept the prompt on first launch.']],
+ [['كيف أتلقى الإشعارات؟','اضغط «تفعيل الإشعارات» — تصلك التنبيهات داخل المنصة عند توفر الخدمة. الإشعارات الخارجية (حتى والتطبيق مغلق) قيد التجهيز ولم تُفعَّل بعد.'],['Notifications ?','Acceptez la demande ; les alertes arrivent dans la plateforme lorsque le service est disponible.'],['Notifications?','Tap "Enable notifications" — in-app alerts arrive when the service is available.']],
  [['كيف أحدث التطبيق؟','من الإعدادات ← التطبيق وحول ← فحص تحديث المنصة، أو اضغط زر التحديث عند ظهور إشعاره.'],['Mise à jour ?','Réglages → L application → Vérifier les mises à jour.'],['How to update?','Settings → App → Check for updates.']]
 ];
 function x48Faq(){
@@ -10282,13 +10282,14 @@ var x52NetWarn=function(){
     x52NetT=setTimeout(function(){
       try{
         if(navigator.onLine!==false){return}
+        try{if(typeof x150OfflineBar==='function'){x150OfflineBar(true);return}}catch(eX33d){}
         toast('📡 يبدو أن الاتصال منقطع — الدروس التي فتحتها سابقًا تعمل بلا مشكلة');
       }catch(eX33c){}
     },1500);
   }catch(eX33a){}
 };
 window.addEventListener('offline',x52NetWarn);
-window.addEventListener('online',function(){try{clearTimeout(x52NetT)}catch(eX34b){}try{toast('📡 عاد الاتصال بالإنترنت')}catch(eX34){}});
+window.addEventListener('online',function(){try{clearTimeout(x52NetT)}catch(eX34b){}try{if(typeof x150OfflineBar==='function'){x150OfflineBar(false)}else{toast('📡 عاد الاتصال بالإنترنت')}}catch(eX34){}});
 if(!navigator.onLine){x52NetWarn()}
 }catch(eX37){}
 /* 52.ي التحقق بلا مكتبات خارجية: شاشة رمز التحقق تظهر دائمًا حتى لو حُجب CDN -
@@ -14211,8 +14212,8 @@ function x74SocHtml(){
    '<a class="x74-si x74-ig" href="'+X74_SOC.ig+'" target="_blank" rel="noopener" aria-label="صفحة الإنستغرام">'+ig+'</a>'+
    '<a class="x74-si x74-fb" href="'+X74_SOC.fb+'" target="_blank" rel="noopener" aria-label="صفحة الفيسبوك">'+fb+'</a>'+
    '</div>'+
-   '<div class="x74-corp">منصة X التعليمية — من <b>مؤسسة X.HAK التقنية</b> (X.HAK Technologies)</div>'+
-   '<div class="x74-corp2">تديرها مؤسسة X.HAK التقنية · جميع الحقوق محفوظة © 2026</div>';
+   '<div class="x74-corp">منصة X التعليمية — من <b>مؤسسة <bdi>X.HAK</bdi> للتقنية</b></div>'+
+   '<div class="x74-corp2">تديرها مؤسسة <bdi>X.HAK</bdi> · جميع الحقوق محفوظة © 2026</div>';
 }
 
 /* ---------- 74.هـ بيانات ربط الإشعارات — نسخ مباشر للمنصة (SendPulse) ---------- */
@@ -14490,7 +14491,7 @@ try{x74PushDataHtml=function(){return ''}}catch(ePC2){}
 function x75NotifHtml(){
   return '<div class="set-card glass" id="x75push-card">'+
    '<h4>🔔 إشعارات المنصة</h4>'+
-   '<p class="set-note">فعّلها لتصلك الدروس والإعلانات الجديدة حتى والتطبيق مغلق — بضغطة واحدة.</p>'+
+   '<p class="set-note">فعّلها لتصلك تنبيهات الدروس الجديدة داخل المنصة عند توفر الخدمة — الإشعارات الخارجية (حتى والتطبيق مغلق) قيد التجهيز ولم تُفعَّل بعد.</p>'+
    '<button class="btn btn-primary btn-block" onclick="try{x75PushOn()}catch(e){}">🔔 تفعيل الإشعارات</button>'+
    '</div>';
 }
@@ -19564,6 +19565,8 @@ function x105HideTip(){
   }catch(eH2){}
 }
 (function(){
+  /* 150.0: أُوقفت الكبسولات العائمة فوق الشريط السفلي وفق تقرير الفحص — التسميات الثابتة أسفل الأيقونات موجودة أصلًا */
+  return;
   var btn=null,timer=null,fired=false,blocking=false;
   function x105Block(ev){
     try{ev.preventDefault();ev.stopPropagation()}catch(eB1){}
@@ -24753,7 +24756,7 @@ try{
   el.textContent=s;
 }catch(e0){}
 try{
-  APP_META.ver='149.2';APP_META.date='2026-12-21';APP_META.lastUpdate='2026-12-21';
+  APP_META.ver='150.0';APP_META.date='2026-12-21';APP_META.lastUpdate='2026-12-21';
   try{
     APP_META.notes='الإصدار 149.2 «اللمسة الأخيرة»: تصحيح خطأ 149.0 — بطاقات الأطوار في الرئيسية صارت عمودية مركزية (الصف الأفقي كان يقصّ الزر في الهاتف)، حارس overflow لأيقونة الدروس، توحيد أيقونات الإعدادات على تدرّج الهوية، صفوف عمودية لصفحة «ملفي»، توحيد الفراغ أعلى الصفحات، وتعديل محرفَي 📥 و🎬.';
     if(APP_META.changelog&&APP_META.changelog.unshift){
@@ -24761,5 +24764,83 @@ try{
     }
   }catch(eN1){}
 }catch(eV1){}
-window.x154t={ver:'149.2',honesty:true};
+window.x154t={ver:'150.0',honesty:true};
+})();
+/* ===== X1-SRC: js/155-final-v150.0.js ===== */
+/* ============ الطبقة 155 — الإصدار 150.0 «الأداء والتنقل والتصميم العالمي» ============ */
+/* تنفيذ خطة 150.0: شريط عدم اتصال واحد رفيع بدل الإشعارات المتراكمة، تصفير التمرير الفوري عند
+   كل تنقل، زر التبويب يعيد قسم الإعدادات إلى جذره (إصلاح الجذر: طبقة 58 كانت تستبدل navigate
+   فتُلغي تصفير X51.page)، أزرار المساعدة صفوف كاملة العرض، توحيد الهوية على الأزرق/النيلي،
+   إزالة الكبسولات العائمة، وعزل الأرقام LTR في الإحصاءات.
+   لا مساس بـ css/x.css المحمي ولا بملف المفاتيح js/00-keys.js. */
+(function(){
+try{
+  var s='';
+  /* 1. الشريط العلوي: تعتيم 0.96 وفق الفحص + z-index */
+  s+="#x136bar{background:rgba(8,13,24,.96)!important;-webkit-backdrop-filter:blur(20px) saturate(150%)!important;backdrop-filter:blur(20px) saturate(150%)!important;z-index:300!important}";
+  s+="html[data-theme=\"light\"] #x136bar{background:rgba(255,255,255,.94)!important}";
+  /* 2. لا قصّ لعناصر الأهداف خلف الشريط العلوي عند التمرير الداخلي */
+  s+="html{scroll-padding-top:calc(var(--x141barh,58px) + env(safe-area-inset-top,0px) + 14px)!important}";
+  /* 3. توحيد أيقونات/بطاقة الإعدادات على تدرّج الهوية #2AABEE → #4F46E5 */
+  s+=".x48-hicon{background:linear-gradient(135deg,#2AABEE,#4F46E5)!important;color:#fff!important}";
+  s+=".x48-hicon svg{overflow:visible!important;display:block!important}";
+  /* 4. أزرار «المساعدة والدعم»: قائمة صفوف كاملة العرض بطريقة تيليجرام */
+  s+=".x48-btnrow{display:flex!important;flex-direction:column!important;gap:10px!important;width:100%!important}";
+  s+=".x48-btnrow .btn{width:100%!important;justify-content:space-between!important;text-align:start!important;padding:14px 16px!important;border-radius:14px!important;margin:0!important}";
+  /* 5. إخفاء الكبسولات العائمة القافزة فوق الشريط السفلي (التسميات الثابتة موجودة أسفل الأيقونات) */
+  s+="#x105-tip{display:none!important}";
+  /* 6. عزل الأرقام LTR في الإحصاءات: 0 / 23 لا تنقلب أبدًا إلى 23 / 0 */
+  s+=".ltr-num,.stat-fraction{direction:ltr!important;unicode-bidi:isolate!important;display:inline-block!important}";
+  /* 7. صفحة «ملفي»: صفوف عمودية كاملة العرض (استمرار 149.2) */
+  s+=".pv-actions{display:flex!important;flex-direction:column!important;gap:8px!important}";
+  s+=".pv-actions .btn{width:100%!important;justify-content:flex-start!important;text-align:start!important;margin:0!important}";
+  /* 8. نافذة منبثقة: زر الإغلاق «إلغاء» ثانوي لا أساسي متوهّج */
+  s+=".xmodal-card>.btn-ghost.btn-block{color:#A2AEC0!important;background:transparent!important;border:1px solid #26384D!important}";
+  var el=document.getElementById('x155-style');
+  if(!el){el=document.createElement('style');el.id='x155-style';(document.head||document.documentElement).appendChild(el)}
+  el.textContent=s;
+}catch(e0){}
+/* 9. شريط عدم الاتصال الوحيد الرفيع — بدل 3 إشعارات متراكمة تغطي نصف الشاشة */
+function x150OfflineBar(isOffline){
+  var bar=null;
+  try{bar=document.getElementById('x-offline-bar')}catch(eB0){}
+  if(!isOffline){
+    try{if(bar&&bar.parentNode){bar.parentNode.removeChild(bar)}}catch(eB1){}
+    return;
+  }
+  try{
+    if(bar){return}
+    bar=document.createElement('div');bar.id='x-offline-bar';
+    bar.textContent='لا يوجد اتصال بالإنترنت — الدروس المحفوظة تعمل بشكل طبيعي';
+    bar.style.cssText='position:fixed;top:calc(var(--x141barh,58px) + env(safe-area-inset-top,0px));left:0;right:0;z-index:290;padding:6px 12px;text-align:center;font-size:12px;font-weight:700;background:rgba(245,158,11,.18);color:#FCD34D;border-bottom:1px solid rgba(245,158,11,.35)';
+    document.body.appendChild(bar);
+  }catch(eB2){}
+}
+window.x150OfflineBar=x150OfflineBar;
+try{window.addEventListener('offline',function(){try{x150OfflineBar(true)}catch(eB3){}})}catch(eB4){}
+try{window.addEventListener('online',function(){try{x150OfflineBar(false)}catch(eB5){}})}catch(eB6){}
+try{if(typeof navigator!=='undefined'&&navigator.onLine===false){x150OfflineBar(true)}}catch(eB7){}
+/* 10. التنقل: كل ضغطة تبويب تعيد القسم إلى جذره وتصفّر التمرير فورًا (نافذة + حاويات داخلية) */
+try{
+  var __x155Nav=navigate;
+  navigate=function(a,b,c){
+    try{if(typeof X51!=='undefined'&&X51){X51.page=null}}catch(eN0){}
+    var r=__x155Nav(a,b,c);
+    try{window.scrollTo(0,0)}catch(eN1){}
+    try{var app=document.getElementById('app');if(app){app.scrollTop=0}}catch(eN2){}
+    try{var pg=document.querySelector('.x48-page');if(pg){pg.scrollTop=0}}catch(eN3){}
+    try{var wr=document.querySelector('.dashboard');if(wr){wr.scrollTop=0}}catch(eN4){}
+    return r;
+  };
+}catch(eN5){}
+try{
+  APP_META.ver='150.0';APP_META.date='2026-12-21';APP_META.lastUpdate='2026-12-21';
+  try{
+    APP_META.notes='الإصدار 150.0 «الأداء والتنقل»: إقلاع أسرع (شاشة البداية الداخلية تختفي خلال أجزاء من الثانية بخلفية الهوية الموحدة وأيقونة maskable سليمة)، شريط واحد رفيع هادئ عند انقطاع الإنترنت بدل الإشعارات المتراكمة، تصفير التمرير الفوري عند كل تبديل تبويب، زر التبويب يعيد الإعدادات إلى جذورها دائمًا، نافذة البلاغ بزر «إلغاء» ثانوي و× علوية فلا يضيع ما كتبته بالخطأ، إصلاح الكسر المقلوب 23/0 إلى 0/23، تصحيح تذييل المؤسسة، نصوص إشعارات صادقة، أزرار المساعدة صفوف كاملة العرض، وإزالة الكبسولات العائمة فوق الشريط السفلي.';
+    if(APP_META.changelog&&APP_META.changelog.unshift){
+      APP_META.changelog.unshift({ver:'150.0',date:'2026-12-21',notes:'الأداء والتنقل: إقلاع أسرع + شريط عدم اتصال واحد + تصفير التمرير + جذر الإعدادات + نافذة بلاغ آمنة + 0/23 مصحح + تذييل نظيف + نصوص صادقة + صفوف المساعدة + بلا كبسولات عائمة.'});
+    }
+  }catch(eN6){}
+}catch(eV1){}
+window.x155t={ver:'150.0',polish:true};
 })();

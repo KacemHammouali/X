@@ -689,7 +689,7 @@ function adPublish(){
 function xModal(title,html){
   var old=gid('xmodal');if(old)old.remove();
   var d=document.createElement('div');d.id='xmodal';d.className='xmodal';
-  d.innerHTML='<div class="xmodal-bg" onclick="xCloseModal()"></div><div class="xmodal-card glass-strong"><h3>'+title+'</h3><div class="xmodal-body">'+html+'</div><button class="btn btn-primary btn-block" onclick="xCloseModal()">فهمت</button></div>';
+  d.innerHTML='<div class="xmodal-bg" onclick="xCloseModal()"></div><div class="xmodal-card glass-strong" style="position:relative"><button onclick="xCloseModal()" aria-label="إغلاق" style="position:absolute;top:10px;inset-inline-end:12px;background:none;border:none;color:#748399;font-size:20px;font-weight:900;line-height:1;cursor:pointer;padding:4px">×</button><h3>'+title+'</h3><div class="xmodal-body">'+html+'</div><button class="btn btn-ghost btn-block" onclick="xCloseModal()">إلغاء</button></div>';
   document.body.appendChild(d);
 }
 function xCloseModal(){

@@ -468,7 +468,7 @@ function x42AskPush(){
   try{
     if(window.OneSignal){window.OneSignal.Slidedown.promptPush();return}
   }catch(e){}
-  toast('🔔 خدمة الإشعارات تُفعَّل من الإدارة في خطوة واحدة — عندها يصلك إشعار الدرس الجديد حتى والتطبيق مغلق','info');
+  toast('🔔 مركز الإشعارات قيد التجهيز من الإدارة — ستصلك تنبيهات الدروس داخل المنصة عند توفر الخدمة','info');
 }
 function x42InitPush(){
   if(!x42OSID()){return}
@@ -564,15 +564,15 @@ try{
   x43boot.innerHTML='<img src="./icon-512.png" alt="منصة X التعليمية">';
   document.body.appendChild(x43boot);
   var x43bs=document.createElement('style');
-  x43bs.textContent='#x43-boot{position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#0e1621;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease}#x43-boot img{width:140px;height:140px;object-fit:contain}#x43-boot.x43-off{opacity:0;pointer-events:none}';
+  x43bs.textContent='#x43-boot{position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#080D18;display:flex;align-items:center;justify-content:center;transition:opacity .3s ease}#x43-boot img{width:132px;height:132px;object-fit:contain;border-radius:28px}#x43-boot.x43-off{opacity:0;pointer-events:none}';
   (document.head||document.documentElement).appendChild(x43bs);
   X43_BOOT=true;
   setTimeout(function(){
     try{
       var b=document.getElementById('x43-boot');
-      if(b){b.className='x43-off';setTimeout(function(){try{if(b.parentNode){b.parentNode.removeChild(b)}}catch(e){}},550)}
+      if(b){b.className='x43-off';setTimeout(function(){try{if(b.parentNode){b.parentNode.removeChild(b)}}catch(e){}},350)}
     }catch(e){}
-  },5000);
+  },700);
 }catch(e){X43_BOOT=false}
 /* 43.5 بيانات الإصدار 43 */
 APP_META.ver='43.0';APP_META.date='2026-11-01';APP_META.lastUpdate='2026-11-01';
@@ -584,10 +584,10 @@ function fallbackNews18(){
     date:APP_META.date}];
 }
 /* ============ الطبقة 44 — الطبقة الاحترافية الكبرى: افتتاح ملء الشاشة + مشاركة أصلية + تبويبات مرتبة + دخول بالرمز ============ */
-/* 44.أ شاشة الافتتاح: صورتك نفسها تتمدد فتملأ شاشة الهاتف كلها ثم تذوب نحو الرئيسية — بلا أي تغيير في الأيقونة */
+/* 44.أ شاشة الافتتاح: شعار contained أنيق على خلفية الهوية #080D18 — بلا قصّ ولا تمدد (تصحيح 150.0) */
 try{
   var x44bcss=document.createElement('style');
-  x44bcss.textContent='#x43-boot img{width:100% !important;height:100% !important;object-fit:cover !important;object-position:center}';
+  x44bcss.textContent='#x43-boot img{width:132px !important;height:132px !important;object-fit:contain !important;object-position:center !important;border-radius:28px !important}';
   (document.head||document.documentElement).appendChild(x44bcss);
 }catch(e){}
 /* 44.ب لمسات تصميم عالمية إضافية: تدرج في الأزرار الرئيسية + توهج حقول الإدخال + تبويبات متوهجة */

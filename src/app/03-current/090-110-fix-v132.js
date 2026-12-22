@@ -426,6 +426,8 @@ function x105HideTip(){
   }catch(eH2){}
 }
 (function(){
+  /* 150.0: أُوقفت الكبسولات العائمة فوق الشريط السفلي وفق تقرير الفحص — التسميات الثابتة أسفل الأيقونات موجودة أصلًا */
+  return;
   var btn=null,timer=null,fired=false,blocking=false;
   function x105Block(ev){
     try{ev.preventDefault();ev.stopPropagation()}catch(eB1){}
