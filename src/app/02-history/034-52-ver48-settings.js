@@ -435,7 +435,7 @@ var X48_FAQ=[
  [['هل المنصة مجانية؟','نعم — كل المحتوى مجاني بالكامل لتلاميذ الطورين المتوسط والثانوي.'],['Où sont mes données ?','Sur votre appareil uniquement — aucune base externe.'],['Where is my data?','On your device only — no external database.']],
  [['هل أحتاج إنترنت للاستخدام؟','بعد أول زيارة تعمل الدروس بلا إنترنت، والمكتبات تحتاج اتصالًا لجلب الملفات أول مرة.'],['Faut-il Internet ?','Après la première visite, les leçons fonctionnent hors ligne.'],['Do I need Internet?','After the first visit, lessons work offline.']],
  [['نسيت بريدي المسجل؟','من صفحة ملفي جرّب الدخول ببريدك — رمز التحقق يصل إلى بريدك مباشرة.'],['E-mail oublié ?','Essayez la connexion ; le code arrive sur votre e-mail.'],['Forgot email?','Try signing in; the code is sent to your e-mail.']],
- [['كيف أتلقى الإشعارات؟','اضغط «موافق» عند طلب التفعيل أول مرة — وتصل الإشعارات حتى والتطبيق مغلق.'],['Notifications ?','Acceptez la demande au premier lancement.'],['Notifications?','Accept the prompt on first launch.']],
+ [['كيف أتلقى الإشعارات؟','اضغط «تفعيل الإشعارات» — تصلك التنبيهات داخل المنصة عند توفر الخدمة. الإشعارات الخارجية (حتى والتطبيق مغلق) قيد التجهيز ولم تُفعَّل بعد.'],['Notifications ?','Acceptez la demande ; les alertes arrivent dans la plateforme lorsque le service est disponible.'],['Notifications?','Tap "Enable notifications" — in-app alerts arrive when the service is available.']],
  [['كيف أحدث التطبيق؟','من الإعدادات ← التطبيق وحول ← فحص تحديث المنصة، أو اضغط زر التحديث عند ظهور إشعاره.'],['Mise à jour ?','Réglages → L application → Vérifier les mises à jour.'],['How to update?','Settings → App → Check for updates.']]
 ];
 function x48Faq(){

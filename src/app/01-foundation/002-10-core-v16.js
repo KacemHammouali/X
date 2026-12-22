@@ -119,7 +119,7 @@ function navigate5Base(page,subject,chapter){
   var h='#/'+page+(subject?'/'+subject:'')+(chapter?'/'+chapter:'');
   if(location.hash===h){render()}else{location.hash=h}
 }
-window.addEventListener('hashchange',function(){parseHash();render();window.scrollTo({top:0,behavior:'smooth'})});
+window.addEventListener('hashchange',function(){parseHash();render();try{window.scrollTo(0,0)}catch(eS155){var sc=document.getElementById('app');if(sc)sc.scrollTop=0}});
 
 /* ---------------- 6. الواجهات ---------------- */
 function navLinkHTML(page,label){
@@ -349,7 +349,7 @@ function renderDash(){
   return '<div class="dashboard fade-in" style="max-width:1000px;margin:0 auto;padding:22px 16px">'+
    '<div class="section-header" style="padding:10px 0 20px"><h2>'+xi('chart',22)+' تقدّمي</h2><p>إحصائيات دراستك ونتائج اختباراتك.</p></div>'+
    '<div class="dash-grid">'+
-     '<div class="stat-card glass"><div class="label">الدروس المكتملة</div><div class="value">'+doneIds.length+' / '+totalLessons()+'</div><div class="sub">'+Math.round(100*doneIds.length/totalLessons())+'% من المنهاج</div></div>'+
+     '<div class="stat-card glass"><div class="label">الدروس المكتملة</div><div class="value"><span dir="ltr" style="unicode-bidi:isolate;display:inline-block">'+doneIds.length+' / '+totalLessons()+'</span></div><div class="sub">'+Math.round(100*doneIds.length/totalLessons())+'% من المنهاج</div></div>'+
      '<div class="stat-card glass"><div class="label">الاختبارات المنجزة</div><div class="value">'+qKeys.length+'</div><div class="sub">من '+totalLessons()+' اختبارًا متاحًا</div></div>'+
      '<div class="stat-card glass"><div class="label">متوسط النتائج</div><div class="value">'+avg+'%</div><div class="sub">'+(avg>=80?'ممتاز! استمر 👏':(avg>=50?'جيد، واصل المراجعة 💪':'راجع الدروس ثم أعد الاختبار 📖'))+'</div></div>'+
      '<div class="stat-card glass"><div class="label">دروس محفوظة</div><div class="value">'+STATE.saved.length+'</div><div class="sub">للرجوع إليها لاحقًا</div></div>'+
