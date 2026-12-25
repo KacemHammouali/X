@@ -382,7 +382,8 @@ try{
         '<div class="x158-wrow"><span class="ic">📁</span><span class="tx"><b>مجموعات الحفظ</b><span>نظّم دروسك المحفوظة في مجموعات تُزامن مع حسابك</span></span><button class="btn btn-sm" onclick="x158CollOpen()">إدارة</button></div>'+
         '<div id="x158-pushrow">'+(x158PushSupported()?'<div class="x158-wrow"><span class="ic">🔔</span><span class="tx"><b>الإشعارات الفورية</b><span>جاهزة للتفعيل</span></span><button class="btn btn-sm btn-primary" onclick="x158PushOn()">تفعيل</button></div>':'<div class="x158-wrow"><span class="ic">🔔</span><span class="tx"><b>الإشعارات الفورية</b><span>غير مدعومة في هذا المتصفح</span></span></div>')+'</div>'+
         '<div class="x158-wrow"><span class="ic">⬇️</span><span class="tx"><b>حزمة عدم الاتصال</b><span>نزّل كل ملفات التطبيق والخطوط لتعمل بلا إنترنت</span></span><button class="btn btn-sm" onclick="x158Pack()">تنزيل</button></div>');
-      var i=html.lastIndexOf('</div>');
+      var a=html.indexOf('ℹ️ عن المنصة');
+      var i=(a>0)?html.lastIndexOf('<div class="set-card',a):html.lastIndexOf('</div>');
       if(i>0)html=html.slice(0,i)+sec+html.slice(i);
     }catch(e){}
     return html;

@@ -333,7 +333,7 @@ try{
           if(txt.indexOf('0 MB')>=0||txt.indexOf('…')>=0){
             var b=0,i,k;
             for(i=0;i<localStorage.length;i++){k=localStorage.key(i);b+=(''+(localStorage.getItem(k)||'')).length}
-            e2.innerHTML=x48T('stor_used')+': <b>'+x48FmtMB(b)+'</b>';
+            e2.innerHTML='<span dir="ltr" style="unicode-bidi:isolate;display:inline-block"><b>'+x48FmtMB(b)+'</b></span>';
           }
         }catch(eS2){}
       },350);
