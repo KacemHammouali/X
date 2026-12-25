@@ -8775,7 +8775,7 @@ var X47_SB_TRIES=0;
 try{
   if(typeof window.supabase==='undefined'){
     var x47sb=document.createElement('script');
-    x47sb.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js';
+    x47sb.src='./vendor/supabase.min.js';
     x47sb.async=true;
     (document.head||document.documentElement).appendChild(x47sb);
   }
@@ -9781,9 +9781,9 @@ function x49SbSync(){
   }catch(e){return false}
 }
 var X49_CDNS=[
- 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js',
- 'https://unpkg.com/@supabase/supabase-js@2/dist/supabase.min.js',
- 'https://fastly.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js'
+ './vendor/supabase.min.js',
+ 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js',
+ 'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'
 ];
 var X49_CDNI=0,X49_TRIES=0,X49_INJ=0;
 function x49SbInject(){
@@ -24756,7 +24756,7 @@ try{
   el.textContent=s;
 }catch(e0){}
 try{
-  APP_META.ver='150.0';APP_META.date='2026-12-21';APP_META.lastUpdate='2026-12-21';
+  APP_META.ver='151.0';APP_META.date='2026-12-22';APP_META.lastUpdate='2026-12-22';
   try{
     APP_META.notes='الإصدار 149.2 «اللمسة الأخيرة»: تصحيح خطأ 149.0 — بطاقات الأطوار في الرئيسية صارت عمودية مركزية (الصف الأفقي كان يقصّ الزر في الهاتف)، حارس overflow لأيقونة الدروس، توحيد أيقونات الإعدادات على تدرّج الهوية، صفوف عمودية لصفحة «ملفي»، توحيد الفراغ أعلى الصفحات، وتعديل محرفَي 📥 و🎬.';
     if(APP_META.changelog&&APP_META.changelog.unshift){
@@ -24764,7 +24764,7 @@ try{
     }
   }catch(eN1){}
 }catch(eV1){}
-window.x154t={ver:'150.0',honesty:true};
+window.x154t={ver:'151.0',honesty:true};
 })();
 /* ===== X1-SRC: js/155-final-v150.0.js ===== */
 /* ============ الطبقة 155 — الإصدار 150.0 «الأداء والتنقل والتصميم العالمي» ============ */
@@ -24834,7 +24834,7 @@ try{
   };
 }catch(eN5){}
 try{
-  APP_META.ver='150.0';APP_META.date='2026-12-21';APP_META.lastUpdate='2026-12-21';
+  APP_META.ver='151.0';APP_META.date='2026-12-22';APP_META.lastUpdate='2026-12-22';
   try{
     APP_META.notes='الإصدار 150.0 «الأداء والتنقل»: إقلاع أسرع (شاشة البداية الداخلية تختفي خلال أجزاء من الثانية بخلفية الهوية الموحدة وأيقونة maskable سليمة)، شريط واحد رفيع هادئ عند انقطاع الإنترنت بدل الإشعارات المتراكمة، تصفير التمرير الفوري عند كل تبديل تبويب، زر التبويب يعيد الإعدادات إلى جذورها دائمًا، نافذة البلاغ بزر «إلغاء» ثانوي و× علوية فلا يضيع ما كتبته بالخطأ، إصلاح الكسر المقلوب 23/0 إلى 0/23، تصحيح تذييل المؤسسة، نصوص إشعارات صادقة، أزرار المساعدة صفوف كاملة العرض، وإزالة الكبسولات العائمة فوق الشريط السفلي.';
     if(APP_META.changelog&&APP_META.changelog.unshift){
@@ -24842,5 +24842,23 @@ try{
     }
   }catch(eN6){}
 }catch(eV1){}
-window.x155t={ver:'150.0',polish:true};
+window.x155t={ver:'151.0',polish:true};
+})();
+/* ===== X1-SRC: js/156-arch-v151.0.js ===== */
+/* ============ الطبقة 156 — الإصدار 151.0 «المعمارية والسرعة» (المرحلة 1 من خارطة العالمية) ============ */
+/* 151.0: مكتبة Supabase صارت محلية (vendor/supabase.min.js) تُحمَّل أولًا بلا أي CDN — والمسارات
+   الخارجية تبقى احتياطًا بمساراتها الصحيحة الجديدة (المسارات القديمة dist/supabase.min.js أصبحت
+   404 على CDN فكان التحميل الحي يفشل). تسجيلها في CORE لعامل الخدمة فتعمل دون إنترنت.
+   لا مساس بـ css/x.css المحمي ولا بملف المفاتيح js/00-keys.js. */
+(function(){
+try{
+  APP_META.ver='151.0';APP_META.date='2026-12-22';APP_META.lastUpdate='2026-12-22';
+  try{
+    APP_META.notes='الإصدار 151.0 «المعمارية والسرعة» (المرحلة 1 من خارطة العالمية): مكتبة Supabase محلية بالكامل تُحمَّل من vendor/ بلا أي CDN خارجي (المسارات القديمة كانت 404 فكان المصادقة يعتمد على الحظ)، الحزمة مسجلة في ذاكرة عامل الخدمة فتعمل دون إنترنت، ومسارات CDN الاحتياطية صُحّحت إلى مسار UMD الحقيقي. باقي بنود الخارطة (توحيد CSS، بحث فوري، Stories، مزامنة IndexedDB، Web Push حقيقي) في مراحل 151.1 و151.2 وفق خطة الإطلاق المعلنة.';
+    if(APP_META.changelog&&APP_META.changelog.unshift){
+      APP_META.changelog.unshift({ver:'151.0',date:'2026-12-22',notes:'المعمارية والسرعة: Supabase محليًا بلا CDN (كان مسار الـCDN القديم 404) + الحزمة في ذاكرة عدم الاتصال + مسارات احتياطية مصححة.'});
+    }
+  }catch(eN1){}
+}catch(eV1){}
+window.x156t={ver:'151.0',arch:true};
 })();
