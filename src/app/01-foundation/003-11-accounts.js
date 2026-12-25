@@ -360,7 +360,7 @@ function xSync(){
     if(xSync.t)clearTimeout(xSync.t);
     xSync.t=setTimeout(function(){
       SB.client.from('progress').upsert({user_id:USER.session.user.id,
-        data:{done:STATE.done,saved:STATE.saved,quiz:STATE.quiz,started:STATE.started,last:STATE.lastLesson}}).then(function(r){if(r.error){console.warn('sync',r.error.message);try{if(typeof x151SyncPill==='function')x151SyncPill(false)}catch(eS1){}}else{try{if(typeof x151SyncPill==='function')x151SyncPill(true)}catch(eS2){}}}).catch(function(e){try{if(typeof x151SyncPill==='function')x151SyncPill(false)}catch(eS3){}});
+        data:{done:STATE.done,saved:STATE.saved,quiz:STATE.quiz,started:STATE.started,last:STATE.lastLesson,colls:(typeof x158CollsGet==='function')?x158CollsGet():{}}}).then(function(r){if(r.error){console.warn('sync',r.error.message);try{if(typeof x151SyncPill==='function')x151SyncPill(false)}catch(eS1){}}else{try{if(typeof x151SyncPill==='function')x151SyncPill(true)}catch(eS2){}}}).catch(function(e){try{if(typeof x151SyncPill==='function')x151SyncPill(false)}catch(eS3){}});
     },800);
   }catch(e){}
 }
@@ -375,6 +375,14 @@ function xPull(uid){
     if(d.quiz)for(k in d.quiz){var a=STATE.quiz[k],b=d.quiz[k];if(!a||!b||(b.best>a.best))STATE.quiz[k]=b}
     if(d.saved&&d.saved.length){var set={};for(i=0;i<STATE.saved.length;i++)set[STATE.saved[i]]=1;for(i=0;i<d.saved.length;i++)if(!set[d.saved[i]]){set[d.saved[i]]=1;STATE.saved.push(d.saved[i])}}
     if(!STATE.lastLesson&&d.last)STATE.lastLesson=d.last;
+    if(d.colls&&(typeof x158CollsGet==='function')){
+      var mine=x158CollsGet(),n2;
+      for(n2 in d.colls){
+        if(!mine[n2])mine[n2]=(d.colls[n2]||[]).slice(0);
+        else{var set2={},k2;for(k2=0;k2<mine[n2].length;k2++)set2[mine[n2][k2]]=1;var arr2=d.colls[n2]||[];for(k2=0;k2<arr2.length;k2++)if(!set2[arr2[k2]]){set2[arr2[k2]]=1;mine[n2].push(arr2[k2])}}
+      }
+      stSet('x158colls',mine);
+    }
     saveState();render();
     toast('☁️ تم استرجاع تقدمك من حسابك');
   }).catch(function(e){});
