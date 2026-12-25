@@ -1607,7 +1607,17 @@ var X17I={
  moon:'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',
  wand:'<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l1 2.5 2.5 1-2.5 1L19 22l-1-2.5-2.5-1 2.5-1z"/>',
  zap:'<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>',
- search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.5-4.5"/>'
+ search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.5-4.5"/>',
+ pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+ calendar:'<rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M8 2.5v4"/><path d="M16 2.5v4"/><path d="M3 9.5h18"/>',
+ trend:'<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>',
+ bookmark:'<path d="M19 21l-7-4.5L5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+ edit:'<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>',
+ image:'<rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+ mail:'<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m2.5 7 9.5 6 9.5-6"/>',
+ send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+ logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+ trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'
 };
 function xi(n,sz){sz=sz||18;return '<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(X17I[n]||'')+'</svg>'}
 
@@ -2160,22 +2170,22 @@ function renderProfilePage18(){
    '<div class="pv-id"><h2>'+escAttr((p.first_name||'')+' '+(p.last_name||''))+'</h2>'+
    '<p dir="ltr">'+escAttr((USER.session.user&&USER.session.user.email)||'')+'</p>'+
    '<p>'+escAttr(p.study_year||'')+(p.branch?' — شعبة '+escAttr(p.branch):'')+'</p>'+
-   (p.wilaya?'<p>📍 '+escAttr(p.wilaya)+'</p>':'')+
-   (p.created_at?'<p class="pv-date">📅 عضو منذ '+escAttr((p.created_at||'').slice(0,10))+'</p>':'')+'</div>'+
+   (p.wilaya?'<p class="pv-line">'+xi('pin',15)+' '+escAttr(p.wilaya)+'</p>':'')+
+   (p.created_at?'<p class="pv-date">'+xi('calendar',15)+' عضو منذ '+escAttr((p.created_at||'').slice(0,10))+'</p>':'')+'</div>'+
    '</div>';
   h+='<div class="h15-cards">';
-  h+='<div class="h15-card glass-strong"><span class="h15-k">📊 تقدمي الدراسي</span><div class="pbar"><div class="pfill" style="width:'+st.pct+'%"></div></div>'+
+  h+='<div class="h15-card glass-strong"><span class="h15-k">'+xi('chart',15)+' تقدمي الدراسي</span><div class="pbar"><div class="pfill" style="width:'+st.pct+'%"></div></div>'+
    '<ul class="pv-stats"><li>اكتمل: <b>'+st.done+'/'+st.total+'</b> درسًا</li><li>بدأته: <b>'+st.started+'</b></li><li>اختبارات أجريتها: <b>'+st.quizAtt+'</b></li><li>نتائج كاملة: <b>'+st.quizPerfect+'</b></li></ul>'+
-   '<button class="btn" onclick="navigate(\'dash\')">📈 تقرير التقدم الكامل</button></div>';
-  h+='<div class="h15-card glass-strong"><span class="h15-k">🔖 مراجعتي</span><p class="auth-note">'+st.saved+' عنصرًا محفوظًا للمراجعة</p><button class="btn" onclick="navigate(\'dash\')">عرض المحفوظات والقوانين</button></div>';
+   '<button class="btn" onclick="navigate(\'dash\')">'+xi('trend',15)+' تقرير التقدم الكامل</button></div>';
+  h+='<div class="h15-card glass-strong"><span class="h15-k">'+xi('bookmark',15)+' مراجعتي</span><p class="auth-note">'+st.saved+' عنصرًا محفوظًا للمراجعة</p><button class="btn" onclick="navigate(\'dash\')">عرض المحفوظات والقوانين</button></div>';
   h+='</div>';
   h+='<div class="pv-actions glass">'+
-   '<button class="btn" onclick="navigate(\'auth\')">✏️ تعديل المعلومات</button>'+
-   '<button class="btn" onclick="xPickAvatar()">🖼️ تغيير الصورة</button>'+
-   '<button class="btn" onclick="xChangeEmail()">📧 تغيير البريد</button>'+
-   '<button class="btn" onclick="x18Resend()">📨 إعادة إرسال بيانات التسجيل</button>'+
-   '<button class="btn btn-danger-ghost" onclick="logoutUser()">🚪 تسجيل الخروج</button>'+
-   '<button class="btn btn-danger-ghost" onclick="xDeleteAccount()">🗑️ حذف الحساب</button>'+
+   '<button class="btn" onclick="navigate(\'auth\')">'+xi('edit',15)+' تعديل المعلومات</button>'+
+   '<button class="btn" onclick="xPickAvatar()">'+xi('image',15)+' تغيير الصورة</button>'+
+   '<button class="btn" onclick="xChangeEmail()">'+xi('mail',15)+' تغيير البريد</button>'+
+   '<button class="btn" onclick="x18Resend()">'+xi('send',15)+' إعادة إرسال بيانات التسجيل</button>'+
+   '<button class="btn btn-danger-ghost" onclick="logoutUser()">'+xi('logout',15)+' تسجيل الخروج</button>'+
+   '<button class="btn btn-danger-ghost" onclick="xDeleteAccount()">'+xi('trash',15)+' حذف الحساب</button>'+
    '</div>';
   h+='</div>';
   return h;
@@ -24764,7 +24774,7 @@ try{
   el.textContent=s;
 }catch(e0){}
 try{
-  APP_META.ver='151.3';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
+  APP_META.ver='151.4';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
   try{
     APP_META.notes='الإصدار 149.2 «اللمسة الأخيرة»: تصحيح خطأ 149.0 — بطاقات الأطوار في الرئيسية صارت عمودية مركزية (الصف الأفقي كان يقصّ الزر في الهاتف)، حارس overflow لأيقونة الدروس، توحيد أيقونات الإعدادات على تدرّج الهوية، صفوف عمودية لصفحة «ملفي»، توحيد الفراغ أعلى الصفحات، وتعديل محرفَي 📥 و🎬.';
     if(APP_META.changelog&&APP_META.changelog.unshift){
@@ -24772,7 +24782,7 @@ try{
     }
   }catch(eN1){}
 }catch(eV1){}
-window.x154t={ver:'151.3',honesty:true};
+window.x154t={ver:'151.4',honesty:true};
 })();
 /* ===== X1-SRC: js/155-final-v150.0.js ===== */
 /* ============ الطبقة 155 — الإصدار 150.0 «الأداء والتنقل والتصميم العالمي» ============ */
@@ -24842,7 +24852,7 @@ try{
   };
 }catch(eN5){}
 try{
-  APP_META.ver='151.3';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
+  APP_META.ver='151.4';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
   try{
     APP_META.notes='الإصدار 150.0 «الأداء والتنقل»: إقلاع أسرع (شاشة البداية الداخلية تختفي خلال أجزاء من الثانية بخلفية الهوية الموحدة وأيقونة maskable سليمة)، شريط واحد رفيع هادئ عند انقطاع الإنترنت بدل الإشعارات المتراكمة، تصفير التمرير الفوري عند كل تبديل تبويب، زر التبويب يعيد الإعدادات إلى جذورها دائمًا، نافذة البلاغ بزر «إلغاء» ثانوي و× علوية فلا يضيع ما كتبته بالخطأ، إصلاح الكسر المقلوب 23/0 إلى 0/23، تصحيح تذييل المؤسسة، نصوص إشعارات صادقة، أزرار المساعدة صفوف كاملة العرض، وإزالة الكبسولات العائمة فوق الشريط السفلي.';
     if(APP_META.changelog&&APP_META.changelog.unshift){
@@ -24850,7 +24860,7 @@ try{
     }
   }catch(eN6){}
 }catch(eV1){}
-window.x155t={ver:'151.3',polish:true};
+window.x155t={ver:'151.4',polish:true};
 })();
 /* ===== X1-SRC: js/156-arch-v151.0.js ===== */
 /* ============ الطبقة 156 — الإصدار 151.0 «المعمارية والسرعة» (المرحلة 1 من خارطة العالمية) ============ */
@@ -24860,7 +24870,7 @@ window.x155t={ver:'151.3',polish:true};
    لا مساس بـ css/x.css المحمي ولا بملف المفاتيح js/00-keys.js. */
 (function(){
 try{
-  APP_META.ver='151.3';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
+  APP_META.ver='151.4';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
   try{
     APP_META.notes='الإصدار 151.0 «المعمارية والسرعة» (المرحلة 1 من خارطة العالمية): مكتبة Supabase محلية بالكامل تُحمَّل من vendor/ بلا أي CDN خارجي (المسارات القديمة كانت 404 فكان المصادقة يعتمد على الحظ)، الحزمة مسجلة في ذاكرة عامل الخدمة فتعمل دون إنترنت، ومسارات CDN الاحتياطية صُحّحت إلى مسار UMD الحقيقي. باقي بنود الخارطة (توحيد CSS، بحث فوري، Stories، مزامنة IndexedDB، Web Push حقيقي) في مراحل 151.1 و151.2 وفق خطة الإطلاق المعلنة.';
     if(APP_META.changelog&&APP_META.changelog.unshift){
@@ -24868,7 +24878,7 @@ try{
     }
   }catch(eN1){}
 }catch(eV1){}
-window.x156t={ver:'151.3',arch:true};
+window.x156t={ver:'151.4',arch:true};
 })();
 /* ===== X1-SRC: js/157-world-v151.1.js ===== */
 /* ============ الطبقة 157 — الإصدار 151.1 «التجربة العالمية» (المرحلة 2 من خارطة العالمية) ============ */
@@ -25106,7 +25116,7 @@ try{
 }catch(eW2){}
 /* ---------- بيانات الإصدار ---------- */
 try{
-  APP_META.ver='151.3';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
+  APP_META.ver='151.4';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
   try{
     APP_META.notes='الإصدار 151.1 «التجربة العالمية» (المرحلة 2 من خارطة العالمية): بحث فوري شامل بلا إنترنت يغطي الدروس والقوانين والملاحظات والتمارين مع إبراز المطابقات، شريط «مراجعة في 60 ثانية» أعلى الرئيسية على طريقة Stories، النوافذ المنبثقة تنزلق من أسفل الشاشة قابلة للإغلاق بالسحب بصريًا كما في إنستغرام وiOS، استجابة ضغط فورية على كل الأزرار، ومؤشر مزامنة صادق يظهر عند حدث المزامنة فعليًا (تمت المزامنة / محفوظ على جهازك).';
     if(APP_META.changelog&&APP_META.changelog.unshift){
@@ -25114,7 +25124,7 @@ try{
     }
   }catch(eN1){}
 }catch(eV1){}
-window.x157t={ver:'151.3',world:true};
+window.x157t={ver:'151.4',world:true};
 /* ===== X1-SRC: js/158-push-v151.2.js ===== */
 /* ============ الطبقة 158 — الإصدار 151.2 «العالمية المتقدمة» (المرحلة 3 من خارطة العالمية) ============ */
 /* 151.2: إشعارات فورية حقيقية عبر Web Push بمفاتيح VAPID (اشتراك الصمت يُحفظ في حساب المستخدم
@@ -25556,7 +25566,7 @@ try{
 }catch(eW2){}
 /* ---------- بيانات الإصدار ---------- */
 try{
-  APP_META.ver='151.3';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
+  APP_META.ver='151.4';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
   try{
     APP_META.notes='الإصدار 151.2 «العالمية المتقدمة» (المرحلة 3 من خارطة العالمية): إشعارات فورية حقيقية عبر Web Push بمفاتيح VAPID بلا خدمات وسيطة (الاشتراك يُحفظ في حسابك على قاعدة البيانات والإرسال عبر دالة طرفية)، عدّاد سلسلة دراسة صادق 🔥 يُحسب من أيام إنجاز الدروس فعليًا، مجموعات حفظ تُنظّم الدروس المحفوظة وتتزامن مع الحساب، حزمة عدم اتصال تنزّل كل ملفات التطبيق وخط Tajawal كاملًا، وتوحيد وسوم الأنماط المنفصلة في وسم واحد بعد الإقلاع.';
     if(APP_META.changelog&&APP_META.changelog.unshift){
@@ -25564,4 +25574,4 @@ try{
     }
   }catch(eN1){}
 }catch(eV1){}
-window.x158t={ver:'151.3',push:true};
+window.x158t={ver:'151.4',push:true};

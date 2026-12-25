@@ -329,22 +329,22 @@ function renderProfilePage18(){
    '<div class="pv-id"><h2>'+escAttr((p.first_name||'')+' '+(p.last_name||''))+'</h2>'+
    '<p dir="ltr">'+escAttr((USER.session.user&&USER.session.user.email)||'')+'</p>'+
    '<p>'+escAttr(p.study_year||'')+(p.branch?' — شعبة '+escAttr(p.branch):'')+'</p>'+
-   (p.wilaya?'<p>📍 '+escAttr(p.wilaya)+'</p>':'')+
-   (p.created_at?'<p class="pv-date">📅 عضو منذ '+escAttr((p.created_at||'').slice(0,10))+'</p>':'')+'</div>'+
+   (p.wilaya?'<p class="pv-line">'+xi('pin',15)+' '+escAttr(p.wilaya)+'</p>':'')+
+   (p.created_at?'<p class="pv-date">'+xi('calendar',15)+' عضو منذ '+escAttr((p.created_at||'').slice(0,10))+'</p>':'')+'</div>'+
    '</div>';
   h+='<div class="h15-cards">';
-  h+='<div class="h15-card glass-strong"><span class="h15-k">📊 تقدمي الدراسي</span><div class="pbar"><div class="pfill" style="width:'+st.pct+'%"></div></div>'+
+  h+='<div class="h15-card glass-strong"><span class="h15-k">'+xi('chart',15)+' تقدمي الدراسي</span><div class="pbar"><div class="pfill" style="width:'+st.pct+'%"></div></div>'+
    '<ul class="pv-stats"><li>اكتمل: <b>'+st.done+'/'+st.total+'</b> درسًا</li><li>بدأته: <b>'+st.started+'</b></li><li>اختبارات أجريتها: <b>'+st.quizAtt+'</b></li><li>نتائج كاملة: <b>'+st.quizPerfect+'</b></li></ul>'+
-   '<button class="btn" onclick="navigate(\'dash\')">📈 تقرير التقدم الكامل</button></div>';
-  h+='<div class="h15-card glass-strong"><span class="h15-k">🔖 مراجعتي</span><p class="auth-note">'+st.saved+' عنصرًا محفوظًا للمراجعة</p><button class="btn" onclick="navigate(\'dash\')">عرض المحفوظات والقوانين</button></div>';
+   '<button class="btn" onclick="navigate(\'dash\')">'+xi('trend',15)+' تقرير التقدم الكامل</button></div>';
+  h+='<div class="h15-card glass-strong"><span class="h15-k">'+xi('bookmark',15)+' مراجعتي</span><p class="auth-note">'+st.saved+' عنصرًا محفوظًا للمراجعة</p><button class="btn" onclick="navigate(\'dash\')">عرض المحفوظات والقوانين</button></div>';
   h+='</div>';
   h+='<div class="pv-actions glass">'+
-   '<button class="btn" onclick="navigate(\'auth\')">✏️ تعديل المعلومات</button>'+
-   '<button class="btn" onclick="xPickAvatar()">🖼️ تغيير الصورة</button>'+
-   '<button class="btn" onclick="xChangeEmail()">📧 تغيير البريد</button>'+
-   '<button class="btn" onclick="x18Resend()">📨 إعادة إرسال بيانات التسجيل</button>'+
-   '<button class="btn btn-danger-ghost" onclick="logoutUser()">🚪 تسجيل الخروج</button>'+
-   '<button class="btn btn-danger-ghost" onclick="xDeleteAccount()">🗑️ حذف الحساب</button>'+
+   '<button class="btn" onclick="navigate(\'auth\')">'+xi('edit',15)+' تعديل المعلومات</button>'+
+   '<button class="btn" onclick="xPickAvatar()">'+xi('image',15)+' تغيير الصورة</button>'+
+   '<button class="btn" onclick="xChangeEmail()">'+xi('mail',15)+' تغيير البريد</button>'+
+   '<button class="btn" onclick="x18Resend()">'+xi('send',15)+' إعادة إرسال بيانات التسجيل</button>'+
+   '<button class="btn btn-danger-ghost" onclick="logoutUser()">'+xi('logout',15)+' تسجيل الخروج</button>'+
+   '<button class="btn btn-danger-ghost" onclick="xDeleteAccount()">'+xi('trash',15)+' حذف الحساب</button>'+
    '</div>';
   h+='</div>';
   return h;
