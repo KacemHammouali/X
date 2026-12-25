@@ -45,6 +45,16 @@ try{
   s+=".x158-wrow .tx{flex:1;min-width:0}";
   s+=".x158-wrow .tx b{display:block;font-size:13.5px}";
   s+=".x158-wrow .tx span{display:block;font-size:11.5px;color:#8D9BAC;font-weight:600}";
+  /* 4. النواة الدفاعية 151.3 (بديل طبقة عن تعديل css/x.css المحمي) */
+  s+="footer a svg,.x-social svg,.social-links svg,[class*=social] svg{width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;display:block}";
+  s+="footer a,.x-social a,.social-links a{color:#E8EEF6!important;text-decoration:none!important}";
+  s+=".katex-display{overflow-x:auto!important;overflow-y:hidden!important;max-width:100%!important;padding:6px 4px!important;margin:8px 0!important;-webkit-overflow-scrolling:touch}";
+  s+=".katex-display>.katex{font-size:.94em;white-space:nowrap}";
+  s+="html,body,#app{overflow-x:clip}";
+  s+=".x158-wrow{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:12px 0!important;border-bottom:1px solid rgba(255,255,255,.06)}";
+  s+=".x158-wrow:last-child{border-bottom:none!important}";
+  s+="button[onclick*=xDeleteAccount]{color:#F87171!important;background:rgba(248,113,113,.08)!important;border:1px solid rgba(248,113,113,.32)!important}";
+  s+="#app .prog-head,#app .page-head{margin-top:8px!important;scroll-margin-top:calc(var(--x141barh,58px) + env(safe-area-inset-top,0px) + 12px)}";
   var st=document.getElementById('x158-style');
   if(!st){st=document.createElement('style');st.id='x158-style';(document.head||document.documentElement).appendChild(st)}
   st.textContent=s;
@@ -338,7 +348,7 @@ function x158Pack(){
         if(link){
           fontJobs.push(fetch(link.href,{cache:'reload'}).then(function(cr){
             if(!cr||!cr.ok)return;
-            var job=c.put(link.href,cr.clone());
+            fontJobs.push(c.put(link.href,cr.clone()).catch(function(){}));
             return cr.text().then(function(txt){
               var re=/url\((https:\/\/fonts\.gstatic\.com[^)]+)\)/g,m;
               while((m=re.exec(txt))){
@@ -397,23 +407,29 @@ try{
   };
 }catch(eW1){}
 /* ---------- توحيد وسوم <style> المنفصلة في وسم واحد (بعد اكتمال الإقلاع) ---------- */
+/* إصلاح 151.3 (P0): الإلحاق بالمحتوى الموجود بدل الكتابة فوقه — النسخة السابقة كانت
+   تمسح كل الأنماط المدموجة عند التشغيل الثاني (انهيار تصميم الإعدادات والتذييل والدرس). */
 function x158MergeStyles(){
   try{
     var head=document.head;
     if(!head)return;
-    var tags=head.querySelectorAll('style'),txt=[],n=0;
+    var m=document.getElementById('x-merged-style');
+    if(!m){
+      m=document.createElement('style');
+      m.id='x-merged-style';
+      head.appendChild(m);
+    }
+    var tags=head.querySelectorAll('style'),added=[],n=0;
     for(var i=0;i<tags.length;i++){
       var t=tags[i];
-      if(t.id==='x-merged-style')continue;
+      if(t===m||t.id==='x-merged-style')continue;
       var c=t.textContent||'';
-      if(c){txt.push(c);n++}
-      head.removeChild(t);
+      if(c&&c.replace(/\s+/g,'')){added.push(c);n++}
+      if(t.parentNode)t.parentNode.removeChild(t);
     }
     if(!n)return;
-    var m=document.getElementById('x-merged-style');
-    if(!m){m=document.createElement('style');m.id='x-merged-style';head.appendChild(m)}
-    m.textContent=txt.join('\n');
-    try{console.log('[x158] styles merged: '+n+' -> 1')}catch(eL0){}
+    m.textContent=(m.textContent?m.textContent+'\n':'')+added.join('\n');
+    try{console.log('[x158] styles merged: +'+n+' (total '+(m.textContent.length)+' chars)')}catch(eL0){}
   }catch(eM0){}
 }
 try{
@@ -423,7 +439,7 @@ try{
 }catch(eW2){}
 /* ---------- بيانات الإصدار ---------- */
 try{
-  APP_META.ver='151.2';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
+  APP_META.ver='151.3';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
   try{
     APP_META.notes='الإصدار 151.2 «العالمية المتقدمة» (المرحلة 3 من خارطة العالمية): إشعارات فورية حقيقية عبر Web Push بمفاتيح VAPID بلا خدمات وسيطة (الاشتراك يُحفظ في حسابك على قاعدة البيانات والإرسال عبر دالة طرفية)، عدّاد سلسلة دراسة صادق 🔥 يُحسب من أيام إنجاز الدروس فعليًا، مجموعات حفظ تُنظّم الدروس المحفوظة وتتزامن مع الحساب، حزمة عدم اتصال تنزّل كل ملفات التطبيق وخط Tajawal كاملًا، وتوحيد وسوم الأنماط المنفصلة في وسم واحد بعد الإقلاع.';
     if(APP_META.changelog&&APP_META.changelog.unshift){
@@ -431,4 +447,4 @@ try{
     }
   }catch(eN1){}
 }catch(eV1){}
-window.x158t={ver:'151.2',push:true};
+window.x158t={ver:'151.3',push:true};

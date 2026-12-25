@@ -1600,7 +1600,7 @@ var X17I={
  chart:'<path d="M5 20v-6"/><path d="M12 20V7"/><path d="M19 20v-10"/><path d="M3 21h18"/>',
  user:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1-3.6 3.8-5.4 7-5.4s6 1.8 7 5.4"/>',
  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.7"/><path d="M12 18.8v2.7"/><path d="M2.5 12h2.7"/><path d="M18.8 12h2.7"/><path d="M5.3 5.3l1.9 1.9"/><path d="M16.8 16.8l1.9 1.9"/><path d="M18.7 5.3l-1.9 1.9"/><path d="M7.2 16.8l-1.9 1.9"/>',
- book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+ book:'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
  atom:'<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9.5" ry="4"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(120 12 12)"/>',
  arrow:'<path d="M19 12H6"/><path d="m13 6-6 6 6 6"/>',
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4 12H2"/><path d="M22 12h-2"/><path d="M5 5l1.5 1.5"/><path d="M17.5 17.5 19 19"/><path d="M19 5l-1.5 1.5"/><path d="M6.5 17.5 5 19"/>',
@@ -14499,7 +14499,7 @@ try{x74PushDataHtml=function(){return ''}}catch(ePC2){}
 function x75NotifHtml(){
   return '<div class="set-card glass" id="x75push-card">'+
    '<h4>🔔 إشعارات المنصة</h4>'+
-   '<p class="set-note">فعّلها لتصلك تنبيهات الدروس الجديدة داخل المنصة عند توفر الخدمة — الإشعارات الخارجية (حتى والتطبيق مغلق) قيد التجهيز ولم تُفعَّل بعد.</p>'+
+   '<p class="set-note">فعّلها لتصلك تنبيهات الدروس الجديدة داخل المنصة عند توفر الخدمة — والإشعارات الفورية الخارجية (حتى والتطبيق مغلق) متاحة الآن: فعّلها من الإعدادات ← 🌍 التجربة العالمية ← 🔔 الإشعارات الفورية.</p>'+
    '<button class="btn btn-primary btn-block" onclick="try{x75PushOn()}catch(e){}">🔔 تفعيل الإشعارات</button>'+
    '</div>';
 }
@@ -24764,7 +24764,7 @@ try{
   el.textContent=s;
 }catch(e0){}
 try{
-  APP_META.ver='151.2';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
+  APP_META.ver='151.3';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
   try{
     APP_META.notes='الإصدار 149.2 «اللمسة الأخيرة»: تصحيح خطأ 149.0 — بطاقات الأطوار في الرئيسية صارت عمودية مركزية (الصف الأفقي كان يقصّ الزر في الهاتف)، حارس overflow لأيقونة الدروس، توحيد أيقونات الإعدادات على تدرّج الهوية، صفوف عمودية لصفحة «ملفي»، توحيد الفراغ أعلى الصفحات، وتعديل محرفَي 📥 و🎬.';
     if(APP_META.changelog&&APP_META.changelog.unshift){
@@ -24772,7 +24772,7 @@ try{
     }
   }catch(eN1){}
 }catch(eV1){}
-window.x154t={ver:'151.2',honesty:true};
+window.x154t={ver:'151.3',honesty:true};
 })();
 /* ===== X1-SRC: js/155-final-v150.0.js ===== */
 /* ============ الطبقة 155 — الإصدار 150.0 «الأداء والتنقل والتصميم العالمي» ============ */
@@ -24842,7 +24842,7 @@ try{
   };
 }catch(eN5){}
 try{
-  APP_META.ver='151.2';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
+  APP_META.ver='151.3';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
   try{
     APP_META.notes='الإصدار 150.0 «الأداء والتنقل»: إقلاع أسرع (شاشة البداية الداخلية تختفي خلال أجزاء من الثانية بخلفية الهوية الموحدة وأيقونة maskable سليمة)، شريط واحد رفيع هادئ عند انقطاع الإنترنت بدل الإشعارات المتراكمة، تصفير التمرير الفوري عند كل تبديل تبويب، زر التبويب يعيد الإعدادات إلى جذورها دائمًا، نافذة البلاغ بزر «إلغاء» ثانوي و× علوية فلا يضيع ما كتبته بالخطأ، إصلاح الكسر المقلوب 23/0 إلى 0/23، تصحيح تذييل المؤسسة، نصوص إشعارات صادقة، أزرار المساعدة صفوف كاملة العرض، وإزالة الكبسولات العائمة فوق الشريط السفلي.';
     if(APP_META.changelog&&APP_META.changelog.unshift){
@@ -24850,7 +24850,7 @@ try{
     }
   }catch(eN6){}
 }catch(eV1){}
-window.x155t={ver:'151.2',polish:true};
+window.x155t={ver:'151.3',polish:true};
 })();
 /* ===== X1-SRC: js/156-arch-v151.0.js ===== */
 /* ============ الطبقة 156 — الإصدار 151.0 «المعمارية والسرعة» (المرحلة 1 من خارطة العالمية) ============ */
@@ -24860,15 +24860,15 @@ window.x155t={ver:'151.2',polish:true};
    لا مساس بـ css/x.css المحمي ولا بملف المفاتيح js/00-keys.js. */
 (function(){
 try{
-  APP_META.ver='151.2';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
+  APP_META.ver='151.3';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
   try{
     APP_META.notes='الإصدار 151.0 «المعمارية والسرعة» (المرحلة 1 من خارطة العالمية): مكتبة Supabase محلية بالكامل تُحمَّل من vendor/ بلا أي CDN خارجي (المسارات القديمة كانت 404 فكان المصادقة يعتمد على الحظ)، الحزمة مسجلة في ذاكرة عامل الخدمة فتعمل دون إنترنت، ومسارات CDN الاحتياطية صُحّحت إلى مسار UMD الحقيقي. باقي بنود الخارطة (توحيد CSS، بحث فوري، Stories، مزامنة IndexedDB، Web Push حقيقي) في مراحل 151.1 و151.2 وفق خطة الإطلاق المعلنة.';
     if(APP_META.changelog&&APP_META.changelog.unshift){
-      APP_META.changelog.unshift({ver:'151.0',date:'2026-12-22',notes:'المعمارية والسرعة: Supabase محليًا بلا CDN (كان مسار الـCDN القديم 404) + الحزمة في ذاكرة عدم الاتصال + مسارات احتياطية مصححة.'});
+      APP_META.changelog.unshift({ver:'151.0',date:'2026-12-25',notes:'المعمارية والسرعة: Supabase محليًا بلا CDN (كان مسار الـCDN القديم 404) + الحزمة في ذاكرة عدم الاتصال + مسارات احتياطية مصححة.'});
     }
   }catch(eN1){}
 }catch(eV1){}
-window.x156t={ver:'151.2',arch:true};
+window.x156t={ver:'151.3',arch:true};
 })();
 /* ===== X1-SRC: js/157-world-v151.1.js ===== */
 /* ============ الطبقة 157 — الإصدار 151.1 «التجربة العالمية» (المرحلة 2 من خارطة العالمية) ============ */
@@ -25033,8 +25033,9 @@ function x157SearchRun(q){
     var h='';
     for(var j=0;j<hits.length;j++){
       var it=hits[j];
-      var act='navigate(\''+it.k+'\',\''+it.sid+'\',\''+it.cid+'\')';
-      if(it.k==='lesson'){act='navigate(\'subject\',\''+it.sid+'\')'}
+      /* إصلاح 151.3: كل أنواع النتائج تفتح الدرس نفسه (الدرس يعرض قوانينه وملاحظاته واختباره) */
+      var act='navigate(\'lesson\',\''+it.sid+'\',\''+it.cid+'\')';
+      if(it.k==='quiz'){act='navigate(\'quiz\',\''+it.sid+'\',\''+it.cid+'\')'}
       h+='<button class="x157-hit" onclick="'+act+';x157SearchClose()">'+
         '<span class="x157-ic">'+x157Esc(it.ic)+'</span>'+
         '<span class="x157-rt"><b>'+x157Hi(it.t,q)+'</b><span>'+x157Esc(it.sn)+'</span></span></button>';
@@ -25105,15 +25106,15 @@ try{
 }catch(eW2){}
 /* ---------- بيانات الإصدار ---------- */
 try{
-  APP_META.ver='151.2';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
+  APP_META.ver='151.3';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
   try{
     APP_META.notes='الإصدار 151.1 «التجربة العالمية» (المرحلة 2 من خارطة العالمية): بحث فوري شامل بلا إنترنت يغطي الدروس والقوانين والملاحظات والتمارين مع إبراز المطابقات، شريط «مراجعة في 60 ثانية» أعلى الرئيسية على طريقة Stories، النوافذ المنبثقة تنزلق من أسفل الشاشة قابلة للإغلاق بالسحب بصريًا كما في إنستغرام وiOS، استجابة ضغط فورية على كل الأزرار، ومؤشر مزامنة صادق يظهر عند حدث المزامنة فعليًا (تمت المزامنة / محفوظ على جهازك).';
     if(APP_META.changelog&&APP_META.changelog.unshift){
-      APP_META.changelog.unshift({ver:'151.2',date:'2026-12-25',notes:'التجربة العالمية: بحث فوري شامل + مراجعة 60 ثانية + نوافذ سفلية + ضغط 60fps + مؤشر مزامنة صادق.'});
+      APP_META.changelog.unshift({ver:'151.1',date:'2026-12-25',notes:'التجربة العالمية: بحث فوري شامل + مراجعة 60 ثانية + نوافذ سفلية + ضغط 60fps + مؤشر مزامنة صادق.'});
     }
   }catch(eN1){}
 }catch(eV1){}
-window.x157t={ver:'151.2',world:true};
+window.x157t={ver:'151.3',world:true};
 /* ===== X1-SRC: js/158-push-v151.2.js ===== */
 /* ============ الطبقة 158 — الإصدار 151.2 «العالمية المتقدمة» (المرحلة 3 من خارطة العالمية) ============ */
 /* 151.2: إشعارات فورية حقيقية عبر Web Push بمفاتيح VAPID (اشتراك الصمت يُحفظ في حساب المستخدم
@@ -25161,6 +25162,16 @@ try{
   s+=".x158-wrow .tx{flex:1;min-width:0}";
   s+=".x158-wrow .tx b{display:block;font-size:13.5px}";
   s+=".x158-wrow .tx span{display:block;font-size:11.5px;color:#8D9BAC;font-weight:600}";
+  /* 4. النواة الدفاعية 151.3 (بديل طبقة عن تعديل css/x.css المحمي) */
+  s+="footer a svg,.x-social svg,.social-links svg,[class*=social] svg{width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;display:block}";
+  s+="footer a,.x-social a,.social-links a{color:#E8EEF6!important;text-decoration:none!important}";
+  s+=".katex-display{overflow-x:auto!important;overflow-y:hidden!important;max-width:100%!important;padding:6px 4px!important;margin:8px 0!important;-webkit-overflow-scrolling:touch}";
+  s+=".katex-display>.katex{font-size:.94em;white-space:nowrap}";
+  s+="html,body,#app{overflow-x:clip}";
+  s+=".x158-wrow{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:12px 0!important;border-bottom:1px solid rgba(255,255,255,.06)}";
+  s+=".x158-wrow:last-child{border-bottom:none!important}";
+  s+="button[onclick*=xDeleteAccount]{color:#F87171!important;background:rgba(248,113,113,.08)!important;border:1px solid rgba(248,113,113,.32)!important}";
+  s+="#app .prog-head,#app .page-head{margin-top:8px!important;scroll-margin-top:calc(var(--x141barh,58px) + env(safe-area-inset-top,0px) + 12px)}";
   var st=document.getElementById('x158-style');
   if(!st){st=document.createElement('style');st.id='x158-style';(document.head||document.documentElement).appendChild(st)}
   st.textContent=s;
@@ -25454,7 +25465,7 @@ function x158Pack(){
         if(link){
           fontJobs.push(fetch(link.href,{cache:'reload'}).then(function(cr){
             if(!cr||!cr.ok)return;
-            var job=c.put(link.href,cr.clone());
+            fontJobs.push(c.put(link.href,cr.clone()).catch(function(){}));
             return cr.text().then(function(txt){
               var re=/url\((https:\/\/fonts\.gstatic\.com[^)]+)\)/g,m;
               while((m=re.exec(txt))){
@@ -25513,23 +25524,29 @@ try{
   };
 }catch(eW1){}
 /* ---------- توحيد وسوم <style> المنفصلة في وسم واحد (بعد اكتمال الإقلاع) ---------- */
+/* إصلاح 151.3 (P0): الإلحاق بالمحتوى الموجود بدل الكتابة فوقه — النسخة السابقة كانت
+   تمسح كل الأنماط المدموجة عند التشغيل الثاني (انهيار تصميم الإعدادات والتذييل والدرس). */
 function x158MergeStyles(){
   try{
     var head=document.head;
     if(!head)return;
-    var tags=head.querySelectorAll('style'),txt=[],n=0;
+    var m=document.getElementById('x-merged-style');
+    if(!m){
+      m=document.createElement('style');
+      m.id='x-merged-style';
+      head.appendChild(m);
+    }
+    var tags=head.querySelectorAll('style'),added=[],n=0;
     for(var i=0;i<tags.length;i++){
       var t=tags[i];
-      if(t.id==='x-merged-style')continue;
+      if(t===m||t.id==='x-merged-style')continue;
       var c=t.textContent||'';
-      if(c){txt.push(c);n++}
-      head.removeChild(t);
+      if(c&&c.replace(/\s+/g,'')){added.push(c);n++}
+      if(t.parentNode)t.parentNode.removeChild(t);
     }
     if(!n)return;
-    var m=document.getElementById('x-merged-style');
-    if(!m){m=document.createElement('style');m.id='x-merged-style';head.appendChild(m)}
-    m.textContent=txt.join('\n');
-    try{console.log('[x158] styles merged: '+n+' -> 1')}catch(eL0){}
+    m.textContent=(m.textContent?m.textContent+'\n':'')+added.join('\n');
+    try{console.log('[x158] styles merged: +'+n+' (total '+(m.textContent.length)+' chars)')}catch(eL0){}
   }catch(eM0){}
 }
 try{
@@ -25539,7 +25556,7 @@ try{
 }catch(eW2){}
 /* ---------- بيانات الإصدار ---------- */
 try{
-  APP_META.ver='151.2';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
+  APP_META.ver='151.3';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
   try{
     APP_META.notes='الإصدار 151.2 «العالمية المتقدمة» (المرحلة 3 من خارطة العالمية): إشعارات فورية حقيقية عبر Web Push بمفاتيح VAPID بلا خدمات وسيطة (الاشتراك يُحفظ في حسابك على قاعدة البيانات والإرسال عبر دالة طرفية)، عدّاد سلسلة دراسة صادق 🔥 يُحسب من أيام إنجاز الدروس فعليًا، مجموعات حفظ تُنظّم الدروس المحفوظة وتتزامن مع الحساب، حزمة عدم اتصال تنزّل كل ملفات التطبيق وخط Tajawal كاملًا، وتوحيد وسوم الأنماط المنفصلة في وسم واحد بعد الإقلاع.';
     if(APP_META.changelog&&APP_META.changelog.unshift){
@@ -25547,4 +25564,4 @@ try{
     }
   }catch(eN1){}
 }catch(eV1){}
-window.x158t={ver:'151.2',push:true};
+window.x158t={ver:'151.3',push:true};
