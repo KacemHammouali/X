@@ -6,7 +6,7 @@
    لا مساس بـ css/x.css المحمي ولا بملف المفاتيح js/00-keys.js. */
 (function(){
 try{
-  APP_META.ver='151.3';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
+  APP_META.ver='151.4';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
   try{
     APP_META.notes='الإصدار 151.0 «المعمارية والسرعة» (المرحلة 1 من خارطة العالمية): مكتبة Supabase محلية بالكامل تُحمَّل من vendor/ بلا أي CDN خارجي (المسارات القديمة كانت 404 فكان المصادقة يعتمد على الحظ)، الحزمة مسجلة في ذاكرة عامل الخدمة فتعمل دون إنترنت، ومسارات CDN الاحتياطية صُحّحت إلى مسار UMD الحقيقي. باقي بنود الخارطة (توحيد CSS، بحث فوري، Stories، مزامنة IndexedDB، Web Push حقيقي) في مراحل 151.1 و151.2 وفق خطة الإطلاق المعلنة.';
     if(APP_META.changelog&&APP_META.changelog.unshift){
@@ -14,5 +14,5 @@ try{
     }
   }catch(eN1){}
 }catch(eV1){}
-window.x156t={ver:'151.3',arch:true};
+window.x156t={ver:'151.4',arch:true};
 })();
