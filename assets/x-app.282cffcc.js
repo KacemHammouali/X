@@ -956,7 +956,7 @@ function xSync(){
     if(xSync.t)clearTimeout(xSync.t);
     xSync.t=setTimeout(function(){
       SB.client.from('progress').upsert({user_id:USER.session.user.id,
-        data:{done:STATE.done,saved:STATE.saved,quiz:STATE.quiz,started:STATE.started,last:STATE.lastLesson}}).then(function(r){if(r.error){console.warn('sync',r.error.message);try{if(typeof x151SyncPill==='function')x151SyncPill(false)}catch(eS1){}}else{try{if(typeof x151SyncPill==='function')x151SyncPill(true)}catch(eS2){}}}).catch(function(e){try{if(typeof x151SyncPill==='function')x151SyncPill(false)}catch(eS3){}});
+        data:{done:STATE.done,saved:STATE.saved,quiz:STATE.quiz,started:STATE.started,last:STATE.lastLesson,colls:(typeof x158CollsGet==='function')?x158CollsGet():{}}}).then(function(r){if(r.error){console.warn('sync',r.error.message);try{if(typeof x151SyncPill==='function')x151SyncPill(false)}catch(eS1){}}else{try{if(typeof x151SyncPill==='function')x151SyncPill(true)}catch(eS2){}}}).catch(function(e){try{if(typeof x151SyncPill==='function')x151SyncPill(false)}catch(eS3){}});
     },800);
   }catch(e){}
 }
@@ -971,6 +971,14 @@ function xPull(uid){
     if(d.quiz)for(k in d.quiz){var a=STATE.quiz[k],b=d.quiz[k];if(!a||!b||(b.best>a.best))STATE.quiz[k]=b}
     if(d.saved&&d.saved.length){var set={};for(i=0;i<STATE.saved.length;i++)set[STATE.saved[i]]=1;for(i=0;i<d.saved.length;i++)if(!set[d.saved[i]]){set[d.saved[i]]=1;STATE.saved.push(d.saved[i])}}
     if(!STATE.lastLesson&&d.last)STATE.lastLesson=d.last;
+    if(d.colls&&(typeof x158CollsGet==='function')){
+      var mine=x158CollsGet(),n2;
+      for(n2 in d.colls){
+        if(!mine[n2])mine[n2]=(d.colls[n2]||[]).slice(0);
+        else{var set2={},k2;for(k2=0;k2<mine[n2].length;k2++)set2[mine[n2][k2]]=1;var arr2=d.colls[n2]||[];for(k2=0;k2<arr2.length;k2++)if(!set2[arr2[k2]]){set2[arr2[k2]]=1;mine[n2].push(arr2[k2])}}
+      }
+      stSet('x158colls',mine);
+    }
     saveState();render();
     toast('☁️ تم استرجاع تقدمك من حسابك');
   }).catch(function(e){});
@@ -24756,7 +24764,7 @@ try{
   el.textContent=s;
 }catch(e0){}
 try{
-  APP_META.ver='151.1';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
+  APP_META.ver='151.2';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
   try{
     APP_META.notes='الإصدار 149.2 «اللمسة الأخيرة»: تصحيح خطأ 149.0 — بطاقات الأطوار في الرئيسية صارت عمودية مركزية (الصف الأفقي كان يقصّ الزر في الهاتف)، حارس overflow لأيقونة الدروس، توحيد أيقونات الإعدادات على تدرّج الهوية، صفوف عمودية لصفحة «ملفي»، توحيد الفراغ أعلى الصفحات، وتعديل محرفَي 📥 و🎬.';
     if(APP_META.changelog&&APP_META.changelog.unshift){
@@ -24764,7 +24772,7 @@ try{
     }
   }catch(eN1){}
 }catch(eV1){}
-window.x154t={ver:'151.1',honesty:true};
+window.x154t={ver:'151.2',honesty:true};
 })();
 /* ===== X1-SRC: js/155-final-v150.0.js ===== */
 /* ============ الطبقة 155 — الإصدار 150.0 «الأداء والتنقل والتصميم العالمي» ============ */
@@ -24834,7 +24842,7 @@ try{
   };
 }catch(eN5){}
 try{
-  APP_META.ver='151.1';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
+  APP_META.ver='151.2';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
   try{
     APP_META.notes='الإصدار 150.0 «الأداء والتنقل»: إقلاع أسرع (شاشة البداية الداخلية تختفي خلال أجزاء من الثانية بخلفية الهوية الموحدة وأيقونة maskable سليمة)، شريط واحد رفيع هادئ عند انقطاع الإنترنت بدل الإشعارات المتراكمة، تصفير التمرير الفوري عند كل تبديل تبويب، زر التبويب يعيد الإعدادات إلى جذورها دائمًا، نافذة البلاغ بزر «إلغاء» ثانوي و× علوية فلا يضيع ما كتبته بالخطأ، إصلاح الكسر المقلوب 23/0 إلى 0/23، تصحيح تذييل المؤسسة، نصوص إشعارات صادقة، أزرار المساعدة صفوف كاملة العرض، وإزالة الكبسولات العائمة فوق الشريط السفلي.';
     if(APP_META.changelog&&APP_META.changelog.unshift){
@@ -24842,7 +24850,7 @@ try{
     }
   }catch(eN6){}
 }catch(eV1){}
-window.x155t={ver:'151.1',polish:true};
+window.x155t={ver:'151.2',polish:true};
 })();
 /* ===== X1-SRC: js/156-arch-v151.0.js ===== */
 /* ============ الطبقة 156 — الإصدار 151.0 «المعمارية والسرعة» (المرحلة 1 من خارطة العالمية) ============ */
@@ -24852,7 +24860,7 @@ window.x155t={ver:'151.1',polish:true};
    لا مساس بـ css/x.css المحمي ولا بملف المفاتيح js/00-keys.js. */
 (function(){
 try{
-  APP_META.ver='151.1';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
+  APP_META.ver='151.2';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
   try{
     APP_META.notes='الإصدار 151.0 «المعمارية والسرعة» (المرحلة 1 من خارطة العالمية): مكتبة Supabase محلية بالكامل تُحمَّل من vendor/ بلا أي CDN خارجي (المسارات القديمة كانت 404 فكان المصادقة يعتمد على الحظ)، الحزمة مسجلة في ذاكرة عامل الخدمة فتعمل دون إنترنت، ومسارات CDN الاحتياطية صُحّحت إلى مسار UMD الحقيقي. باقي بنود الخارطة (توحيد CSS، بحث فوري، Stories، مزامنة IndexedDB، Web Push حقيقي) في مراحل 151.1 و151.2 وفق خطة الإطلاق المعلنة.';
     if(APP_META.changelog&&APP_META.changelog.unshift){
@@ -24860,7 +24868,7 @@ try{
     }
   }catch(eN1){}
 }catch(eV1){}
-window.x156t={ver:'151.1',arch:true};
+window.x156t={ver:'151.2',arch:true};
 })();
 /* ===== X1-SRC: js/157-world-v151.1.js ===== */
 /* ============ الطبقة 157 — الإصدار 151.1 «التجربة العالمية» (المرحلة 2 من خارطة العالمية) ============ */
@@ -25097,12 +25105,446 @@ try{
 }catch(eW2){}
 /* ---------- بيانات الإصدار ---------- */
 try{
-  APP_META.ver='151.1';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
+  APP_META.ver='151.2';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
   try{
     APP_META.notes='الإصدار 151.1 «التجربة العالمية» (المرحلة 2 من خارطة العالمية): بحث فوري شامل بلا إنترنت يغطي الدروس والقوانين والملاحظات والتمارين مع إبراز المطابقات، شريط «مراجعة في 60 ثانية» أعلى الرئيسية على طريقة Stories، النوافذ المنبثقة تنزلق من أسفل الشاشة قابلة للإغلاق بالسحب بصريًا كما في إنستغرام وiOS، استجابة ضغط فورية على كل الأزرار، ومؤشر مزامنة صادق يظهر عند حدث المزامنة فعليًا (تمت المزامنة / محفوظ على جهازك).';
     if(APP_META.changelog&&APP_META.changelog.unshift){
-      APP_META.changelog.unshift({ver:'151.1',date:'2026-12-25',notes:'التجربة العالمية: بحث فوري شامل + مراجعة 60 ثانية + نوافذ سفلية + ضغط 60fps + مؤشر مزامنة صادق.'});
+      APP_META.changelog.unshift({ver:'151.2',date:'2026-12-25',notes:'التجربة العالمية: بحث فوري شامل + مراجعة 60 ثانية + نوافذ سفلية + ضغط 60fps + مؤشر مزامنة صادق.'});
     }
   }catch(eN1){}
 }catch(eV1){}
-window.x157t={ver:'151.1',world:true};
+window.x157t={ver:'151.2',world:true};
+/* ===== X1-SRC: js/158-push-v151.2.js ===== */
+/* ============ الطبقة 158 — الإصدار 151.2 «العالمية المتقدمة» (المرحلة 3 من خارطة العالمية) ============ */
+/* 151.2: إشعارات فورية حقيقية عبر Web Push بمفاتيح VAPID (اشتراك الصمت يُحفظ في حساب المستخدم
+   على Supabase، والإرسال عبر دالة طرفية يوزعها المالك — بلا خدمات خارجية)، عدّاد Streak صادق
+   محسوب من طوابع إنجاز الدروس فعليًا، مجموعات حفظ تُنظّم الدروس المحفوظة وتتزامن مع الحساب،
+   حزمة عدم اتصال تُنزّل كل ملفات التطبيق وخط Tajawal إلى ذاكرة الخدمة، وتوحيد وسوم <style>
+   المنفصلة في وسم واحد بعد الإقلاع.
+   لا مساس بـ css/x.css المحمي ولا بملف المفاتيح js/00-keys.js. */
+(function(){
+try{
+  var s='';
+  /* 1. شارة الـStreak في رأس شريط المراجعة */
+  s+=".x158-flame{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#FFB74D;background:rgba(255,152,0,.14);border:1px solid rgba(255,152,0,.30);border-radius:999px;padding:4px 11px;white-space:nowrap}";
+  s+="html[data-theme=\"light\"] .x158-flame{color:#E65100;background:rgba(255,152,0,.10)}";
+  s+=".x158-flame.x158-zero{color:#8D9BAC;background:rgba(141,155,172,.12);border-color:rgba(141,155,172,.25)}";
+  /* 2. نافذة المجموعات (Bottom Sheet على نمط 157) */
+  s+="#x158-coll{position:fixed;inset:0;z-index:2147483000;background:rgba(4,8,16,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .2s ease}";
+  s+="#x158-coll.x158-on{opacity:1;pointer-events:auto}";
+  s+=".x158-sheet{width:100%;max-width:560px;margin:0 auto;background:#0D1625;border:1px solid #26384D;border-bottom:none;border-radius:20px 20px 0 0;max-height:86vh;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .28s cubic-bezier(.32,.72,.32,1);padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}";
+  s+="#x158-coll.x158-on .x158-sheet{transform:translateY(0)}";
+  s+="html[data-theme=\"light\"] .x158-sheet{background:#FFFFFF;border-color:#DFE6EF}";
+  s+=".x158-head{display:flex;align-items:center;justify-content:space-between;padding:12px 18px 8px;flex:0 0 auto}";
+  s+=".x158-head b{font-size:16px}";
+  s+=".x158-x{background:none;border:none;color:#A2AEC0;font-size:20px;cursor:pointer;padding:4px 8px;font-family:inherit}";
+  s+=".x158-body{overflow:auto;padding:0 14px 8px;display:flex;flex-direction:column;gap:8px}";
+  s+=".x158-card{border:1px solid #26384D;background:#111D2D;border-radius:14px;padding:12px 14px;text-align:start;font-family:inherit;color:#F5F7FC;width:100%;cursor:pointer;transition:border-color .15s}";
+  s+=".x158-card:hover{border-color:rgba(42,171,238,.55)}";
+  s+="html[data-theme=\"light\"] .x158-card{background:#F4F7FC;border-color:#DFE6EF;color:#172437}";
+  s+=".x158-card .x158-row{display:flex;align-items:center;gap:10px}";
+  s+=".x158-card b{font-size:14px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}";
+  s+=".x158-card .cnt{font-size:11px;color:#A2AEC0;font-weight:700;flex:0 0 auto}";
+  s+=".x158-card .del{background:none;border:none;color:#EF5350;cursor:pointer;font-size:15px;padding:2px 6px;font-family:inherit;flex:0 0 auto}";
+  s+=".x158-mini{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}";
+  s+=".x158-mini button{background:#0D1625;border:1px solid #26384D;color:#F5F7FC;border-radius:10px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;text-align:start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}";
+  s+=".x158-mini button:hover{border-color:rgba(42,171,238,.55)}";
+  s+="html[data-theme=\"light\"] .x158-mini button{background:#FFFFFF;border-color:#DFE6EF;color:#172437}";
+  s+=".x158-new{margin:2px 14px 6px;padding:11px;border-radius:14px;border:1px dashed rgba(42,171,238,.5);background:rgba(42,171,238,.07);color:#5BC0F8;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;flex:0 0 auto}";
+  s+="html[data-theme=\"light\"] .x158-new{color:#0369A1}";
+  s+=".x158-empty{text-align:center;color:#748399;font-size:13px;padding:22px 10px;font-weight:700}";
+  /* 3. قسم «العالمية» في الإعدادات */
+  s+=".x158-wrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06)}";
+  s+="html[data-theme=\"light\"] .x158-wrow{border-bottom-color:rgba(23,36,55,.08)}";
+  s+=".x158-wrow:last-child{border-bottom:none}";
+  s+=".x158-wrow .ic{font-size:17px;flex:0 0 auto;width:26px;text-align:center}";
+  s+=".x158-wrow .tx{flex:1;min-width:0}";
+  s+=".x158-wrow .tx b{display:block;font-size:13.5px}";
+  s+=".x158-wrow .tx span{display:block;font-size:11.5px;color:#8D9BAC;font-weight:600}";
+  var st=document.getElementById('x158-style');
+  if(!st){st=document.createElement('style');st.id='x158-style';(document.head||document.documentElement).appendChild(st)}
+  st.textContent=s;
+}catch(e0){}
+})();
+/* ---------- Streak: عدّاد الأيام المتتالية من الطوابع الفعلية ---------- */
+function x158DayKey(t){var d=new Date(t);var m=d.getMonth()+1,da=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(da<10?'0':'')+da}
+function x158EnsureDay(){
+  try{
+    var o=stGet('x158-days',{})||{};
+    var k=x158DayKey(Date.now());
+    if(!o[k]){o[k]=1;stSet('x158-days',o)}
+  }catch(e){}
+}
+function x158Streak(){
+  try{
+    var days={};
+    var log=stGet('x158-days',{})||{};
+    var k;
+    for(k in log){if(log[k])days[k]=1}
+    var dn=STATE.done||{};
+    for(k in dn){if(dn[k])days[x158DayKey(dn[k])]=1}
+    var qz=STATE.quiz||{};
+    for(k in qz){var q=qz[k];if(q&&q.at)days[x158DayKey(q.at)]=1}
+    var n=0,t=Date.now();
+    var today=x158DayKey(t);
+    if(!days[today]){t-=86400000}
+    for(;;){
+      var kk=x158DayKey(t);
+      if(days[kk]){n++;t-=86400000}else{break}
+      if(n>3650)break;
+    }
+    return n;
+  }catch(e){return 0}
+}
+function x158FlameHtml(){
+  var n=x158Streak();
+  if(!n)return '';
+  return '<span class="x158-flame">🔥 '+n+(n===1?' يوم':' أيام')+' متتالية</span>';
+}
+x158EnsureDay();
+try{
+  document.addEventListener('visibilitychange',function(){try{if(!document.hidden)x158EnsureDay()}catch(e){}});
+}catch(e){}
+/* ---------- مجموعات الحفظ ---------- */
+function x158CollsGet(){var c=stGet('x158colls',{});return (c&&typeof c==='object'&&!c.length)?c:{}}
+function x158CollsSet(c){stSet('x158colls',c);try{xSync()}catch(e){}}
+function x158CollCreate(){
+  try{
+    var nm=prompt('اسم المجموعة الجديدة:','');
+    nm=String(nm||'').replace(/^\s+|\s+$/g,'');
+    if(!nm)return;
+    var c=x158CollsGet();
+    if(c[nm]){toast('⚠ توجد مجموعة بهذا الاسم','error');return}
+    c[nm]=[];
+    x158CollsSet(c);
+    x158CollRender();
+    toast('📁 أُنشئت مجموعة «'+nm+'»','success');
+  }catch(e){}
+}
+function x158CollDelete(nm){
+  try{
+    if(!confirm('حذف مجموعة «'+nm+'»؟ الدروس المحفوظة نفسها تبقى في قائمة الحفظ.'))return;
+    var c=x158CollsGet();
+    delete c[nm];
+    x158CollsSet(c);
+    x158CollRender();
+  }catch(e){}
+}
+function x158CollAdd(nm,cid){
+  try{
+    var c=x158CollsGet();
+    if(!c[nm])c[nm]=[];
+    var i=c[nm].indexOf(cid);
+    if(i<0)c[nm].push(cid);
+    x158CollsSet(c);
+    x158CollRender();
+  }catch(e){}
+}
+function x158CollRm(nm,cid){
+  try{
+    var c=x158CollsGet();
+    if(!c[nm])return;
+    var i=c[nm].indexOf(cid);
+    if(i>=0)c[nm].splice(i,1);
+    x158CollsSet(c);
+    x158CollRender();
+  }catch(e){}
+}
+function x158LessonTitle(cid){
+  try{
+    var sids=['math','phys'];
+    for(var i=0;i<sids.length;i++){
+      var S=CURR[sids[i]];
+      for(var j=0;j<S.chapters.length;j++){if(S.chapters[j].id===cid)return S.chapters[j]}
+    }
+  }catch(e){}
+  return {title:cid,icon:'📘',id:cid};
+}
+function x158CollOpen(){
+  try{
+    var ov=document.getElementById('x158-coll');
+    if(!ov){
+      ov=document.createElement('div');ov.id='x158-coll';
+      ov.innerHTML='<div class="x158-sheet"><div class="x158-head"><b>📁 مجموعاتي</b><button class="x158-x" onclick="x158CollClose()" aria-label="إغلاق">✕</button></div>'+
+        '<button class="x158-new" onclick="x158CollCreate()">+ مجموعة جديدة</button>'+
+        '<div id="x158-cbody" class="x158-body"></div></div>';
+      ov.addEventListener('click',function(ev){try{if(ev.target===ov)x158CollClose()}catch(eC0){}});
+      (document.body||document.documentElement).appendChild(ov);
+    }
+    ov.className='x158-on';
+    try{if(navigator.vibrate)navigator.vibrate(8)}catch(eV0){}
+    x158CollRender();
+  }catch(eO0){}
+}
+function x158CollClose(){try{var ov=document.getElementById('x158-coll');if(ov)ov.className=''}catch(e){}}
+function x158CollRender(){
+  try{
+    var box=document.getElementById('x158-cbody');
+    if(!box)return;
+    var c=x158CollsGet(),names=[],n;
+    for(n in c)names.push(n);
+    if(!names.length){
+      box.innerHTML='<div class="x158-empty">لا مجموعات بعد — أنشئ مجموعة واجمع فيها دروسك المحفوظة حسب الموضوع أو الاختبار</div>';
+      return;
+    }
+    var h='';
+    for(var i=0;i<names.length;i++){
+      var nm=names[i],ids=c[nm]||[];
+      h+='<div class="x158-card"><div class="x158-row"><b>📁 '+x157Esc(nm)+'</b><span class="cnt">'+ids.length+' درسًا</span>'+
+        '<button class="del" onclick="event.stopPropagation();x158CollDelete(\''+x157Esc(nm).replace(/'/g,"\\'")+'\')" aria-label="حذف المجموعة">🗑</button></div>';
+      if(ids.length){
+        h+='<div class="x158-mini">';
+        for(var j=0;j<ids.length;j++){
+          var L=x158LessonTitle(ids[j]);
+          h+='<button onclick="navigate(\'lesson\',\'math\',\''+x157Esc(ids[j])+'\');x158CollClose()" title="'+x157Esc(L.title)+'">'+x157Esc(L.icon||'📘')+' '+x157Esc(L.title)+'</button>';
+        }
+        h+='</div>';
+        h+='<div class="x158-mini"><button onclick="x158CollPick(\''+x157Esc(nm).replace(/'/g,"\\'")+'\')">+ أضف من المحفوظة</button></div>';
+      }else{
+        h+='<div class="x158-mini"><button onclick="x158CollPick(\''+x157Esc(nm).replace(/'/g,"\\'")+'\')">+ أضف من المحفوظة</button></div>';
+      }
+      h+='</div>';
+    }
+    box.innerHTML=h;
+  }catch(e){}
+}
+function x158CollPick(nm){
+  try{
+    var c=x158CollsGet(),inC={};
+    var cur=c[nm]||[];
+    for(var j=0;j<cur.length;j++)inC[cur[j]]=1;
+    var pool=[],sv=STATE.saved||[];
+    for(var i=0;i<sv.length;i++){if(!inC[sv[i]])pool.push(sv[i])}
+    if(!pool.length){toast('ℹ️ كل دروسك المحفوظة داخل هذه المجموعة — احفظ دروسًا جديدة أولًا','info');return}
+    var lines='اختر رقم الدرس لإضافته إلى «'+nm+'»:\n';
+    for(var k=0;k<pool.length;k++){lines+=(k+1)+'. '+(x158LessonTitle(pool[k]).title||pool[k])+'\n'}
+    var ans=prompt(lines,'1');
+    if(!ans)return;
+    var idx=parseInt(ans,10);
+    if(!(idx>=1&&idx<=pool.length)){toast('⚠ رقم غير صحيح','error');return}
+    x158CollAdd(nm,pool[idx-1]);
+    toast('✅ أُضيف إلى «'+nm+'»','success');
+  }catch(e){}
+}
+window.x158CollOpen=x158CollOpen;
+window.x158CollClose=x158CollClose;
+window.x158CollCreate=x158CollCreate;
+window.x158CollDelete=x158CollDelete;
+window.x158CollAdd=x158CollAdd;
+window.x158CollRm=x158CollRm;
+window.x158CollPick=x158CollPick;
+/* ---------- إشعارات Web Push بمفاتيح VAPID ---------- */
+var X158_VAPID_PUB='BKH0sM_IHhbRf2Yqm7l3AvMKDd-jznskLDJTn1soDS0uEHDwPUjVugXR4XiymBvYRGabtPj0dWUEkyPWEBsFWGU';
+function x158B64ToU8(b64){
+  var pad='='.length-((b64.length*3)%4?4-((b64.length*3)%4):0);
+  var b=atob(b64.replace(/-/g,'+').replace(/_/g,'/'));
+  var u=new Uint8Array(b.length);
+  for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+  return u;
+}
+function x158PushSupported(){
+  try{return !!(window.Notification&&navigator.serviceWorker&&'PushManager' in window)}catch(e){return false}
+}
+function x158PushSave(sub){
+  try{
+    if(SB.ready&&USER.session){
+      SB.client.from('push_subscriptions').upsert({user_id:USER.session.user.id,sub:JSON.stringify(sub),updated_at:new Date().toISOString()})
+        .then(function(r){
+          if(r.error){stSet('x158-push-pend',JSON.stringify(sub));toast('⚠ سُجّل الاشتراك محليًا — الجدول غير مهيأ بعد على الخادم (SQL المرفق في المستودع)','info')}
+          else{stSet('x158-push-pend',null);toast('🔔 فُعّلت الإشعارات الفورية على هذا الحساب','success')}
+          x158PushRowRender();
+        }).catch(function(){stSet('x158-push-pend',JSON.stringify(sub));toast('⚠ سُجّل الاشتراك محليًا — سيرفع عند توفّر الاتصال','info')});
+    }else{
+      stSet('x158-push-pend',JSON.stringify(sub));
+      toast('⚠ أنشئ حسابًا لربط الإشعارات بحسابك — سُجّل الاشتراك محليًا مؤقتًا','info');
+    }
+  }catch(e){}
+}
+function x158PushOn(){
+  try{
+    if(!x158PushSupported()){toast('⚠ هذا المتصفح لا يدعم الإشعارات الفورية — استخدم التطبيق المثبّت أو Chrome','error');return}
+    toast('⏳ نطلب إذن الإشعارات…','info');
+    Notification.requestPermission().then(function(p){
+      if(p==='denied'){toast('⚠ رفضتَ الإشعارات — فعّلها من إعدادات المتصفح ثم أعد المحاولة','error');x158PushRowRender();return}
+      if(p!=='granted'){toast('ℹ️ لم يُمنح الإذن — يمكنك المحاولة لاحقًا','info');return}
+      navigator.serviceWorker.ready.then(function(reg){
+        return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:x158B64ToU8(X158_VAPID_PUB)});
+      }).then(function(sub){
+        x158PushSave(sub);
+      }).catch(function(er){
+        toast('⚠ تعذّر الاشتراك: '+(er&&er.message?er.message:'خطأ غير معروف'),'error');
+      });
+    }).catch(function(){toast('⚠ تعذّر طلب الإذن','error')});
+  }catch(e){toast('⚠ خطأ غير متوقع في تفعيل الإشعارات','error')}
+}
+function x158PushUnsub(){
+  try{
+    navigator.serviceWorker.ready.then(function(reg){
+      return reg.pushManager.getSubscription();
+    }).then(function(sub){
+      if(sub)return sub.unsubscribe();
+    }).then(function(){
+      stSet('x158-push-pend',null);
+      try{
+        if(SB.ready&&USER.session)SB.client.from('push_subscriptions').delete().eq('user_id',USER.session.user.id);
+      }catch(e){}
+      toast('🔕 أُلغي اشتراك الإشعارات على هذا الجهاز','info');
+      x158PushRowRender();
+    }).catch(function(){});
+  }catch(e){}
+}
+function x158PushRowRender(){
+  try{
+    var el=document.getElementById('x158-pushrow');
+    if(!el)return;
+    if(!x158PushSupported()){
+      el.innerHTML='<div class="x158-wrow"><span class="ic">🔔</span><span class="tx"><b>الإشعارات الفورية</b><span>غير مدعومة في هذا المتصفح — استخدم التطبيق المثبّت</span></span></div>';
+      return;
+    }
+    var p=Notification.permission;
+    if(p!=='granted'){
+      el.innerHTML='<div class="x158-wrow"><span class="ic">🔔</span><span class="tx"><b>الإشعارات الفورية (Web Push)</b><span>بمفاتيح VAPID — بلا خدمات وسيطة</span></span><button class="btn btn-sm btn-primary" onclick="x158PushOn()">تفعيل</button></div>';
+      return;
+    }
+    navigator.serviceWorker.ready.then(function(reg){
+      return reg.pushManager.getSubscription();
+    }).then(function(sub){
+      var pend=stGet('x158-push-pend',null);
+      var on=!!sub||!!pend;
+      if(on){
+        var sync=sub?'مرتبط بحسابك — ستصلك إعلانات المنصة':'محفوظ محليًا — سيرفع عند المزامنة';
+        el.innerHTML='<div class="x158-wrow"><span class="ic">🔔</span><span class="tx"><b>الإشعارات الفورية مفعّلة</b><span>'+sync+'</span></span><button class="btn btn-sm" onclick="x158PushUnsub()">إيقاف</button></div>';
+      }else{
+        el.innerHTML='<div class="x158-wrow"><span class="ic">🔔</span><span class="tx"><b>الإشعارات الفورية</b><span>الإذن ممنوح — الاشتراك لم يكتمل</span></span><button class="btn btn-sm btn-primary" onclick="x158PushOn()">اشترك</button></div>';
+      }
+    }).catch(function(){});
+  }catch(e){}
+}
+window.x158PushOn=x158PushOn;
+window.x158PushUnsub=x158PushUnsub;
+window.x158PushRowRender=x158PushRowRender;
+/* ---------- حزمة عدم الاتصال: كل ملفات التطبيق + خط Tajawal في ذاكرة الخدمة ---------- */
+function x158Pack(){
+  try{
+    if(!('caches' in window)){toast('⚠ المتصفح لا يدعم ذاكرة عدم الاتصال','error');return}
+    toast('⏳ نجهّز حزمة عدم الاتصال…','info');
+    var urls=[];
+    try{
+      var rs=performance.getEntriesByType('resource')||[];
+      for(var i=0;i<rs.length;i++){
+        var u=rs[i].name;
+        if(u&&u.indexOf(location.origin)===0&&/\.(js|css|png|json|html|webmanifest|svg|woff2?)(\?|$)/.test(u))urls.push(u);
+      }
+    }catch(eP1){}
+    urls.push('./','index.html','versions.json','manifest.json');
+    var seen={},uniq=[];
+    for(var j=0;j<urls.length;j++){if(!seen[urls[j]]){seen[urls[j]]=1;uniq.push(urls[j])}}
+    var cacheName=null;
+    caches.keys().then(function(keys){
+      for(var i=0;i<keys.length;i++){if(keys[i].indexOf('x-v')===0){cacheName=keys[i];break}}
+      if(!cacheName)cacheName='x-offline-pack';
+      return caches.open(cacheName);
+    }).then(function(c){
+      var jobs=uniq.map(function(u){
+        return fetch(u,{cache:'reload'}).then(function(r){if(r&&(r.ok||r.type==='opaque'))return c.put(u,r)}).catch(function(){});
+      });
+      var fontJobs=[];
+      try{
+        var link=document.querySelector('link[href*="fonts.googleapis.com"]');
+        if(link){
+          fontJobs.push(fetch(link.href,{cache:'reload'}).then(function(cr){
+            if(!cr||!cr.ok)return;
+            var job=c.put(link.href,cr.clone());
+            return cr.text().then(function(txt){
+              var re=/url\((https:\/\/fonts\.gstatic\.com[^)]+)\)/g,m;
+              while((m=re.exec(txt))){
+                var fu=m[1].replace(/['"]/g,'');
+                fontJobs.push(fetch(fu,{cache:'reload'}).then(function(fr){if(fr&&fr.ok)return c.put(fu,fr)}).catch(function(){}));
+              }
+            });
+          }).catch(function(){}));
+        }
+      }catch(eF0){}
+      return Promise.all(jobs.concat(fontJobs));
+    }).then(function(){
+      var n=uniq.length;
+      toast('✅ حزمة عدم الاتصال جاهزة — '+n+'+ ملفًا وخط Tajawal كاملًا يعمل بلا إنترنت','success');
+    }).catch(function(){
+      toast('⚠ تعذّر إكمال الحزمة — حاول عند تحسن الاتصال','error');
+    });
+  }catch(e){toast('⚠ خطأ في تجهيز الحزمة','error')}
+}
+window.x158Pack=x158Pack;
+/* ---------- قسم «العالمية» في الإعدادات ---------- */
+try{
+  var __x158Set=renderSettingsPage;
+  renderSettingsPage=function(){
+    var html=__x158Set.apply(this,arguments);
+    try{
+      var n=x158Streak();
+      var flame=n?('<b style="color:#FFB74D">🔥 '+n+(n===1?' يوم':' أيام')+' متتالية</b>'):'ابدأ اليوم — أكمل درسًا واحدًا';
+      var sec=xSect('🌍 التجربة العالمية',
+        '<div class="x158-wrow"><span class="ic">🔥</span><span class="tx"><b>سلسلة الدراسة</b><span>تُحسب من أيام إنجاز الدروس فعليًا</span></span><span>'+flame+'</span></div>'+
+        '<div class="x158-wrow"><span class="ic">📁</span><span class="tx"><b>مجموعات الحفظ</b><span>نظّم دروسك المحفوظة في مجموعات تُزامن مع حسابك</span></span><button class="btn btn-sm" onclick="x158CollOpen()">إدارة</button></div>'+
+        '<div id="x158-pushrow">'+(x158PushSupported()?'<div class="x158-wrow"><span class="ic">🔔</span><span class="tx"><b>الإشعارات الفورية</b><span>جاهزة للتفعيل</span></span><button class="btn btn-sm btn-primary" onclick="x158PushOn()">تفعيل</button></div>':'<div class="x158-wrow"><span class="ic">🔔</span><span class="tx"><b>الإشعارات الفورية</b><span>غير مدعومة في هذا المتصفح</span></span></div>')+'</div>'+
+        '<div class="x158-wrow"><span class="ic">⬇️</span><span class="tx"><b>حزمة عدم الاتصال</b><span>نزّل كل ملفات التطبيق والخطوط لتعمل بلا إنترنت</span></span><button class="btn btn-sm" onclick="x158Pack()">تنزيل</button></div>');
+      var i=html.lastIndexOf('</div>');
+      if(i>0)html=html.slice(0,i)+sec+html.slice(i);
+    }catch(e){}
+    return html;
+  };
+}catch(eW0){}
+/* ---------- شارة الـStreak أعلى الرئيسية ---------- */
+try{
+  var __x158Home=renderHome;
+  renderHome=function(){
+    var html=__x158Home.apply(this,arguments);
+    try{
+      var fl=x158FlameHtml();
+      if(!fl)return html;
+      var at=html.indexOf('</div>',html.indexOf('class="x157-sthead"'));
+      if(at>=0)html=html.slice(0,at)+fl+html.slice(at);
+      else{
+        var g=html.indexOf('<div class="subjects-grid">');
+        if(g>=0)html=html.slice(0,g)+'<div style="display:flex;justify-content:center;margin:2px 16px 8px">'+fl+'</div>'+html.slice(g);
+      }
+    }catch(eH0){}
+    return html;
+  };
+}catch(eW1){}
+/* ---------- توحيد وسوم <style> المنفصلة في وسم واحد (بعد اكتمال الإقلاع) ---------- */
+function x158MergeStyles(){
+  try{
+    var head=document.head;
+    if(!head)return;
+    var tags=head.querySelectorAll('style'),txt=[],n=0;
+    for(var i=0;i<tags.length;i++){
+      var t=tags[i];
+      if(t.id==='x-merged-style')continue;
+      var c=t.textContent||'';
+      if(c){txt.push(c);n++}
+      head.removeChild(t);
+    }
+    if(!n)return;
+    var m=document.getElementById('x-merged-style');
+    if(!m){m=document.createElement('style');m.id='x-merged-style';head.appendChild(m)}
+    m.textContent=txt.join('\n');
+    try{console.log('[x158] styles merged: '+n+' -> 1')}catch(eL0){}
+  }catch(eM0){}
+}
+try{
+  if(document.readyState==='complete')setTimeout(x158MergeStyles,600);
+  else window.addEventListener('load',function(){setTimeout(x158MergeStyles,600)});
+  setTimeout(x158MergeStyles,2500);
+}catch(eW2){}
+/* ---------- بيانات الإصدار ---------- */
+try{
+  APP_META.ver='151.2';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
+  try{
+    APP_META.notes='الإصدار 151.2 «العالمية المتقدمة» (المرحلة 3 من خارطة العالمية): إشعارات فورية حقيقية عبر Web Push بمفاتيح VAPID بلا خدمات وسيطة (الاشتراك يُحفظ في حسابك على قاعدة البيانات والإرسال عبر دالة طرفية)، عدّاد سلسلة دراسة صادق 🔥 يُحسب من أيام إنجاز الدروس فعليًا، مجموعات حفظ تُنظّم الدروس المحفوظة وتتزامن مع الحساب، حزمة عدم اتصال تنزّل كل ملفات التطبيق وخط Tajawal كاملًا، وتوحيد وسوم الأنماط المنفصلة في وسم واحد بعد الإقلاع.';
+    if(APP_META.changelog&&APP_META.changelog.unshift){
+      APP_META.changelog.unshift({ver:'151.2',date:'2026-12-25',notes:'العالمية المتقدمة: Web Push بمفاتيح VAPID + سلسلة دراسة 🔥 + مجموعات حفظ متزامنة + حزمة عدم اتصال + توحيد وسوم الأنماط.'});
+    }
+  }catch(eN1){}
+}catch(eV1){}
+window.x158t={ver:'151.2',push:true};

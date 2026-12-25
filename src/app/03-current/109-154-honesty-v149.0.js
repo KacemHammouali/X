@@ -45,7 +45,7 @@ try{
   el.textContent=s;
 }catch(e0){}
 try{
-  APP_META.ver='151.1';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
+  APP_META.ver='151.2';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
   try{
     APP_META.notes='الإصدار 149.2 «اللمسة الأخيرة»: تصحيح خطأ 149.0 — بطاقات الأطوار في الرئيسية صارت عمودية مركزية (الصف الأفقي كان يقصّ الزر في الهاتف)، حارس overflow لأيقونة الدروس، توحيد أيقونات الإعدادات على تدرّج الهوية، صفوف عمودية لصفحة «ملفي»، توحيد الفراغ أعلى الصفحات، وتعديل محرفَي 📥 و🎬.';
     if(APP_META.changelog&&APP_META.changelog.unshift){
@@ -53,5 +53,5 @@ try{
     }
   }catch(eN1){}
 }catch(eV1){}
-window.x154t={ver:'151.1',honesty:true};
+window.x154t={ver:'151.2',honesty:true};
 })();
