@@ -1183,7 +1183,7 @@ var X47_SB_TRIES=0;
 try{
   if(typeof window.supabase==='undefined'){
     var x47sb=document.createElement('script');
-    x47sb.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js';
+    x47sb.src='./vendor/supabase.min.js';
     x47sb.async=true;
     (document.head||document.documentElement).appendChild(x47sb);
   }

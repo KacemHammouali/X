@@ -110,9 +110,9 @@ function x49SbSync(){
   }catch(e){return false}
 }
 var X49_CDNS=[
- 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js',
- 'https://unpkg.com/@supabase/supabase-js@2/dist/supabase.min.js',
- 'https://fastly.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js'
+ './vendor/supabase.min.js',
+ 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js',
+ 'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'
 ];
 var X49_CDNI=0,X49_TRIES=0,X49_INJ=0;
 function x49SbInject(){
