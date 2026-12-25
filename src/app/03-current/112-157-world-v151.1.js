@@ -161,8 +161,9 @@ function x157SearchRun(q){
     var h='';
     for(var j=0;j<hits.length;j++){
       var it=hits[j];
-      var act='navigate(\''+it.k+'\',\''+it.sid+'\',\''+it.cid+'\')';
-      if(it.k==='lesson'){act='navigate(\'subject\',\''+it.sid+'\')'}
+      /* إصلاح 151.3: كل أنواع النتائج تفتح الدرس نفسه (الدرس يعرض قوانينه وملاحظاته واختباره) */
+      var act='navigate(\'lesson\',\''+it.sid+'\',\''+it.cid+'\')';
+      if(it.k==='quiz'){act='navigate(\'quiz\',\''+it.sid+'\',\''+it.cid+'\')'}
       h+='<button class="x157-hit" onclick="'+act+';x157SearchClose()">'+
         '<span class="x157-ic">'+x157Esc(it.ic)+'</span>'+
         '<span class="x157-rt"><b>'+x157Hi(it.t,q)+'</b><span>'+x157Esc(it.sn)+'</span></span></button>';
@@ -233,12 +234,12 @@ try{
 }catch(eW2){}
 /* ---------- بيانات الإصدار ---------- */
 try{
-  APP_META.ver='151.2';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
+  APP_META.ver='151.3';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
   try{
     APP_META.notes='الإصدار 151.1 «التجربة العالمية» (المرحلة 2 من خارطة العالمية): بحث فوري شامل بلا إنترنت يغطي الدروس والقوانين والملاحظات والتمارين مع إبراز المطابقات، شريط «مراجعة في 60 ثانية» أعلى الرئيسية على طريقة Stories، النوافذ المنبثقة تنزلق من أسفل الشاشة قابلة للإغلاق بالسحب بصريًا كما في إنستغرام وiOS، استجابة ضغط فورية على كل الأزرار، ومؤشر مزامنة صادق يظهر عند حدث المزامنة فعليًا (تمت المزامنة / محفوظ على جهازك).';
     if(APP_META.changelog&&APP_META.changelog.unshift){
-      APP_META.changelog.unshift({ver:'151.2',date:'2026-12-25',notes:'التجربة العالمية: بحث فوري شامل + مراجعة 60 ثانية + نوافذ سفلية + ضغط 60fps + مؤشر مزامنة صادق.'});
+      APP_META.changelog.unshift({ver:'151.1',date:'2026-12-25',notes:'التجربة العالمية: بحث فوري شامل + مراجعة 60 ثانية + نوافذ سفلية + ضغط 60fps + مؤشر مزامنة صادق.'});
     }
   }catch(eN1){}
 }catch(eV1){}
-window.x157t={ver:'151.2',world:true};
+window.x157t={ver:'151.3',world:true};
