@@ -53,14 +53,7 @@ renderBottomNav=function(){
   var h='';try{h=__x76BN()}catch(e0){h=''}
   try{
     if(!x76IsApp()&&h){
-      var parts=(''+h).split('<button'),out=[parts[0]];
-      for(var i=1;i<parts.length;i++){
-        var p=parts[i];
-        if(p.indexOf("navigate('settings')")>=0){continue}
-        if(p.indexOf("navigate('profile')")>=0){continue}
-        out.push(p);
-      }
-      h=out.join('<button');
+      h=(''+h).replace(/<button[^>]*navigate\('settings'\)[\s\S]*?<\/button>/g,'').replace(/<button[^>]*navigate\('profile'\)[\s\S]*?<\/button>/g,'');
     }
   }catch(e1){}
   return h;

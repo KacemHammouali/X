@@ -38,12 +38,7 @@ renderBottomNav=function(){
   var h=__x52BN();
   if(x52Ch()!=='app'){
     try{
-      var parts=(''+h).split('<button'),out=[parts[0]];
-      for(var i=1;i<parts.length;i++){
-        if(parts[i].indexOf("navigate('settings')")>=0){continue}
-        out.push(parts[i]);
-      }
-      h=out.join('<button');
+      h=(''+h).replace(/<button[^>]*navigate\('settings'\)[\s\S]*?<\/button>/g,'');
     }catch(eX6){}
   }
   return h;
