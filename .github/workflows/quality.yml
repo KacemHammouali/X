@@ -15,21 +15,21 @@ jobs:
         with:
           node-version: 20
 
-      - name: تثبيت أدوات vite
+      - name: "تثبيت أدوات vite"
         working-directory: vite
         run: npm ci
 
-      - name: المحاكي الوظيفي xsim3 (سريع: 115 وحدة + 1131 صفحة + 960 خطوة تفاعل)
+      - name: "المحاكي الوظيفي xsim3 (سريع: 115 وحدة و1131 صفحة و960 خطوة تفاعل)"
         run: node tools/xsim3.mjs --quick
 
-      - name: تثبيت Chromium للمحاكي البصري
+      - name: "تثبيت Chromium للمحاكي البصري"
         working-directory: vite
         run: npx playwright install chromium --with-deps
 
-      - name: المحاكي البصري xvisual (32 لقطة + PWA دون اتصال + لمس + تباين)
+      - name: "المحاكي البصري xvisual (32 لقطة + PWA دون اتصال + لمس + تباين)"
         run: node tools/xvisual.mjs --quick --no-pixel
 
-      - name: رفع اللقطات عند الفشل
+      - name: "رفع اللقطات عند الفشل"
         if: failure()
         uses: actions/upload-artifact@v4
         with:
