@@ -1257,7 +1257,7 @@ try{
         /* 139.1: شريط سفلي مدمج بدل الشريط العلوي الذي كان يغطي الشعار ونافذة الإشعارات (z-index أسفل النوافذ كلها) */
         bn.setAttribute('style','position:fixed;bottom:0;left:0;right:0;z-index:600;background:rgba(13,22,37,.97);color:#F5F7FC;font-family:Tajawal,-apple-system,sans-serif;font-size:12.5px;line-height:1.65;padding:11px 16px;padding-bottom:calc(11px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.14);box-shadow:0 -6px 22px rgba(2,8,18,.45);display:none');
         bn.innerHTML='<b>أنت داخل المتصفح الآن؟</b> افتح المنصة من <b>أيقونة تطبيق «منصة X» (X.HAK)</b> على شاشتك الرئيسية وستفتح بملء الشاشة وبتخزين ثابت يحفظ خلفيتك وإعداداتك دائمًا.'
-          +' <span id="x110-try" style="display:inline-block;margin-top:6px;padding:5px 13px;border-radius:10px;background:#229ED9;color:#fff;font-weight:700;cursor:pointer">فهمت — لن أفتحها من المتصفح مرة أخرى</span>';
+          +' <button type="button" id="x110-try" style="display:inline-block;margin-top:6px;padding:5px 13px;border-radius:10px;background:#229ED9;color:#fff;font-weight:700;cursor:pointer;border:0;font-family:inherit;font-size:12.5px">فهمت — لن أفتحها من المتصفح مرة أخرى</button>';
         document.body.appendChild(bn);
         bn.style.display='block';
         var close110=function(){

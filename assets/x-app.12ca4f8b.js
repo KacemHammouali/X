@@ -677,7 +677,8 @@ function authWrap(inner,step,total){
    '<h2 class="auth-title">منصة X</h2>'+
    '<p class="auth-sub">منصة X التعليمية — الطوران المتوسط والثانوي</p>'+bar+
    '<div class="auth-card glass-strong">'+inner+'</div>'+
-   '<p class="auth-links"><a onclick="xShowDoc(\'privacy\')">سياسة الخصوصية</a> · <a onclick="xShowDoc(\'terms\')">شروط الاستخدام</a></p>'+
+   '<footer class="auth-links"><button type="button" onclick="xShowDoc(\'privacy\')">سياسة الخصوصية</button> · <button type="button" onclick="xShowDoc(\'terms\')">شروط الاستخدام</button></footer>'+
+   '<p class="auth-ver">v'+APP_META.ver+'</p>'+
    '</div>';
 }
 function sbBanner(){
@@ -20413,7 +20414,7 @@ try{
         /* 139.1: شريط سفلي مدمج بدل الشريط العلوي الذي كان يغطي الشعار ونافذة الإشعارات (z-index أسفل النوافذ كلها) */
         bn.setAttribute('style','position:fixed;bottom:0;left:0;right:0;z-index:600;background:rgba(13,22,37,.97);color:#F5F7FC;font-family:Tajawal,-apple-system,sans-serif;font-size:12.5px;line-height:1.65;padding:11px 16px;padding-bottom:calc(11px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.14);box-shadow:0 -6px 22px rgba(2,8,18,.45);display:none');
         bn.innerHTML='<b>أنت داخل المتصفح الآن؟</b> افتح المنصة من <b>أيقونة تطبيق «منصة X» (X.HAK)</b> على شاشتك الرئيسية وستفتح بملء الشاشة وبتخزين ثابت يحفظ خلفيتك وإعداداتك دائمًا.'
-          +' <span id="x110-try" style="display:inline-block;margin-top:6px;padding:5px 13px;border-radius:10px;background:#229ED9;color:#fff;font-weight:700;cursor:pointer">فهمت — لن أفتحها من المتصفح مرة أخرى</span>';
+          +' <button type="button" id="x110-try" style="display:inline-block;margin-top:6px;padding:5px 13px;border-radius:10px;background:#229ED9;color:#fff;font-weight:700;cursor:pointer;border:0;font-family:inherit;font-size:12.5px">فهمت — لن أفتحها من المتصفح مرة أخرى</button>';
         document.body.appendChild(bn);
         bn.style.display='block';
         var close110=function(){
@@ -24962,7 +24963,7 @@ var x157Idx=null;
 function x157Plain(t){
   t=String(t||'');
   try{
-    t=t.replace(/\\\\frac\{([^{}]*)\}\{([^{}]*)\}/g,'($1)/($2)');
+    t=t.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,'($1)/($2)');
     t=t.replace(/\\\\(sqrt|overrightarrow|vec|mathbb|mathcal|left|right|displaystyle|text|lim|sum|int)/g,' ');
     t=t.replace(/[{}\\\\^_]/g,' ').replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');
   }catch(eP0){}
@@ -24972,7 +24973,9 @@ function x157Build(){
   if(x157Idx)return x157Idx;
   var out=[];
   try{
-    var sids=['math','phys'];
+    var sids=[];
+    try{for(var sk in CURR){if(CURR.hasOwnProperty(sk)&&CURR[sk]&&CURR[sk].chapters&&CURR[sk].chapters.length)sids.push(sk)}}catch(eS0){}
+    if(!sids.length)sids=['math','phys'];
     for(var si=0;si<sids.length;si++){
       var sid=sids[si],S=CURR[sid];
       for(var ci=0;ci<S.chapters.length;ci++){
@@ -25006,13 +25009,13 @@ function x157Esc(t){
   return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 function x157Hi(t,q){
-  var e=x157Esc(t);
-  if(!q)return e;
+  if(!q)return x157Esc(t);
   try{
-    var i=e.toLowerCase().indexOf(String(q).toLowerCase());
-    if(i<0)return e;
-    return e.slice(0,i)+'<mark class="x157-mark">'+e.slice(i,i+q.length)+'</mark>'+e.slice(i+q.length);
-  }catch(eH0){return e}
+    var raw=String(t),qq=String(q),low=raw.toLowerCase(),ql=qq.toLowerCase();
+    var i=low.indexOf(ql);
+    if(i<0)return x157Esc(raw);
+    return x157Esc(raw.slice(0,i))+'<mark class="x157-mark">'+x157Esc(raw.slice(i,i+qq.length))+'</mark>'+x157Esc(raw.slice(i+qq.length));
+  }catch(eH0){return x157Esc(t)}
 }
 function x157SearchOpen(){
   try{
@@ -25046,9 +25049,9 @@ function x157SearchRun(q){
       box.innerHTML='<div class="x157-empty">اكتب كلمة — البحث فوري في كل المنهج بلا إنترنت</div>';
       return;
     }
-    var idx=x157Build(),hits=[],ql=q.toLowerCase();
-    for(var i=0;i<idx.length&&hits.length<28;i++){
-      if(idx[i].t.toLowerCase().indexOf(ql)>=0)hits.push(idx[i]);
+    var idx=x157Build(),hits=[],total=0,ql=q.toLowerCase();
+    for(var i=0;i<idx.length;i++){
+      if(idx[i].t.toLowerCase().indexOf(ql)>=0){total++;if(hits.length<28)hits.push(idx[i])}
     }
     if(!hits.length){
       box.innerHTML='<div class="x157-empty">لا نتائج لـ «'+x157Esc(q)+'» — جرّب كلمة أقصر</div>';
@@ -25063,6 +25066,9 @@ function x157SearchRun(q){
       h+='<button class="x157-hit" onclick="'+act+';x157SearchClose()">'+
         '<span class="x157-ic">'+x157Esc(it.ic)+'</span>'+
         '<span class="x157-rt"><b>'+x157Hi(it.t,q)+'</b><span>'+x157Esc(it.sn)+'</span></span></button>';
+    }
+    if(total>hits.length){
+      h+='<div class="x157-empty">عرض أول '+hits.length+' نتيجة من '+total+' — ضيّق البحث لمزيد من الدقة</div>';
     }
     box.innerHTML=h;
   }catch(eR0){}
@@ -25474,36 +25480,57 @@ function x158Pack(){
     urls.push('./','index.html','versions.json','manifest.json');
     var seen={},uniq=[];
     for(var j=0;j<urls.length;j++){if(!seen[urls[j]]){seen[urls[j]]=1;uniq.push(urls[j])}}
-    var cacheName=null;
+    var base=uniq.slice();
+    var fontSrc=null;
+    try{
+      var fl=document.querySelector('link[href*="fonts.googleapis.com"]');
+      if(fl)fontSrc=fl.href;
+    }catch(eF9){}
+    var putJob=function(c,u){
+      return fetch(u,{cache:'reload'}).then(function(r){
+        if(r&&(r.ok||r.type==='opaque'))return c.put(u,r);
+        return 'fail';
+      }).catch(function(){return 'fail'});
+    };
     caches.keys().then(function(keys){
-      for(var i=0;i<keys.length;i++){if(keys[i].indexOf('x-v')===0){cacheName=keys[i];break}}
-      if(!cacheName)cacheName='x-offline-pack';
-      return caches.open(cacheName);
-    }).then(function(c){
-      var jobs=uniq.map(function(u){
-        return fetch(u,{cache:'reload'}).then(function(r){if(r&&(r.ok||r.type==='opaque'))return c.put(u,r)}).catch(function(){});
-      });
-      var fontJobs=[];
-      try{
-        var link=document.querySelector('link[href*="fonts.googleapis.com"]');
-        if(link){
-          fontJobs.push(fetch(link.href,{cache:'reload'}).then(function(cr){
-            if(!cr||!cr.ok)return;
-            fontJobs.push(c.put(link.href,cr.clone()).catch(function(){}));
-            return cr.text().then(function(txt){
-              var re=/url\((https:\/\/fonts\.gstatic\.com[^)]+)\)/g,m;
-              while((m=re.exec(txt))){
-                var fu=m[1].replace(/['"]/g,'');
-                fontJobs.push(fetch(fu,{cache:'reload'}).then(function(fr){if(fr&&fr.ok)return c.put(fu,fr)}).catch(function(){}));
-              }
-            });
-          }).catch(function(){}));
+      var best=null,bn=-1;
+      var want='x-v'+(window.APP_META&&window.APP_META.ver?window.APP_META.ver:'');
+      for(var i=0;i<keys.length;i++){
+        if(keys[i]===want){best=keys[i];break}
+        if(keys[i].indexOf('x-v')===0){
+          var mm=keys[i].match(/(\d+)$/);
+          var num=mm?parseInt(mm[1],10):-1;
+          if(num>bn){bn=num;best=keys[i]}
         }
-      }catch(eF0){}
-      return Promise.all(jobs.concat(fontJobs));
-    }).then(function(){
-      var n=uniq.length;
-      toast('✅ حزمة عدم الاتصال جاهزة — '+n+'+ ملفًا وخط Tajawal كاملًا يعمل بلا إنترنت','success');
+      }
+      if(!best)best='x-offline-pack';
+      return caches.open(best);
+    }).then(function(c){
+      var jobs=base.map(function(u){return putJob(c,u)});
+      if(fontSrc){
+        jobs.push(fetch(fontSrc,{cache:'reload'}).then(function(cr){
+          if(!cr||!cr.ok)return 'fail-font';
+          return c.put(fontSrc,cr.clone()).then(function(){
+            return cr.text();
+          }).then(function(txt){
+            var re=/url\((https:\/\/fonts\.gstatic\.com[^)]+)\)/g,m,list=[];
+            while((m=re.exec(txt))){
+              var fu=m[1].replace(/['"]/g,'');
+              list.push(putJob(c,fu));
+            }
+            return Promise.all(list);
+          });
+        }).catch(function(){return 'fail-font'}));
+      }
+      return Promise.all(jobs);
+    }).then(function(res){
+      var n=base.length;
+      var fontOk=!fontSrc||(res[res.length-1]!=='fail-font');
+      if(fontOk){
+        toast('✅ حزمة عدم الاتصال جاهزة — '+n+'+ ملفًا وخط Tajawal كاملًا تعمل بلا إنترنت','success');
+      }else{
+        toast('⚠ ملفات التطبيق اكتملت ('+n+'+) — تعذّر تنزيل خط Tajawal، أعد المحاولة عند تحسن الاتصال','info');
+      }
     }).catch(function(){
       toast('⚠ تعذّر إكمال الحزمة — حاول عند تحسن الاتصال','error');
     });
@@ -25565,6 +25592,7 @@ function x158MergeStyles(){
     for(var i=0;i<tags.length;i++){
       var t=tags[i];
       if(t===m||t.id==='x-merged-style')continue;
+      if(t.getAttribute('media')||t.getAttribute('nonce'))continue;
       var c=t.textContent||'';
       if(c&&c.replace(/\s+/g,'')){added.push(c);n++}
       if(t.parentNode)t.parentNode.removeChild(t);
@@ -25704,3 +25732,15 @@ try{
 }catch(e){}
 window.x160t={ver:'151.6',polish:true};
 }catch(e){}
+/* ============ الطبقة 161 — الإصدار 151.7 «تدقيق الخبير» ============ */
+/* ختم الإصدار النهائي بعد إصلاحات تدقيق الخبير: تثبيت الخلفية وأزرار الدخول،
+   إصلاح حزمة عدم الاتصال والبحث الشامل، أزرار وشارة إصدار في شاشة الدخول.
+   (الأختام السابقة في الطبقات 155–160 تاريخية — هذا آخر ختم وهو الحاكم). */
+try{
+  APP_META.ver='151.7';APP_META.date='2026-12-30';APP_META.lastUpdate='2026-12-30';
+  APP_META.notes='الإصدار 151.7 «تدقيق الخبير»: تثبيت خلفية الكانفس بحذافيرها وفرض عرض كامل لأزرار وحقول الدخول وإشعارات بلا انزياح، إصلاح سباق زمني في حزمة عدم الاتصال (انتظار خط Tajawal فعليًا واختيار أحدث كاش وعدم إظهار النجاح عند الفشل)، إصلاح تمييز نتائج البحث قبل التهرّب وتعبير frac وقائمة المواد الديناميكية ورسالة تجاوز 28 نتيجة، أزرار حقيقية للسياسة والشروط وشريط المتصفح، شارة إصدار في شاشة الدخول، إلغاء منع التقريب لتمكين الوصولية، تحديث التعليقات والتواريخ، وحذف logo.jpg غير المستخدم.';
+  if(APP_META.changelog&&APP_META.changelog.unshift){
+    APP_META.changelog.unshift('تدقيق الخبير: خلفية مثبتة وأزرار دخول بعرض كامل، حزمة عدم اتصال صادقة بلا سباق زمني، بحث شامل سليم التمييز والمواد، أزرار وشارة إصدار في شاشة الدخول.');
+  }
+}catch(e){}
+window.x161t={ver:'151.7',audit:true};

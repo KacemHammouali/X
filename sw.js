@@ -1,4 +1,4 @@
-/* منصة X التعليمية — Service Worker — الإصدار 147.0 «التصميم العالمي»
+/* منصة X التعليمية — Service Worker — الإصدار 151.7 «تدقيق الخبير»
    146.0: إلغاء حصر التطبيق المثبت في الذاكرة — الصفحة الحية من الشبكة أولًا للجميع
    (المتصفح والتطبيق المثبت معًا) بمهلة 4 ثوانٍ وسقوط للذاكرة عند الانقطاع فقط،
    والشافي العالمي يفحص الإصدار في كل إقلاع بلا استثناء. إطلاق نهائي لفخ 135.0.
@@ -24,12 +24,12 @@
    تكتمل دائمًا ثم يقفز الجهاز للإصدار الجديد من الشبكة، والتثبيت الكامل بلا إنترنت يبقى مكفولًا
    بتثبيت عامل الخدمة نفسه (fetch+put بنفس المسارات النسبية).
    © 2026 مؤسسة X.HAK */
-var VERSION='x-v151.6';
-/* x106-rescue: لا يُحذف — مستخرج المحدّث القديم (137.1/138.x) يقرأ هذه المسارات المفردة المقتبسة وينزّل الإصدار الحقيقي: './index.html' './versions.json' './manifest.json' './css/site.css' './css/x.css' './js/00-keys.js' './js/02-katex.min.js' './js/03-katex-auto.min.js' './assets/x.22a98ae8.css' './assets/x-app.03a4ab8b.js' */
-var CORE=['./','index.html','versions.json','manifest.json','icon-512.png','icon-192.png','icon-maskable-512.png','vendor/supabase.min.js','assets/x.22a98ae8.css','assets/00-keys.e9079e1c.js'];
+var VERSION='x-v151.7';
+/* x106-rescue: لا يُحذف — مستخرج المحدّث القديم (137.1/138.x) يقرأ هذه المسارات المفردة المقتبسة وينزّل الإصدار الحقيقي: './index.html' './versions.json' './manifest.json' './css/site.css' './css/x.css' './js/00-keys.js' './js/02-katex.min.js' './js/03-katex-auto.min.js' './assets/x.178c7986.css' './assets/x-app.12ca4f8b.js' */
+var CORE=['./','index.html','versions.json','manifest.json','icon-512.png','icon-192.png','icon-maskable-512.png','vendor/supabase.min.js','assets/x.178c7986.css','assets/00-keys.e9079e1c.js'];
 /* 135.0: الملفات الكبيرة تُحفظ بعد التفعيل في الخلفية بمحاولات متكررة — فشل شبكة أثناءها لا يعطل شيئًا
    139.1: بلا تكرار — js/x-app.js مرة واحدة (المفتاح ذو ?v= تكتبه ذاكرة وقت التشغيل تلقائيًا) */
-var EXTRA=['assets/x-app.03a4ab8b.js','assets/02-katex.min.0f7f00b2.js','assets/03-katex-auto.min.564cbe9f.js'];
+var EXTRA=['assets/x-app.12ca4f8b.js','assets/02-katex.min.0f7f00b2.js','assets/03-katex-auto.min.564cbe9f.js'];
 /* 134.0: تثبيت لا يمكن أن يفشل — الملفات الحرجة الصغيرة فقط قبل التفعيل (3 محاولات لكل ملف)،
    فلا يبقى عامل خدمة قديم عالقًا لأن فشل تنزيل ملف كبير أبدًا. والملفات الكبيرة تُكمل في الخلفية بعد التفعيل. */
 function x132PutOne(c,u,tries){

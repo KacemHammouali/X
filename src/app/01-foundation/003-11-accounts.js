@@ -81,7 +81,8 @@ function authWrap(inner,step,total){
    '<h2 class="auth-title">منصة X</h2>'+
    '<p class="auth-sub">منصة X التعليمية — الطوران المتوسط والثانوي</p>'+bar+
    '<div class="auth-card glass-strong">'+inner+'</div>'+
-   '<p class="auth-links"><a onclick="xShowDoc(\'privacy\')">سياسة الخصوصية</a> · <a onclick="xShowDoc(\'terms\')">شروط الاستخدام</a></p>'+
+   '<footer class="auth-links"><button type="button" onclick="xShowDoc(\'privacy\')">سياسة الخصوصية</button> · <button type="button" onclick="xShowDoc(\'terms\')">شروط الاستخدام</button></footer>'+
+   '<p class="auth-ver">v'+APP_META.ver+'</p>'+
    '</div>';
 }
 function sbBanner(){
