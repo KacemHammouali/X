@@ -24,12 +24,12 @@
    تكتمل دائمًا ثم يقفز الجهاز للإصدار الجديد من الشبكة، والتثبيت الكامل بلا إنترنت يبقى مكفولًا
    بتثبيت عامل الخدمة نفسه (fetch+put بنفس المسارات النسبية).
    © 2026 مؤسسة X.HAK */
-var VERSION='x-v151.13';
-/* x106-rescue: لا يُحذف — مستخرج المحدّث القديم (137.1/138.x) يقرأ هذه المسارات المفردة المقتبسة وينزّل الإصدار الحقيقي: './index.html' './versions.json' './manifest.json' './css/site.css' './css/x.css' './js/00-keys.js' './js/02-katex.min.js' './js/03-katex-auto.min.js' './assets/x.178c7986.css' './assets/x-app.ab4bfcb6.js' */
+var VERSION='x-v151.14';
+/* x106-rescue: لا يُحذف — مستخرج المحدّث القديم (137.1/138.x) يقرأ هذه المسارات المفردة المقتبسة وينزّل الإصدار الحقيقي: './index.html' './versions.json' './manifest.json' './css/site.css' './css/x.css' './js/00-keys.js' './js/02-katex.min.js' './js/03-katex-auto.min.js' './assets/x.178c7986.css' './assets/x-app.19e3c294.js' */
 var CORE=['./','index.html','versions.json','manifest.json','icon-512.png','icon-192.png','icon-maskable-512.png','vendor/supabase.min.js','assets/x.178c7986.css','assets/00-keys.e9079e1c.js'];
 /* 135.0: الملفات الكبيرة تُحفظ بعد التفعيل في الخلفية بمحاولات متكررة — فشل شبكة أثناءها لا يعطل شيئًا
    139.1: بلا تكرار — js/x-app.js مرة واحدة (المفتاح ذو ?v= تكتبه ذاكرة وقت التشغيل تلقائيًا) */
-var EXTRA=['assets/x-app.ab4bfcb6.js','assets/02-katex.min.0f7f00b2.js','assets/03-katex-auto.min.564cbe9f.js'];
+var EXTRA=['assets/x-app.19e3c294.js','assets/02-katex.min.0f7f00b2.js','assets/03-katex-auto.min.564cbe9f.js'];
 /* 134.0: تثبيت لا يمكن أن يفشل — الملفات الحرجة الصغيرة فقط قبل التفعيل (3 محاولات لكل ملف)،
    فلا يبقى عامل خدمة قديم عالقًا لأن فشل تنزيل ملف كبير أبدًا. والملفات الكبيرة تُكمل في الخلفية بعد التفعيل. */
 function x132PutOne(c,u,tries){
@@ -189,5 +189,40 @@ self.addEventListener('fetch',function(e){
       if(nr&&nr.ok&&url.origin===location.origin){var cl=nr.clone();caches.open(VERSION).then(function(c){c.put(req,cl)})}
       return nr;
     }).catch(function(){return new Response('',{status:504,statusText:'offline'})});
+  }));
+});
+
+/* ============ x168-push (151.14): معالج الإشعارات الفورية — عرض + صوت حسب اختيار المستخدم ============ */
+/* الواقعية العالمية: المتصفح لا يسمح بملف صوت مخصص في إشعار النظام — لذا:
+   - والمنصة مفتوحة وظاهرة: الإشعار النظامي صامت + المنصة تشغّل صوت الاختيار من الأعلى بنفسها (مثل واتساب ويب).
+   - والمنصة مغلقة: إشعار النظامي بصوت النظام (حد المنصة)، واحترام اختيار «صامت» دائمًا.
+   الاختيار يصل عبر Cache API ('x167-snd' → '/snd') تكتبه المنصة عند كل تغيير. */
+function x168GetSnd(){
+  return caches.open('x167-snd').then(function(c){return c.match('/snd').then(function(r){return r?r.text():'ding'})}).catch(function(){return 'ding'});
+}
+self.addEventListener('push',function(eP){
+  var d={};
+  try{d=eP.data?eP.data.json():{}}catch(eP1){try{d={body:eP.data&&eP.data.text()}}catch(eP2){}}
+  var title=String(d.title||'منصة X');
+  var body=String(d.body||d.message||'لدي إشعار جديد من منصة X');
+  var url=String(d.url||'./');
+  eP.waitUntil(
+    self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(cs){
+      var vis=null;
+      for(var i=0;i<cs.length;i++){if(cs[i].visibilityState==='visible'){vis=cs[i];break}}
+      if(vis){try{vis.postMessage({t:'x167push',title:title,body:body})}catch(eP3){}}
+      return x168GetSnd().then(function(snd){
+        var silent=(snd==='none')||!!vis;
+        return self.registration.showNotification(title,{body:body,icon:'./icons/icon-192.png',badge:'./icons/icon-192.png',dir:'rtl',lang:'ar',tag:'x-push',renotify:true,silent:silent,data:{url:url}});
+      });
+    })
+  );
+});
+self.addEventListener('notificationclick',function(eN){
+  eN.notification.close();
+  var u=(eN.notification.data&&eN.notification.data.url)||'./';
+  eN.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(cs){
+    for(var i=0;i<cs.length;i++){if('focus' in cs[i]){return cs[i].focus()}}
+    return self.clients.openWindow(u);
   }));
 });
