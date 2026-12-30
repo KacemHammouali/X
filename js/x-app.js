@@ -14230,7 +14230,7 @@ function x74SocHtml(){
    '<a class="x74-si x74-ig" href="'+X74_SOC.ig+'" target="_blank" rel="noopener" aria-label="صفحة الإنستغرام">'+ig+'</a>'+
    '<a class="x74-si x74-fb" href="'+X74_SOC.fb+'" target="_blank" rel="noopener" aria-label="صفحة الفيسبوك">'+fb+'</a>'+
    '</div>'+
-   '<div class="x74-corp">منصة X التعليمية — من <b>مؤسسة <bdi>X.HAK</bdi> للتقنية</b> · جميع الحقوق محفوظة © 2026</div>';
+   '<div class="x74-corp">منصة <bdi>X</bdi> التعليمية — من <b>مؤسسة <bdi>X.HAK</bdi> للتقنية</b> · جميع الحقوق محفوظة © 2026</div>';
 }
 
 /* ---------- 74.هـ بيانات ربط الإشعارات — نسخ مباشر للمنصة (SendPulse) ---------- */
@@ -20867,9 +20867,11 @@ window.x112t={ver:'112.0',keysBridge:true,otpPatient:true,glassPolish:true};
           var cur = vNum(window.APP_META && window.APP_META.ver);
           var tgt = vNum(j.ver);
           var seen = '';
-          try { seen = window.localStorage.getItem(HEAL_KEY) || ''; } catch (e1) {}
+          try { seen = window.sessionStorage.getItem(HEAL_KEY) || ''; } catch (e1) {}
+          try { if (!seen) { seen = window.localStorage.getItem(HEAL_KEY) || ''; } } catch (e1b) {}
           if (tgt > cur && seen !== j.ver) {
-            try { window.localStorage.setItem(HEAL_KEY, String(j.ver)); } catch (e2) {}
+            try { window.sessionStorage.setItem(HEAL_KEY, String(j.ver)); } catch (e2) {}
+            try { window.localStorage.setItem(HEAL_KEY, String(j.ver)); } catch (e2b) {}
             try { window.localStorage.setItem(TOAST_KEY, String(j.ver)); } catch (e3) {}
             wipeCaches(function () {
               var unreg = null;
@@ -21326,7 +21328,7 @@ var I16={
   chart:'<path d="M5.6 20v-6.6"/><path d="M12 20V5.2"/><path d="M18.4 20V9.6"/><path d="M3.4 20.6h17.2" opacity=".55"/>',
   user:'<circle cx="12" cy="8.2" r="3.7"/><path data-f="1" d="M5.2 20.3c.9-3.5 3.7-5.3 6.8-5.3s5.9 1.8 6.8 5.3z"/>',
   gear:'<circle cx="12" cy="12" r="3.1"/><circle cx="12" cy="12" r="7.1" opacity=".55"/><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.9 1.9M17.3 17.3l1.9 1.9M19.2 4.8l-1.9 1.9M6.7 17.3l-1.9 1.9" opacity=".8"/>',
-  book:'<path data-f="1" d="M4.2 5.6c2.5-1.4 5.1-1.4 7.6 0v13.2c-2.5-1.4-5.1-1.4-7.6 0z"/><path d="M11.8 5.6c2.5-1.4 5.5-1.4 8 0v13.2c-2.5-1.4-5.5-1.4-8 0"/>',
+  book:'<path data-f="1" d="M4.2 5.6c2.5-1.4 5.1-1.4 7.6 0v13.2c-2.5-1.4-5.1-1.4-7.6 0z"/><path d="M11.8 5.6c2.5-1.4 5.5-1.4 8 0v13.2c-2.5-1.4-5.5-1.4-8 0z"/>',
   atom:'<ellipse cx="12" cy="12" rx="9.2" ry="3.7" transform="rotate(28 12 12)"/><ellipse cx="12" cy="12" rx="9.2" ry="3.7" transform="rotate(-28 12 12)"/><circle data-f="1" cx="12" cy="12" r="1.7"/>',
   arrow:'<path d="M9.2 5.4 15.8 12l-6.6 6.6"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.4v2.5M12 19.1v2.5M2.4 12h2.5M19.1 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/>',
@@ -22164,7 +22166,11 @@ function x121ParaT(t){
     Q2=Q2.replace(/([A-Za-z0-9\)\.\!])([\u0600-\u06FF])/g,'$1 $2');
     Q2=Q2.replace(/([\u0600-\u06FF])([A-Za-z0-9\(])/g,'$1 $2');
     Q2=Q2.replace(/\(?[A-Za-z][A-Za-z0-9.\-_.&\/ ]*\)?/g,function(seg){
-      return '\u200E'+seg+'\u200E';
+      var lead=(seg.match(/^\s*/)||[''])[0];
+      var trail=(seg.match(/\s*$/)||[''])[0];
+      var core=seg.slice(lead.length,seg.length-trail.length);
+      if(!core){return seg}
+      return lead+'\u200E'+core+'\u200E'+trail;
     });
     return Q2!==t?Q2:null;
   }catch(e){return null}
@@ -22417,7 +22423,11 @@ function x122ParaT(t){
     Q2=Q2.replace(/([A-Za-z0-9\)\.\!])([\u0600-\u06FF])/g,'$1 $2');
     Q2=Q2.replace(/([\u0600-\u06FF])([A-Za-z0-9\(])/g,'$1 $2');
     Q2=Q2.replace(/\(?[A-Za-z][A-Za-z0-9.\-_.&\/ ]*\)?/g,function(seg){
-      return '\u200E'+seg+'\u200E';
+      var lead=(seg.match(/^\s*/)||[''])[0];
+      var trail=(seg.match(/\s*$/)||[''])[0];
+      var core=seg.slice(lead.length,seg.length-trail.length);
+      if(!core){return seg}
+      return lead+'\u200E'+core+'\u200E'+trail;
     });
     return Q2!==t?Q2:null;
   }catch(e){return null}
@@ -22710,7 +22720,11 @@ function x123ParaT(t){
     Q2=Q2.replace(/([A-Za-z0-9\)\.\!])([\u0600-\u06FF])/g,'$1 $2');
     Q2=Q2.replace(/([\u0600-\u06FF])([A-Za-z0-9\(])/g,'$1 $2');
     Q2=Q2.replace(/\(?[A-Za-z][A-Za-z0-9.\-_.&\/ ]*\)?/g,function(seg){
-      return '\u200E'+seg+'\u200E';
+      var lead=(seg.match(/^\s*/)||[''])[0];
+      var trail=(seg.match(/\s*$/)||[''])[0];
+      var core=seg.slice(lead.length,seg.length-trail.length);
+      if(!core){return seg}
+      return lead+'\u200E'+core+'\u200E'+trail;
     });
     return Q2!==t?Q2:null;
   }catch(e){return null}
@@ -23221,8 +23235,8 @@ boot();
     } catch (e) { /* صامت */ }
   }
 
-  var CORP_OK = 'منصة <bdi>X</bdi> التعليمية — من <b>مؤسسة <bdi>X.HAK</bdi> التقنية</b> (<bdi>X.HAK Technologies</bdi>)';
-  var CORP2_OK = 'تديرها مؤسسة <bdi>X.HAK</bdi> التقنية · جميع الحقوق محفوظة © 2026';
+  var CORP_OK = 'منصة <bdi>X</bdi> التعليمية — من <b>مؤسسة <bdi>X.HAK</bdi> للتقنية</b> · جميع الحقوق محفوظة © 2026';
+  var CORP2_OK = CORP_OK;
   function fixCorps() {
     try {
       if (!document.body) { return; }
@@ -23230,7 +23244,8 @@ boot();
       for (var i = 0; i < els.length; i++) {
         var el = els[i];
         var cn = (el.className && el.className.indexOf) ? el.className : '';
-        var want = (cn.indexOf('x74-corp2') >= 0) ? CORP2_OK : CORP_OK;
+        if (cn.indexOf('x74-corp2') >= 0) { el.style.display = 'none'; continue; }
+        var want = CORP_OK;
         if (el.getAttribute('data-x124') === '1') {
           if (el.innerHTML !== want) { el.innerHTML = want; }
           continue;
@@ -25648,4 +25663,44 @@ try{
   APP_META.changelog.unshift('إصلاحات تدقيق الفيديو: تخزين بلا تكرار وبأرقام سليمة الاتجاه، بطاقة العالمية فوق التذييل، تذييل مؤسسي بلا تكرار، بلا ومضة بيضاء عند الإقلاع، معادلات خلاصة الدرس باتجاه سليم، زر أعلى أصغر ويختفي في النماذج.');
 }catch(e){}
 window.x159t={ver:'151.5',bidi:true};
+}catch(e){}
+/* ============ الطبقة 160 — الإصدار 151.6 «تلميع تدقيق الصور» ============ */
+/* الإصلاحات: رفع زر العودة للأعلى فوق شريط التنقل العائم، ترتيب موحد لعناصر صفوف
+   «التجربة العالمية» (الأيقونة يمينًا والنص يتمدد والزر أقصى اليسار)، منع قصّ نصوص
+   البطاقات (الترحيب وملفي والإعدادات) بكسر الكلمات الطويلة، مع إصلاحات طبقة 132:
+   المسافات حول «X»، التذييل المفروض القديم، أيقونة الكتاب المفتوحة، وإعادة محاولة
+   التحديث الذاتي في كل جلسة. */
+try{
+(function(){
+'use strict';
+
+/* ---------- 1. أنماط الطبقة ---------- */
+function x160Style(){
+  var css=''
+   +'#x75top{bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}'
+   +'.x158-wrow>.ic{order:1!important;flex:0 0 auto!important}'
+   +'.x158-wrow>.tx{order:2!important;flex:1 1 auto!important;min-width:0!important}'
+   +'.x158-wrow>*:last-child{order:3!important;flex:0 0 auto!important}'
+   +'.pv-id{min-width:0!important;overflow-wrap:anywhere!important}'
+   +'.pv-id h2{overflow-wrap:anywhere!important}'
+   +'.x20-hero,.set-card,.h15-card,.pv-head,.x30-cycle,.x17-card{overflow-wrap:break-word!important;max-width:100%!important}'
+   +'.x20-hero h2,.x20-hero p{overflow-wrap:anywhere!important}';
+  try{
+    var st=document.createElement('style');
+    st.id='x160-style';
+    st.textContent=css;
+    (document.head||document.documentElement).appendChild(st);
+  }catch(e){}
+}
+
+try{x160Style()}catch(e){}
+})();
+
+/* ---------- 2. ختم الإصدار ---------- */
+try{
+  APP_META.ver='151.6';APP_META.date='2026-12-25';APP_META.lastUpdate='2026-12-25';
+  APP_META.notes='الإصدار 151.6 «تلميع تدقيق الصور»: رفع زر العودة للأعلى فوق شريط التنقل العائم، ترتيب موحد لصفوف بطاقة «التجربة العالمية» (الأيقونة يمينًا والنص يتمدد والإجراء أقصى اليسار)، منع قصّ نصوص بطاقات الترحيب و«ملفي» والإعدادات بكسر الكلمات الطويلة، إصلاح المسافات المبتلعة حول «X» في نصوص المنصة (كانت تظهر «منصة Xالتعليمية»)، توحيد تذييل المؤسسة في سطر واحد حتى مع طبقة فرض النصوص، إكمال أيقونة الكتاب المكسورة في بطاقة الطور المتوسط، وتحويل التحديث الذاتي إلى إعادة محاولة في كل جلسة حتى يصل الجهاز العالق لأحدث إصدار.';
+  APP_META.changelog.unshift('تلميع تدقيق الصور: زر أعلى بلا تصادم مع شريط التنقل، صفوف العالمية مرتبة موحدًا، بلا قصّ نصوص في البطاقات، مسافات «منصة X التعليمية» سليمة، تذييل بسطر واحد، أيقونة الكتاب كاملة، وتحديث ذاتي يُعاد كل جلسة.');
+}catch(e){}
+window.x160t={ver:'151.6',polish:true};
 }catch(e){}

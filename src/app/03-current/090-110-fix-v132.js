@@ -1711,9 +1711,11 @@ window.x112t={ver:'112.0',keysBridge:true,otpPatient:true,glassPolish:true};
           var cur = vNum(window.APP_META && window.APP_META.ver);
           var tgt = vNum(j.ver);
           var seen = '';
-          try { seen = window.localStorage.getItem(HEAL_KEY) || ''; } catch (e1) {}
+          try { seen = window.sessionStorage.getItem(HEAL_KEY) || ''; } catch (e1) {}
+          try { if (!seen) { seen = window.localStorage.getItem(HEAL_KEY) || ''; } } catch (e1b) {}
           if (tgt > cur && seen !== j.ver) {
-            try { window.localStorage.setItem(HEAL_KEY, String(j.ver)); } catch (e2) {}
+            try { window.sessionStorage.setItem(HEAL_KEY, String(j.ver)); } catch (e2) {}
+            try { window.localStorage.setItem(HEAL_KEY, String(j.ver)); } catch (e2b) {}
             try { window.localStorage.setItem(TOAST_KEY, String(j.ver)); } catch (e3) {}
             wipeCaches(function () {
               var unreg = null;
@@ -2170,7 +2172,7 @@ var I16={
   chart:'<path d="M5.6 20v-6.6"/><path d="M12 20V5.2"/><path d="M18.4 20V9.6"/><path d="M3.4 20.6h17.2" opacity=".55"/>',
   user:'<circle cx="12" cy="8.2" r="3.7"/><path data-f="1" d="M5.2 20.3c.9-3.5 3.7-5.3 6.8-5.3s5.9 1.8 6.8 5.3z"/>',
   gear:'<circle cx="12" cy="12" r="3.1"/><circle cx="12" cy="12" r="7.1" opacity=".55"/><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.9 1.9M17.3 17.3l1.9 1.9M19.2 4.8l-1.9 1.9M6.7 17.3l-1.9 1.9" opacity=".8"/>',
-  book:'<path data-f="1" d="M4.2 5.6c2.5-1.4 5.1-1.4 7.6 0v13.2c-2.5-1.4-5.1-1.4-7.6 0z"/><path d="M11.8 5.6c2.5-1.4 5.5-1.4 8 0v13.2c-2.5-1.4-5.5-1.4-8 0"/>',
+  book:'<path data-f="1" d="M4.2 5.6c2.5-1.4 5.1-1.4 7.6 0v13.2c-2.5-1.4-5.1-1.4-7.6 0z"/><path d="M11.8 5.6c2.5-1.4 5.5-1.4 8 0v13.2c-2.5-1.4-5.5-1.4-8 0z"/>',
   atom:'<ellipse cx="12" cy="12" rx="9.2" ry="3.7" transform="rotate(28 12 12)"/><ellipse cx="12" cy="12" rx="9.2" ry="3.7" transform="rotate(-28 12 12)"/><circle data-f="1" cx="12" cy="12" r="1.7"/>',
   arrow:'<path d="M9.2 5.4 15.8 12l-6.6 6.6"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.4v2.5M12 19.1v2.5M2.4 12h2.5M19.1 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/>',
@@ -3008,7 +3010,11 @@ function x121ParaT(t){
     Q2=Q2.replace(/([A-Za-z0-9\)\.\!])([\u0600-\u06FF])/g,'$1 $2');
     Q2=Q2.replace(/([\u0600-\u06FF])([A-Za-z0-9\(])/g,'$1 $2');
     Q2=Q2.replace(/\(?[A-Za-z][A-Za-z0-9.\-_.&\/ ]*\)?/g,function(seg){
-      return '\u200E'+seg+'\u200E';
+      var lead=(seg.match(/^\s*/)||[''])[0];
+      var trail=(seg.match(/\s*$/)||[''])[0];
+      var core=seg.slice(lead.length,seg.length-trail.length);
+      if(!core){return seg}
+      return lead+'\u200E'+core+'\u200E'+trail;
     });
     return Q2!==t?Q2:null;
   }catch(e){return null}
@@ -3261,7 +3267,11 @@ function x122ParaT(t){
     Q2=Q2.replace(/([A-Za-z0-9\)\.\!])([\u0600-\u06FF])/g,'$1 $2');
     Q2=Q2.replace(/([\u0600-\u06FF])([A-Za-z0-9\(])/g,'$1 $2');
     Q2=Q2.replace(/\(?[A-Za-z][A-Za-z0-9.\-_.&\/ ]*\)?/g,function(seg){
-      return '\u200E'+seg+'\u200E';
+      var lead=(seg.match(/^\s*/)||[''])[0];
+      var trail=(seg.match(/\s*$/)||[''])[0];
+      var core=seg.slice(lead.length,seg.length-trail.length);
+      if(!core){return seg}
+      return lead+'\u200E'+core+'\u200E'+trail;
     });
     return Q2!==t?Q2:null;
   }catch(e){return null}
@@ -3554,7 +3564,11 @@ function x123ParaT(t){
     Q2=Q2.replace(/([A-Za-z0-9\)\.\!])([\u0600-\u06FF])/g,'$1 $2');
     Q2=Q2.replace(/([\u0600-\u06FF])([A-Za-z0-9\(])/g,'$1 $2');
     Q2=Q2.replace(/\(?[A-Za-z][A-Za-z0-9.\-_.&\/ ]*\)?/g,function(seg){
-      return '\u200E'+seg+'\u200E';
+      var lead=(seg.match(/^\s*/)||[''])[0];
+      var trail=(seg.match(/\s*$/)||[''])[0];
+      var core=seg.slice(lead.length,seg.length-trail.length);
+      if(!core){return seg}
+      return lead+'\u200E'+core+'\u200E'+trail;
     });
     return Q2!==t?Q2:null;
   }catch(e){return null}
@@ -4065,8 +4079,8 @@ boot();
     } catch (e) { /* صامت */ }
   }
 
-  var CORP_OK = 'منصة <bdi>X</bdi> التعليمية — من <b>مؤسسة <bdi>X.HAK</bdi> التقنية</b> (<bdi>X.HAK Technologies</bdi>)';
-  var CORP2_OK = 'تديرها مؤسسة <bdi>X.HAK</bdi> التقنية · جميع الحقوق محفوظة © 2026';
+  var CORP_OK = 'منصة <bdi>X</bdi> التعليمية — من <b>مؤسسة <bdi>X.HAK</bdi> للتقنية</b> · جميع الحقوق محفوظة © 2026';
+  var CORP2_OK = CORP_OK;
   function fixCorps() {
     try {
       if (!document.body) { return; }
@@ -4074,7 +4088,8 @@ boot();
       for (var i = 0; i < els.length; i++) {
         var el = els[i];
         var cn = (el.className && el.className.indexOf) ? el.className : '';
-        var want = (cn.indexOf('x74-corp2') >= 0) ? CORP2_OK : CORP_OK;
+        if (cn.indexOf('x74-corp2') >= 0) { el.style.display = 'none'; continue; }
+        var want = CORP_OK;
         if (el.getAttribute('data-x124') === '1') {
           if (el.innerHTML !== want) { el.innerHTML = want; }
           continue;
