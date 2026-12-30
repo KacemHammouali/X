@@ -66,7 +66,7 @@ var x157Idx=null;
 function x157Plain(t){
   t=String(t||'');
   try{
-    t=t.replace(/\\\\frac\{([^{}]*)\}\{([^{}]*)\}/g,'($1)/($2)');
+    t=t.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,'($1)/($2)');
     t=t.replace(/\\\\(sqrt|overrightarrow|vec|mathbb|mathcal|left|right|displaystyle|text|lim|sum|int)/g,' ');
     t=t.replace(/[{}\\\\^_]/g,' ').replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');
   }catch(eP0){}
@@ -76,7 +76,9 @@ function x157Build(){
   if(x157Idx)return x157Idx;
   var out=[];
   try{
-    var sids=['math','phys'];
+    var sids=[];
+    try{for(var sk in CURR){if(CURR.hasOwnProperty(sk)&&CURR[sk]&&CURR[sk].chapters&&CURR[sk].chapters.length)sids.push(sk)}}catch(eS0){}
+    if(!sids.length)sids=['math','phys'];
     for(var si=0;si<sids.length;si++){
       var sid=sids[si],S=CURR[sid];
       for(var ci=0;ci<S.chapters.length;ci++){
@@ -110,13 +112,13 @@ function x157Esc(t){
   return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 function x157Hi(t,q){
-  var e=x157Esc(t);
-  if(!q)return e;
+  if(!q)return x157Esc(t);
   try{
-    var i=e.toLowerCase().indexOf(String(q).toLowerCase());
-    if(i<0)return e;
-    return e.slice(0,i)+'<mark class="x157-mark">'+e.slice(i,i+q.length)+'</mark>'+e.slice(i+q.length);
-  }catch(eH0){return e}
+    var raw=String(t),qq=String(q),low=raw.toLowerCase(),ql=qq.toLowerCase();
+    var i=low.indexOf(ql);
+    if(i<0)return x157Esc(raw);
+    return x157Esc(raw.slice(0,i))+'<mark class="x157-mark">'+x157Esc(raw.slice(i,i+qq.length))+'</mark>'+x157Esc(raw.slice(i+qq.length));
+  }catch(eH0){return x157Esc(t)}
 }
 function x157SearchOpen(){
   try{
@@ -150,9 +152,9 @@ function x157SearchRun(q){
       box.innerHTML='<div class="x157-empty">اكتب كلمة — البحث فوري في كل المنهج بلا إنترنت</div>';
       return;
     }
-    var idx=x157Build(),hits=[],ql=q.toLowerCase();
-    for(var i=0;i<idx.length&&hits.length<28;i++){
-      if(idx[i].t.toLowerCase().indexOf(ql)>=0)hits.push(idx[i]);
+    var idx=x157Build(),hits=[],total=0,ql=q.toLowerCase();
+    for(var i=0;i<idx.length;i++){
+      if(idx[i].t.toLowerCase().indexOf(ql)>=0){total++;if(hits.length<28)hits.push(idx[i])}
     }
     if(!hits.length){
       box.innerHTML='<div class="x157-empty">لا نتائج لـ «'+x157Esc(q)+'» — جرّب كلمة أقصر</div>';
@@ -167,6 +169,9 @@ function x157SearchRun(q){
       h+='<button class="x157-hit" onclick="'+act+';x157SearchClose()">'+
         '<span class="x157-ic">'+x157Esc(it.ic)+'</span>'+
         '<span class="x157-rt"><b>'+x157Hi(it.t,q)+'</b><span>'+x157Esc(it.sn)+'</span></span></button>';
+    }
+    if(total>hits.length){
+      h+='<div class="x157-empty">عرض أول '+hits.length+' نتيجة من '+total+' — ضيّق البحث لمزيد من الدقة</div>';
     }
     box.innerHTML=h;
   }catch(eR0){}
