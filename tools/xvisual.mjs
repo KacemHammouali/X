@@ -165,8 +165,21 @@ try {
   await pageC.waitForTimeout(900);
   const warns = await pageC.evaluate(() => {
     function lum(c) { const f = (x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); }
-    function pc(s) { const m = /rgba?\(([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/.exec(s || ''); return m ? [+m[1], +m[2], +m[3]] : null; }
-    function bg(el) { let e = el; while (e) { const c = pc(getComputedStyle(e).backgroundColor); if (c && !(c[3] === 0)) return c; e = e.parentElement; } return [8, 13, 24]; }
+    function pc(s) { const m = /rgba?\(([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s]+([\d.]+))?/.exec(s || ''); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : null; }
+    /* خلفية مركّبة: تجميع طبقات الشفافية فوق أسلافها حتى لون صلب — بلا إنذارات كاذبة للزجاجي */
+    function bgc(el) {
+      let acc = null, e = el;
+      while (e) {
+        const c = pc(getComputedStyle(e).backgroundColor);
+        if (c) {
+          if (c[3] >= 1) { acc = c; break; }
+          if (c[3] > 0) { if (!acc) acc = [0, 0, 0, 0]; acc = [c[0] * c[3] + acc[0] * (1 - c[3]), c[1] * c[3] + acc[1] * (1 - c[3]), c[2] * c[3] + acc[2] * (1 - c[3]), 1]; }
+        }
+        e = e.parentElement;
+      }
+      if (!acc) { const bb = document.body ? pc(getComputedStyle(document.body).backgroundColor) : null; return bb && bb[3] >= 1 ? bb : [14, 22, 33]; }
+      return acc;
+    }
     const out = [];
     const els = document.querySelectorAll('h1,h2,h3,p,a,button,span,td,th,li,label');
     const seen = new Set();
@@ -176,7 +189,7 @@ try {
       const txt = (el.textContent || '').trim();
       if (!txt || txt.length < 3) continue;
       const c = pc(st.color); if (!c) continue;
-      const r = (() => { const l1 = lum(c), l2 = lum(bg(el)); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); })();
+      const r = (() => { const l1 = lum(c), l2 = lum(bgc(el)); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); })();
       const size = parseFloat(st.fontSize);
       const need = size >= 24 || (size >= 18.66 && +st.fontWeight >= 700) ? 3 : 4.5;
       if (r < need) { const key = txt.slice(0, 24) + '|' + Math.round(r * 100); if (!seen.has(key)) { seen.add(key); out.push(txt.slice(0, 24) + ' ← ' + r.toFixed(2)); } }

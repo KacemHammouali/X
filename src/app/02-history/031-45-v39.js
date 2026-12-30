@@ -1055,7 +1055,7 @@ authNew=function(){
   var h=__x45vAuthNew();
   try{
     var gbtn='<div style="margin:12px 0 2px">'+
-     '<button class="btn btn-block" style="background:#fff;color:#1a1a2e;border:1px solid rgba(0,0,0,.14);font-weight:700" onclick="x45vGoogle()">متابعة عبر جوجل</button>'+
+     '<button class="btn btn-block x45g" style="background:#fff;color:#1a1a2e;border:1px solid rgba(0,0,0,.14);font-weight:700" onclick="x45vGoogle()">متابعة عبر جوجل</button>'+
      '</div>'+
      '<p class="auth-alt" style="text-align:center;margin:2px 0 8px">— أو أدخل بريدك —</p>';
     var anchor='<p class="auth-alt">لديك حساب؟';
@@ -1239,7 +1239,7 @@ x18EmailCard=function(){
   var h=__x47EmailCard();
   try{
     if(SB&&SB.ready&&typeof x45vGoogle==='function'&&h.indexOf('x45vGoogle')<0){
-      h=h.split('<p class="auth-alt">').join('<button class="btn btn-block" style="background:#fff;color:#1a1a2e;border:1px solid rgba(0,0,0,.14);font-weight:700;margin-top:10px" onclick="x45vGoogle()">🔗 متابعة عبر جوجل</button><p class="auth-alt">');
+      h=h.split('<p class="auth-alt">').join('<button class="btn btn-block x45g" style="background:#fff;color:#1a1a2e;border:1px solid rgba(0,0,0,.14);font-weight:700;margin-top:10px" onclick="x45vGoogle()">🔗 متابعة عبر جوجل</button><p class="auth-alt">');
     }
   }catch(e1){}
   return h;

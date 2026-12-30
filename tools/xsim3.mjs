@@ -368,6 +368,8 @@ function doStep(rng) {
       const os = el.querySelectorAll('option');
       if (os.length) { el.selectedIndex = Math.floor(rng() * os.length); el.dispatchEvent(new w.Event('change', { bubbles: true })); }
     } else {
+      /* input[type=file]: ضبط value غير فارغ محظور حتى في المتصفحات الحقيقية — نتخطاه */
+      if (el.tagName === 'INPUT' && el.type === 'file') { steps--; return; }
       el.value = 'x'.repeat(1 + Math.floor(rng() * 20));
       el.dispatchEvent(new w.Event('input', { bubbles: true }));
       el.dispatchEvent(new w.Event('change', { bubbles: true }));
