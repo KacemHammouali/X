@@ -32,7 +32,7 @@ function x163EscLt(s){
     if(c!=='<'){out+=c;i++;continue}
     var nx=s.charAt(i+1)||'';
     if(nx==='!'){var e=s.indexOf('>',i);if(e<0){out+=s.slice(i);break}out+=s.slice(i,e+1);i=e+1;continue}
-    var m=/^(\/?)([a-zA-Z][a-zA-Z0-9-]*)/.exec(s.slice(i,i+80));
+    var m=/^<(\/?)([a-zA-Z][a-zA-Z0-9-]*)/.exec(s.slice(i,i+80));
     if(m&&x163TagOk(s,i,m)){
       var j=i+1+(m[1]?1:0)+m[2].length,q=null;
       for(;;){var ch=s.charAt(j);if(q){if(ch===q)q=null}else if(ch==='"'||ch==="'")q=ch;else if(ch==='>')break;j++}

@@ -767,7 +767,7 @@ function render(){
   app.innerHTML=navHtml+body+updBanner()+renderBottomNav();
   var mm=document.getElementById('mmenu');if(mm)mm.classList.add('hidden');
   document.querySelectorAll('#mmenu .nav-link').forEach(function(el){
-    el.addEventListener('click',function(){var m=document.getElementById('mmenu');m.classList.add('hidden');m.classList.remove('show')});
+    el.addEventListener('click',function(){var m=document.getElementById('mmenu');if(!m)return;m.classList.add('hidden');m.classList.remove('show')});
   });
   typesetApp();
   try{kpSync()}catch(e){}
