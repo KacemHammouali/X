@@ -51,6 +51,8 @@ try{
     }).then(function(t){
       var p=parseVer(t);
       if(!p||p.v<=myv){fin();return}
+      /* إشعار «جارٍ التحديث…» من الأعلى قبل التثبيت (نمط التطبيقات العالمية) */
+      try{if(typeof toast==='function')toast('⏳ جارٍ التحديث إلى نسخة أحدث…','info')}catch(eX166t){}
       /* إصدار أحدث على الشبكة — حدّث عامل الخدمة فورًا */
       try{
         if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){
