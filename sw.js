@@ -24,12 +24,12 @@
    تكتمل دائمًا ثم يقفز الجهاز للإصدار الجديد من الشبكة، والتثبيت الكامل بلا إنترنت يبقى مكفولًا
    بتثبيت عامل الخدمة نفسه (fetch+put بنفس المسارات النسبية).
    © 2026 مؤسسة X.HAK */
-var VERSION='x-v151.7';
-/* x106-rescue: لا يُحذف — مستخرج المحدّث القديم (137.1/138.x) يقرأ هذه المسارات المفردة المقتبسة وينزّل الإصدار الحقيقي: './index.html' './versions.json' './manifest.json' './css/site.css' './css/x.css' './js/00-keys.js' './js/02-katex.min.js' './js/03-katex-auto.min.js' './assets/x.178c7986.css' './assets/x-app.12ca4f8b.js' */
+var VERSION='x-v151.8';
+/* x106-rescue: لا يُحذف — مستخرج المحدّث القديم (137.1/138.x) يقرأ هذه المسارات المفردة المقتبسة وينزّل الإصدار الحقيقي: './index.html' './versions.json' './manifest.json' './css/site.css' './css/x.css' './js/00-keys.js' './js/02-katex.min.js' './js/03-katex-auto.min.js' './assets/x.178c7986.css' './assets/x-app.29de41d7.js' */
 var CORE=['./','index.html','versions.json','manifest.json','icon-512.png','icon-192.png','icon-maskable-512.png','vendor/supabase.min.js','assets/x.178c7986.css','assets/00-keys.e9079e1c.js'];
 /* 135.0: الملفات الكبيرة تُحفظ بعد التفعيل في الخلفية بمحاولات متكررة — فشل شبكة أثناءها لا يعطل شيئًا
    139.1: بلا تكرار — js/x-app.js مرة واحدة (المفتاح ذو ?v= تكتبه ذاكرة وقت التشغيل تلقائيًا) */
-var EXTRA=['assets/x-app.12ca4f8b.js','assets/02-katex.min.0f7f00b2.js','assets/03-katex-auto.min.564cbe9f.js'];
+var EXTRA=['assets/x-app.29de41d7.js','assets/02-katex.min.0f7f00b2.js','assets/03-katex-auto.min.564cbe9f.js'];
 /* 134.0: تثبيت لا يمكن أن يفشل — الملفات الحرجة الصغيرة فقط قبل التفعيل (3 محاولات لكل ملف)،
    فلا يبقى عامل خدمة قديم عالقًا لأن فشل تنزيل ملف كبير أبدًا. والملفات الكبيرة تُكمل في الخلفية بعد التفعيل. */
 function x132PutOne(c,u,tries){
@@ -150,11 +150,21 @@ self.addEventListener('fetch',function(e){
           if(r&&r.ok){var cl=r.clone();caches.open(VERSION).then(function(c){c.put('./index.html',cl)})}
           return r;
         });
-        net.catch(function(){});
         var to=new Promise(function(res,rej){setTimeout(function(){rej(new Error('nav-timeout'))},4000)});
         return Promise.race([net,to]).catch(function(){
           return caches.match('./index.html').then(function(cached){
-            if(cached){return cached}
+            if(cached){
+              /* 151.8: القفزة الذاتية — إذا رأت النافذة النسخة القديمة (الشبكة أبطأ من المهلة)
+                 ثم وصلت النسخة الشبكية المحدثة، تُعاد النوافذ المفتوحة قسريًا للنسخة الجديدة
+                 بدل أن يبقى المالك يرى القديمة في كل فتح لأن مهلته أبطأ من شبكته */
+              net.then(function(nr){
+                if(!nr||!nr.ok){return}
+                Promise.all([nr.clone().text(),cached.clone().text()]).then(function(ts){
+                  if(ts[0]!==ts[1]){setTimeout(function(){x135ClaimNav()},300)}
+                }).catch(function(){});
+              }).catch(function(){});
+              return cached;
+            }
             return caches.match('./').then(function(root){
               if(root){return root}
               return net.catch(function(){return x98Offline()});
