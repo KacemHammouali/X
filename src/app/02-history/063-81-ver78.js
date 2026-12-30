@@ -24,6 +24,7 @@ function x78Patch(){
     if(!n){return}
     var sig='';try{sig=x78NavHtml()}catch(e2){sig=''}
     if(!sig){return}
+    try{if(typeof x48NavXlate==='function'){sig=x48NavXlate(sig)}}catch(e2b){}
     try{if(n.getAttribute&&n.getAttribute('data-x78')===sig){return}}catch(e3){}
     try{n.innerHTML=sig}catch(e4){}
     try{if(n.setAttribute){n.setAttribute('data-x78',sig)}}catch(e5){}

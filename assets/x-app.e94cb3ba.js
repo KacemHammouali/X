@@ -277,7 +277,7 @@ function renderNavbar(){
    '</div></nav>'+
    '<div id="mmenu" class="mobile-menu glass-strong hidden">'+links+'</div>';
 }
-function toggleMobile(){var m=document.getElementById('mmenu');m.classList.toggle('hidden');m.classList.toggle('show')}
+function toggleMobile(){var m=document.getElementById('mmenu');if(!m)return;m.classList.toggle('hidden');m.classList.toggle('show')}
 function toggleFX(){STATE.fx=!STATE.fx;saveState();applyFX();render();toast(STATE.fx?'✨ المؤثرات البصرية مفعّلة':'💤 الوضع الهادئ مفعّل (أداء أسرع)')}
 function applyFX(){document.body.classList.toggle('fx-off',!STATE.fx)}
 function applyTheme(){document.documentElement.setAttribute('data-theme',STATE.theme==='light'?'light':'dark')}
@@ -573,7 +573,7 @@ function render(){
   app.innerHTML=renderNavbar()+body;
   var mm=document.getElementById('mmenu');if(mm)mm.classList.add('hidden');
   document.querySelectorAll('#mmenu .nav-link').forEach(function(el){
-    el.addEventListener('click',function(){var m=document.getElementById('mmenu');m.classList.add('hidden');m.classList.remove('show')});
+    el.addEventListener('click',function(){var m=document.getElementById('mmenu');if(!m)return;m.classList.add('hidden');m.classList.remove('show')});
   });
   typesetApp();
   try{kpSync()}catch(e){}
@@ -1363,7 +1363,7 @@ function render(){
   app.innerHTML=navHtml+body+updBanner()+renderBottomNav();
   var mm=document.getElementById('mmenu');if(mm)mm.classList.add('hidden');
   document.querySelectorAll('#mmenu .nav-link').forEach(function(el){
-    el.addEventListener('click',function(){var m=document.getElementById('mmenu');m.classList.add('hidden');m.classList.remove('show')});
+    el.addEventListener('click',function(){var m=document.getElementById('mmenu');if(!m)return;m.classList.add('hidden');m.classList.remove('show')});
   });
   typesetApp();
   try{kpSync()}catch(e){}
@@ -1812,7 +1812,7 @@ function render(){
   app.innerHTML=navHtml+body+updBanner()+renderBottomNav();
   var mm=document.getElementById('mmenu');if(mm)mm.classList.add('hidden');
   document.querySelectorAll('#mmenu .nav-link').forEach(function(el){
-    el.addEventListener('click',function(){var m=document.getElementById('mmenu');m.classList.add('hidden');m.classList.remove('show')});
+    el.addEventListener('click',function(){var m=document.getElementById('mmenu');if(!m)return;m.classList.add('hidden');m.classList.remove('show')});
   });
   typesetApp();
   try{kpSync()}catch(e){}
@@ -14873,6 +14873,7 @@ function x78Patch(){
     if(!n){return}
     var sig='';try{sig=x78NavHtml()}catch(e2){sig=''}
     if(!sig){return}
+    try{if(typeof x48NavXlate==='function'){sig=x48NavXlate(sig)}}catch(e2b){}
     try{if(n.getAttribute&&n.getAttribute('data-x78')===sig){return}}catch(e3){}
     try{n.innerHTML=sig}catch(e4){}
     try{if(n.setAttribute){n.setAttribute('data-x78',sig)}}catch(e5){}
@@ -25780,7 +25781,7 @@ function x163EscLt(s){
     if(c!=='<'){out+=c;i++;continue}
     var nx=s.charAt(i+1)||'';
     if(nx==='!'){var e=s.indexOf('>',i);if(e<0){out+=s.slice(i);break}out+=s.slice(i,e+1);i=e+1;continue}
-    var m=/^(\/?)([a-zA-Z][a-zA-Z0-9-]*)/.exec(s.slice(i,i+80));
+    var m=/^<(\/?)([a-zA-Z][a-zA-Z0-9-]*)/.exec(s.slice(i,i+80));
     if(m&&x163TagOk(s,i,m)){
       var j=i+1+(m[1]?1:0)+m[2].length,q=null;
       for(;;){var ch=s.charAt(j);if(q){if(ch===q)q=null}else if(ch==='"'||ch==="'")q=ch;else if(ch==='>')break;j++}
@@ -25810,3 +25811,21 @@ try{
   }
 }catch(e){}
 window.x163t={ver:'151.9',shield:true};
+/* ===== X1-SRC: js/164-xsim3-v151.10.js ===== */
+/* ============ الطبقة 164 — الإصدار 151.10 «عين المحاكي الثالث» ============ */
+/* المحاكي المتطور tools/xsim3.mjs (6 منصات فحص: مصفوفة توليفية، عروض شاشات،
+   تلاعب تفاعلي حتمي البذور، مطالبات وظيفية، تصميم، أداء) كشف عيبًا كارثيًا في
+   درع المحتوى (طبقة 163): التعبير النمطي لمُعرّف الوسم كان ينقصه حرف «<» فيُخل
+   بكل وسم حقيقي ويهرّب الدرس والاختبار كاملَين إلى نص ظاهر بدل محتوى تفاعلي.
+   الإصلاحات: 1) درع المحتوى يتعرف على الوسوم فعلًا (إضافة «<» للنمط).
+   2) شريط x78 السفلي يمرّ عبر x48NavXlate فتُترجم labels وaria-label مع اللغة.
+   3) تحصين معالجات إغلاق قائمة mmenu وtoggleMobile ضد العناصر المفقودة.
+   لا مساس بـ css/x.css المحمي ولا بملف المفاتيح js/00-keys.js. */
+try{
+  APP_META.ver='151.10';APP_META.date='2026-12-30';APP_META.lastUpdate='2026-12-30';
+  APP_META.notes='الإصدار 151.10 «عين المحاكي الثالث»: المحاكي المتطور (أكثر من 1100 صفحة مرندرة وأكثر من 13000 خطوة تفاعل حي في التشغيل الكامل) كشف أن درع المحتوى كان يُهرّب كل وسوم الدروس والاختبارات إلى نص ظاهر بدل أزرار ومحتوى تفاعلي — أُصلح الدرع ليتعرف على الوسوم فعلًا، مع ترجمة شريط التنقل السفلي مع اللغة وتحصين معالجات القائمة المنسدلة.';
+  if(APP_META.changelog&&APP_META.changelog.unshift){
+    APP_META.changelog.unshift({ver:'151.10',date:'2026-12-30',notes:'عين المحاكي الثالث: إصلاح درع المحتوى الذي كان يهرّب وسوم الدروس والاختبارات إلى نص خام، ترجمة الشريط السفلي مع اللغة، تحصين معالجات القائمة.'});
+  }
+}catch(e){}
+window.x164t={ver:'151.10',sim3:true};

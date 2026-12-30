@@ -235,7 +235,7 @@ function renderNavbar(){
    '</div></nav>'+
    '<div id="mmenu" class="mobile-menu glass-strong hidden">'+links+'</div>';
 }
-function toggleMobile(){var m=document.getElementById('mmenu');m.classList.toggle('hidden');m.classList.toggle('show')}
+function toggleMobile(){var m=document.getElementById('mmenu');if(!m)return;m.classList.toggle('hidden');m.classList.toggle('show')}
 function toggleFX(){STATE.fx=!STATE.fx;saveState();applyFX();render();toast(STATE.fx?'✨ المؤثرات البصرية مفعّلة':'💤 الوضع الهادئ مفعّل (أداء أسرع)')}
 function applyFX(){document.body.classList.toggle('fx-off',!STATE.fx)}
 function applyTheme(){document.documentElement.setAttribute('data-theme',STATE.theme==='light'?'light':'dark')}
@@ -531,7 +531,7 @@ function render(){
   app.innerHTML=renderNavbar()+body;
   var mm=document.getElementById('mmenu');if(mm)mm.classList.add('hidden');
   document.querySelectorAll('#mmenu .nav-link').forEach(function(el){
-    el.addEventListener('click',function(){var m=document.getElementById('mmenu');m.classList.add('hidden');m.classList.remove('show')});
+    el.addEventListener('click',function(){var m=document.getElementById('mmenu');if(!m)return;m.classList.add('hidden');m.classList.remove('show')});
   });
   typesetApp();
   try{kpSync()}catch(e){}
