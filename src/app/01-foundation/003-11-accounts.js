@@ -360,6 +360,7 @@ function xSync(){
   try{
     if(xSync.t)clearTimeout(xSync.t);
     xSync.t=setTimeout(function(){
+      if(!USER.session)return;
       SB.client.from('progress').upsert({user_id:USER.session.user.id,
         data:{done:STATE.done,saved:STATE.saved,quiz:STATE.quiz,started:STATE.started,last:STATE.lastLesson,colls:(typeof x158CollsGet==='function')?x158CollsGet():{}}}).then(function(r){if(r.error){console.warn('sync',r.error.message);try{if(typeof x151SyncPill==='function')x151SyncPill(false)}catch(eS1){}}else{try{if(typeof x151SyncPill==='function')x151SyncPill(true)}catch(eS2){}}}).catch(function(e){try{if(typeof x151SyncPill==='function')x151SyncPill(false)}catch(eS3){}});
     },800);

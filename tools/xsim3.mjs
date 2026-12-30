@@ -83,8 +83,93 @@ w.__lastStep = '';
 w.addEventListener('error', (e) => winErrors.push(String(e && e.message || e).slice(0, 150) + ' @ ' + w.__lastStep + ' | ' + String((e && e.error && e.error.stack) || '').split('\n').filter((l) => /x-app/.test(l)).slice(0, 2).join(' <- ').slice(0, 260)));
 w.addEventListener('unhandledrejection', () => {});
 
+/* ---------- Supabase وهمي: مطابق لسطح الاستعمال في المنصة (auth/from/storage) —
+   يفعّل SB.ready فيتيح فحص مسارات الحساب والمزامنة الحقيقية في المنصات الجديدة ---------- */
+const __SB = (() => {
+  const db = { profiles: [], progress: [], announcements: [], delete_requests: [], push_subscriptions: [] };
+  const calls = { signOut: 0, updateUser: 0, upsert: 0 };
+  let session = null;
+  const mkSession = (email) => ({ user: { id: 'u-mock-' + email.replace(/[^a-z0-9]/gi, ''), email, user_metadata: {} }, access_token: 'mock-tok' });
+  function exec(q) {
+    return Promise.resolve().then(() => {
+      const rows = db[q.table] || (db[q.table] = []);
+      if (q.upsert) {
+        calls.upsert++;
+        const k = q.upsert.user_id || q.upsert.id;
+        const i = rows.findIndex((r) => (r.user_id || r.id) === k);
+        if (i >= 0) rows[i] = Object.assign({}, rows[i], q.upsert); else rows.push(Object.assign({}, q.upsert));
+        return { data: null, error: null };
+      }
+      if (q.insert) { const o = Array.isArray(q.insert) ? q.insert : [q.insert]; o.forEach((x) => rows.push(Object.assign({}, x))); return { data: o, error: null }; }
+      if (q.update) { rows.filter((r) => match(r, q)).forEach((r) => Object.assign(r, q.update)); return { data: null, error: null }; }
+      if (q.del) { for (let i = rows.length - 1; i >= 0; i--) if (match(rows[i], q)) rows.splice(i, 1); return { data: null, error: null }; }
+      const out = rows.filter((r) => match(r, q));
+      if (q.single) return { data: out[0] || null, error: null };
+      return { data: out, error: null };
+    });
+  }
+  function match(r, q) { for (const k in q.eq) if (String(r[k]) !== String(q.eq[k])) return false; return true; }
+  function builder(table) {
+    const q = { table, eq: {}, single: false };
+    const api = {
+      select: (c) => { q.cols = c || '*'; return api; },
+      eq: (k, v) => { q.eq[k] = v; return api; },
+      maybeSingle: () => { q.single = true; return api; },
+      single: () => { q.single = true; return api; },
+      upsert: (o) => { q.upsert = o; return api; },
+      insert: (o) => { q.insert = o; return api; },
+      update: (o) => { q.update = o; return api; },
+      delete: () => { q.del = true; return api; },
+      order: () => api, limit: () => api, range: () => api,
+      then: (res, rej) => exec(q).then(res, rej),
+      catch: (f) => exec(q).catch(f),
+    };
+    return api;
+  }
+  const client = {
+    auth: {
+      getSession: async () => ({ data: { session: session ? JSON.parse(JSON.stringify(session)) : null }, error: null }),
+      signInWithPassword: async ({ email, password }) => {
+        if (password === 'wrong-pass') return { error: { message: 'Invalid login credentials' } };
+        session = mkSession(email); return { data: { session }, error: null };
+      },
+      signInWithOtp: async () => ({ data: {}, error: null }),
+      verifyOtp: async ({ email }) => { session = mkSession(email); return { data: { session }, error: null }; },
+      signUp: async ({ email }) => { session = mkSession(email); return { data: { session, user: session.user }, error: null }; },
+      signOut: async () => { calls.signOut++; session = null; return { error: null }; },
+      updateUser: async (u) => { calls.updateUser++; return { data: { user: Object.assign({}, session && session.user, u) }, error: null }; },
+      signInWithOAuth: async () => ({ error: { message: 'mock: oauth غير مدعوم' }, data: null }),
+      onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
+    },
+    from: (t) => builder(t),
+    storage: { from: () => ({ upload: async () => ({ data: { path: 'mock' }, error: null }), getPublicUrl: () => ({ data: { publicUrl: 'mock://avatar.png' } }) }) },
+    channel: () => ({ on() { return this; }, subscribe() { return { unsubscribe() {} }; } }),
+    __db: db, __calls: calls, __setUser: (email) => { session = mkSession(email); }, __clearUser: () => { session = null; },
+  };
+  return client;
+})();
+w.supabase = { createClient: () => __SB };
+/* fetch وهمي لنقاط Supabase النهائية فقط — بقية الشبكة تبقى مقطوعة كما كان.
+   دالة الدفع الحقيقية push-send تبقى مرفوضة: لا إشعارات حقيقية إطلاقًا أثناء الاختبار. */
+const __SBURL = (() => { try { const k = code.match(/url:\s*'(https:[^']+)'/); return k ? k[1] : 'supabase.co'; } catch (e) { return 'supabase.co'; } })();
+w.fetch = (url, opts) => {
+  const u = String(url || '');
+  const j = (obj, ok) => Promise.resolve({ ok: ok !== false, status: ok === false ? 400 : 200, json: () => Promise.resolve(obj), text: () => Promise.resolve(JSON.stringify(obj)) });
+  if (u.indexOf('/auth/v1/otp') >= 0) {
+    let em = '';
+    try { em = (JSON.parse((opts && opts.body) || '{}').email) || ''; } catch (e) {}
+    if (/bad-otp/.test(em)) return j({ msg: 'otp غير صالح' }, false);
+    return j({});
+  }
+  if (u.indexOf('/auth/v1/token') >= 0) return j({ access_token: 'mock-tok', refresh_token: 'mock-rt', user: { id: 'u-mock-user', email: 'kasem@example.com' } });
+  if (u.indexOf('/rest/v1/') >= 0) return j([]);
+  if (u.indexOf('/functions/v1/push-send') >= 0) return Promise.reject(new Error('mock: push-send معطلة أثناء الاختبار'));
+  return Promise.reject(new TypeError('fetch غير مدعوم في المحاكي: ' + u.slice(0, 60)));
+};
+
 /* ---------- تحميل الحزمة وحدة وحدة عبر حقن <script> (كما يفعل المتصفح —
    الإعلانات العليا تصير عامة، بخلاف eval الذي يعزل الصارم) ---------- */
+globalThis.__simStart = performance.now();
 const parts = code.split(/(?=\/\* ===== X1-SRC)/);
 const skipped = [];
 const skipEnv = (process.env.XSIM_SKIP || '').split(',').filter(Boolean);
@@ -100,6 +185,7 @@ for (const p of parts) {
     if (w.__XSIM_ERR__) skipped.push(nm + ' :: ' + w.__XSIM_ERR__);
   } catch (e) { skipped.push(nm + ' :: ' + String(e && e.message || e).slice(0, 90)); }
 }
+globalThis.bootMs = performance.now() - (globalThis.__simStart || performance.now());
 if (typeof w.render !== 'function') {
   console.error('فشل التحميل: render غير معرفة — الوحدات المفقودة:');
   skipped.forEach((s) => console.error('  ', s));
@@ -480,11 +566,195 @@ const cN = suiteC();
 console.log('C) التلاعب التفاعلي: ' + cN + ' سلسلة × ' + 'حتى 8 خطوات = ' + steps + ' خطوة نقر/إدخال');
 const dN = suiteD();
 console.log('D) المطالبات الوظيفية: ' + dN + ' تحققًا');
+const gN = suiteG();
+console.log('G) بنك المحتوى والأسئلة: ' + gN + ' بنكًا/درسًا');
+const iN = await suiteI();
+console.log('I) الحساب والمزامنة (Supabase وهمي): ' + iN + ' مسارًا');
+const kN = suiteK();
+console.log('K) ميزانية الأداء: ' + kN + ' حصة');
+const lN = suiteL();
+console.log('L) الوصولية العميقة: ' + lN + ' فحصًا');
 const eN = suiteE();
 console.log('E) التصميم الثابت: ' + eN + ' تدقيق');
 const fN = suiteF();
 console.log('F) الأداء والتسريب: ' + fN + ' قياسًا');
 const dt = Math.round((performance.now() - t0) / 100) / 10;
+
+/* ================= G) بنك المحتوى والأسئلة (fuzz) ================= */
+const G_STRUCT = new Set(['div','span','strong','em','u','small','sub','sup','br','hr','ul','ol','li','dl','dt','dd','table','thead','tbody','tfoot','tr','td','th','h1','h2','h3','h4','h5','h6','img','button','input','select','option','label','code','pre','blockquote','q','nav','svg','path','circle','rect','g','section','article','header','footer','form','textarea']);
+function suiteG() {
+  let n = 0;
+  const seenQ = {};
+  for (const [sid, cid] of chs) {
+    const bank = JSON.parse(w.eval(`JSON.stringify(QUIZZES[${JSON.stringify(cid)}]||null)`));
+    if (!bank || !Array.isArray(bank.qs) || !bank.qs.length) { fail('G bank-missing', sid + '/' + cid, 'بنك مفقود أو فارغ'); n++; continue; }
+    for (let i = 0; i < bank.qs.length; i++) {
+      const q = bank.qs[i];
+      if (!q.q || typeof q.q !== 'string') fail('G q-text', sid + '/' + cid + ' س' + i, 'نص السؤال مفقود');
+      if (!Array.isArray(q.o) || !q.o.length) fail('G q-options', sid + '/' + cid + ' س' + i, 'خيارات مفقودة');
+      else if (typeof q.a !== 'number' || q.a < 0 || q.a >= q.o.length) fail('G q-answer', sid + '/' + cid + ' س' + i, 'a=' + q.a + ' خارج النطاق ' + q.o.length);
+      if (!q.why || typeof q.why !== 'string' || q.why.length < 3) fail('G q-why', sid + '/' + cid + ' س' + i, 'توضيح مفقود');
+      for (const t of [q.q, ...(q.o || []), q.why || '']) {
+        /* الوسوم الهيكلية المهربة = عيب حقيقي؛ الحروف المفردة المهربة (a<b) = حماية الدرع المقصودة */
+        for (const m of String(t).matchAll(/&lt;(\/?)([a-zA-Z][a-zA-Z0-9-]*)/g)) {
+          const tag = m[2].toLowerCase();
+          if (G_STRUCT.has(tag)) fail('G q-escaped-tag', sid + '/' + cid + ' س' + i, m[0]);
+        }
+      }
+      const key = cid + '::' + String(q.q).slice(0, 40);
+      if (seenQ[key]) fail('G q-duplicate', sid + '/' + cid + ' س' + i, 'مكرر مع ' + seenQ[key]);
+      else seenQ[key] = sid + '/' + cid + ' س' + i;
+    }
+    /* المعادلات: texFallback لا ينهار على أي tex في البنك */
+    const texs = JSON.stringify(bank).match(/\\\\[a-zA-Z]+/g) || [];
+    for (const t of texs.slice(0, 40)) { try { w.eval('texFallback("' + t.replace(/"/g, '') + '")'); } catch (e) { fail('G tex-crash', sid + '/' + cid, t); } }
+    n++;
+  }
+  /* الدروس: كل محور يُرندر بمحتوى غير فارغ */
+  for (const [sid, cid] of chs.slice(0, QUICK ? 4 : 8)) {
+    clearState(); setMode('user'); go(`#/lesson/${sid}/${cid}`);
+    const h = d.getElementById('app').innerHTML || '';
+    if (h.length < 400) fail('G lesson-empty', sid + '/' + cid, 'طول=' + h.length);
+    /* وسوم مهرّبة حقيقية = &lt;اسم وسم يليه سمة «attr=» — بعد إزالة قيم السمات
+       (فيُستثنى data-tex="a&lt;b" وdata-x78 المهرَّبان داخل سمات بشكل مشروع) */
+    const flat = h.replace(/=("([^"]*)"|'([^']*)')/g, '=""');
+    const esc = flat.match(/&lt;\/?[a-zA-Z][a-zA-Z0-9-]*\s+[a-zA-Z-]+\s*=/);
+    if (esc) {
+      const m = flat.match(/.{60}&lt;\/?[a-zA-Z][a-zA-Z0-9-]*\s+[a-zA-Z-]+\s*=.{20}/) || [];
+      fail('G lesson-escaped-tag', sid + '/' + cid, 'وسم مهرّب (' + esc[0].slice(0, 30) + '…): ' + (m[0] || '').replace(/\s+/g, ' '));
+    }
+    n++;
+  }
+  return n;
+}
+
+/* ================= I) مسارات الحساب والمزامنة (Supabase وهمي) ================= */
+async function suiteI() {
+  const DEBUGI = !!process.env.XSIM_DEBUG;
+  const where = (s) => 'I ' + s;
+  let n = 0;
+  const ready = w.eval('SB.ready');
+  if (!ready) { fail(where('sb-ready'), 'SB', 'المزود الوهمي لم يُفعّل SB.ready'); return 1; }
+  n++;
+  /* OTP عبر المسار الحقيقي (fetch → supabase /auth/v1/otp) */
+  clearState(); setMode('guest');
+  w.eval('SB.client.__db.profiles=[{id:"u-mock-kasemexamplecom",first_name:"Kacem",last_name:"Hammouali",email:"kasem@example.com",study_year:"2AS",branch:"علمي",wilaya:"الجزائر",role:"student"}]');
+  go('#/auth');
+  w.eval('AUTH.email="kasem@example.com";x52SendOtp(AUTH.email)');
+  await new Promise((r) => setTimeout(r, 150));
+  if (w.eval('AUTH.sent') !== true) fail(where('otp-sent'), 'x52SendOtp', 'AUTH.sent لم تُضبط | errs=' + String(w.eval('JSON.stringify(AUTH.errs||{})')).slice(0, 100));
+  else n++;
+  /* بريد فاسد → خطأ صادق بلا جلسة (نفس المسار الإنتاجي) */
+  w.eval('AUTH.sent=false;AUTH.errs={};XAUTH18.errs={};x52SendOtp("bad-otp@example.com")');
+  await new Promise((r) => setTimeout(r, 150));
+  if (w.eval('AUTH.sent') === true || !String(w.eval('JSON.stringify(AUTH.errs||"")')).match(/top|email/)) fail(where('otp-bad'), 'x52SendOtp', 'بريد فاسد تمر دون خطأ | sent=' + w.eval('AUTH.sent') + ' errs=' + String(w.eval('JSON.stringify(AUTH.errs||"")')).slice(0, 60));
+  else n++;
+  /* التحقق: جلسة وهمية + x52AfterVerify → الملف الشخصي يُحمّل من profiles */
+  w.eval('SB.client.auth.signInWithPassword({email:"kasem@example.com",password:"ok"}).then(function(r){USER.session=r.data.session})');
+  await new Promise((r) => setTimeout(r, 80));
+  w.eval('x52AfterVerify()');
+  await new Promise((r) => setTimeout(r, 150));
+  const prof = JSON.parse(w.eval('JSON.stringify(USER.profile||null)'));
+  if (!prof || !prof.first_name) fail(where('profile-load'), 'x52AfterVerify', 'الملف لم يُحمّل: ' + JSON.stringify(prof).slice(0, 60));
+  else n++;
+  /* مزامنة صاعدة: إنجاز محور ثم xSync → صف في progress */
+  clearState(); setMode('guest');
+  w.eval('SB.client.auth.signInWithPassword({email:"kasem@example.com",password:"ok"}).then(function(r){USER.session=r.data.session;USER.profile={first_name:"K",last_name:"H",email:"kasem@example.com",study_year:"2AS",branch:"علمي"}})');
+  await new Promise((r) => setTimeout(r, 60));
+  const uid = w.eval('USER.session&&USER.session.user.id');
+  if (!uid) { fail(where('session-for-sync'), 'mock auth', 'لا جلسة'); return n; }
+  w.eval(`markDone(${JSON.stringify(chs[0][0])},${JSON.stringify(chs[0][1])})`);
+  w.eval('xSync()');
+  await new Promise((r) => setTimeout(r, 1100));
+  const rows = JSON.parse(w.eval('JSON.stringify(SB.client.__db.progress)'));
+  const row = rows.find((r) => r.user_id === uid);
+  if (!row || !row.data || !row.data.done || !row.data.done[chs[0][1]]) fail(where('sync-push'), 'xSync', 'لا صف مزامنة: ' + JSON.stringify(rows).slice(0, 80));
+  else n++;
+  /* سحب ودمج: قيم أعلى في السحابة تفوز */
+  w.eval('SB.client.__db.progress=[]');
+  w.eval(`SB.client.from('progress').upsert({user_id:${JSON.stringify(uid)},data:{done:{zz1:1},saved:[],quiz:{${JSON.stringify(chs[0][1])}:{best:99,total:99}},started:{}}}).then(function(){})`);
+  await new Promise((r) => setTimeout(r, 80));
+  w.eval(`xPull(${JSON.stringify(uid)})`);
+  await new Promise((r) => setTimeout(r, 100));
+  const rec = JSON.parse(w.eval(`JSON.stringify(STATE.quiz[${JSON.stringify(chs[0][1])}]||null)`));
+  if (!rec || rec.best < 99) fail(where('sync-pull'), 'xPull', 'أفضل نتيجة سحابية لم تُدمج: ' + JSON.stringify(rec));
+  else n++;
+  const doneZ = w.eval('STATE.done.zz1||null');
+  if (!doneZ) fail(where('pull-done'), 'xPull', 'done zz1 لم يُدمج');
+  else n++;
+  /* تغيير البريد عبر xChangeEmail (prompt مُزيّف) */
+  w.prompt = () => 'new@example.com';
+  const beforeU = w.eval('SB.client.__calls.updateUser');
+  w.eval('xChangeEmail()');
+  await new Promise((r) => setTimeout(r, 120));
+  if (w.eval('SB.client.__calls.updateUser') <= beforeU) fail(where('email-change'), 'xChangeEmail', 'updateUser لم يُستدعَ');
+  else n++;
+  /* الخروج يستدعي signOut فعلًا */
+  const before = w.eval('SB.client.__calls.signOut');
+  w.eval('x54Confirm=function(t,m,cb){try{if(typeof cb==="function")cb()}catch(e0){}}');
+  w.eval('logoutUser()');
+  await new Promise((r) => setTimeout(r, 100));
+  const after = w.eval('SB.client.__calls.signOut');
+  if (after <= before) fail(where('signout-called'), 'logoutUser', 'signOut لم يُستدعَ');
+  else n++;
+  setMode('guest'); clearState();
+  return n;
+}
+
+/* ================= K) ميزانية الأداء ================= */
+function suiteK() {
+  const bundleKB = Math.round(code.length / 1024);
+  if (bundleKB > 2400) fail('K bundle-size', 'js/x-app.js', bundleKB + 'KB > 2400');
+  const cssKB = Math.round(css.length / 1024);
+  if (cssKB > 200) fail('K css-size', 'css/x.css', cssKB + 'KB > 200');
+  const boot = Math.round(bootMs);
+  if (boot > 10000) fail('K boot-time', 'الإقلاع الكامل', boot + 'ms > 10000');
+  const styles = d.querySelectorAll('head style').length;
+  if (styles > 8) fail('K style-tags', 'head', styles + ' وسوم style (>8)');
+  const scripts = d.querySelectorAll('head script').length;
+  if (scripts > 2) fail('K head-scripts', 'head', scripts + ' سكربتات في head (>2)');
+  return 5;
+}
+
+/* ================= L) وصولية عميقة (تباين الألوان + اللغة) ================= */
+function suiteL() {
+  let n = 0;
+  setMode('user'); setChannel(false); go('#/');
+  const html = d.documentElement;
+  if (html.getAttribute('dir') !== 'rtl' || html.getAttribute('lang') !== 'ar') fail('L doc-lang', 'html', 'dir=' + html.getAttribute('dir') + ' lang=' + html.getAttribute('lang'));
+  n++;
+  /* تباين WCAG تقريبي من computed styles (jsdom) — إرشادي بعتبة متساهلة */
+  const app = d.getElementById('app');
+  const els = [...app.querySelectorAll('span,b,p,h1,h2,h3,label,button')].slice(0, 250);
+  let checked = 0;
+  const lum = (c) => {
+    const m = /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/.exec(c || '');
+    if (!m) return null;
+    const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(+m[1]) + 0.7152 * f(+m[2]) + 0.0722 * f(+m[3]);
+  };
+  let low = 0;
+  for (const el of els) {
+    if (!(el.textContent || '').trim()) continue;
+    let cs; try { cs = w.getComputedStyle(el); } catch (e) { continue; }
+    const l1 = lum(cs.color); if (l1 == null) continue;
+    let l2 = null, p = el;
+    while (p && p !== d.documentElement) {
+      let ps; try { ps = w.getComputedStyle(p); } catch (e2) { break; }
+      if (ps.backgroundColor && !/rgba\([^)]*,\s*0\)/.test(ps.backgroundColor) && ps.backgroundColor !== 'transparent') { l2 = lum(ps.backgroundColor); break; }
+      p = p.parentElement;
+    }
+    if (l2 == null) l2 = lum('rgb(8,13,24)');
+    if (l2 == null || l1 == null) continue;
+    checked++;
+    const cr = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    if (cr < 2.2) { low++; if (low <= 12) fail('info-contrast', el.className && String(el.className).slice(0, 30) || el.tagName, 'نسبة ' + Math.round(cr * 100) / 100 + ' :: ' + (el.textContent || '').trim().slice(0, 24)); }
+  }
+  n++;
+  void checked;
+  setMode('guest');
+  return n;
+}
 
 /* ---------- التقرير ---------- */
 const dedup = new Map();
