@@ -53,6 +53,7 @@ renderQuiz=function(sid,cid){
   try{h=x163EscLt(h)}catch(e1){}
   return h;
 };
+X163_W.text=1;X163_W.tspan=1;X163_W.stop=1;X163_W.lineargradient=1;X163_W.radialgradient=1;X163_W.filter=1;X163_W.fedropshadow=1;X163_W.fegaussianblur=1;X163_W.femerge=1;X163_W.femergenode=1;X163_W.fecolormatrix=1;X163_W.use=1;X163_W.marker=1;X163_W.symbol=1;X163_W.clippath=1;X163_W.mask=1;X163_W.pattern=1;X163_W.title=1;X163_W.desc=1;
 }catch(eX163a){}
 try{
   APP_META.ver='151.9';APP_META.date='2026-12-30';APP_META.lastUpdate='2026-12-30';

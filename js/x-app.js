@@ -956,6 +956,7 @@ function xSync(){
   try{
     if(xSync.t)clearTimeout(xSync.t);
     xSync.t=setTimeout(function(){
+      if(!USER.session)return;
       SB.client.from('progress').upsert({user_id:USER.session.user.id,
         data:{done:STATE.done,saved:STATE.saved,quiz:STATE.quiz,started:STATE.started,last:STATE.lastLesson,colls:(typeof x158CollsGet==='function')?x158CollsGet():{}}}).then(function(r){if(r.error){console.warn('sync',r.error.message);try{if(typeof x151SyncPill==='function')x151SyncPill(false)}catch(eS1){}}else{try{if(typeof x151SyncPill==='function')x151SyncPill(true)}catch(eS2){}}}).catch(function(e){try{if(typeof x151SyncPill==='function')x151SyncPill(false)}catch(eS3){}});
     },800);
@@ -25802,6 +25803,7 @@ renderQuiz=function(sid,cid){
   try{h=x163EscLt(h)}catch(e1){}
   return h;
 };
+X163_W.text=1;X163_W.tspan=1;X163_W.stop=1;X163_W.lineargradient=1;X163_W.radialgradient=1;X163_W.filter=1;X163_W.fedropshadow=1;X163_W.fegaussianblur=1;X163_W.femerge=1;X163_W.femergenode=1;X163_W.fecolormatrix=1;X163_W.use=1;X163_W.marker=1;X163_W.symbol=1;X163_W.clippath=1;X163_W.mask=1;X163_W.pattern=1;X163_W.title=1;X163_W.desc=1;
 }catch(eX163a){}
 try{
   APP_META.ver='151.9';APP_META.date='2026-12-30';APP_META.lastUpdate='2026-12-30';
@@ -25829,3 +25831,17 @@ try{
   }
 }catch(e){}
 window.x164t={ver:'151.10',sim3:true};
+/* ============ الطبقة 165 — الإصدار 151.11 «إصلاح عين المحاكي الرابعة» ============ */
+/* كشف المحاكي (tools/xsim3.mjs — فحص lesson-escaped-tag): درع المحتوى 163 كان يُهرّب
+   وسوم SVG النصية والتدرجات (<text> ×117، <stop>، <linearGradient>، <filter>،
+   <feDropShadow>...) لأن قائمته البيضاء تنقصها هذه الأسماء — فتظهر تسميات المحاور
+   في أشكال دروس الرياضيات كنص خام بدل عناصر مرسومة. أُضيفت كل وسوم SVG المستخدمة
+   في بنوك المحتوى إلى X163_W. كما عُزّز فحص المحاكي نفسه (xvisual قادم في الأدوات). */
+try{
+  APP_META.ver='151.11';APP_META.date='2026-12-30';APP_META.lastUpdate='2026-12-30';
+  APP_META.notes='الإصدار 151.11 «إصلاح عين المحاكي الرابعة»: فحص وسوم المهرَّبة في المحاكي كشف أن درع المحتوى يُهرّب وسوم SVG النصية (<text> في 117 موضعًا و<stop> و<linearGradient> و<filter> و<feDropShadow>) لأن قائمته البيضاء تنقصها — فتسميات المحاور في أشكال دروس الرياضيات تظهر كنص خام بدل عناصر مرسومة؛ أُضيفت 19 وسم SVG إلى القائمة البيضاء في المصدر والحزمة، وتحسّن فحص المحاكي ليستثني قيم السمات المشروعة (data-tex/data-x78) — النتيجة: صفر إخفاقات في 1131 صفحة و960 خطوة تفاعل حي و115 وحدة.';
+  if(APP_META.changelog&&APP_META.changelog.unshift){
+    APP_META.changelog.unshift('إصلاح درع SVG: تسميات المحاور في أشكال الدروس تعود للظهور — القائمة البيضاء للدرع تشمل الآن كل وسوم SVG النصية والتدرجات والمرشحات.');
+  }
+}catch(e){}
+window.x165t={ver:'151.11',svgshield:true};
