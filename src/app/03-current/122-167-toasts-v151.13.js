@@ -140,7 +140,7 @@ try{
         }
         row+='</div>';
         var sec=xSect('🔔 نغمات الإشعارات',
-          '<div class="x158-wrow"><span class="ic">🎵</span><span class="tx"><b>صوت الإشعار</b><span>اضغط لتسمعه الآن — يُحفظ اختيارك مع إعداداتك</span></span></div>'+row);
+          '<div class="x158-wrow"><span class="ic">🎵</span><span class="tx"><b>صوت الإشعار</b><span>اضغط لتسمعه الآن — يسري على إشعارات المنصة والإشعارات الفورية أثناء فتحها، ويُحفظ اختيارك مع إعداداتك</span></span></div>'+row);
         var a=html.indexOf('ℹ️ عن المنصة');
         var ins=(a>0)?html.lastIndexOf('<div class="set-card',a):html.lastIndexOf('</div>');
         if(ins>0)html=html.slice(0,ins)+sec+html.slice(ins);
