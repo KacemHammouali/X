@@ -339,11 +339,13 @@ function x158Pack(){
       var fl=document.querySelector('link[href*="fonts.googleapis.com"]');
       if(fl)fontSrc=fl.href;
     }catch(eF9){}
+    /* 151.15: مهمة صادقة بمحاولتين — النتيجة 'fail' فقط بعد فشل المحاولتين */
     var putJob=function(c,u){
-      return fetch(u,{cache:'reload'}).then(function(r){
+      var one=function(){return fetch(u,{cache:'reload'}).then(function(r){
         if(r&&(r.ok||r.type==='opaque'))return c.put(u,r);
-        return 'fail';
-      }).catch(function(){return 'fail'});
+        throw 0;
+      })};
+      return one().catch(function(){return one()}).then(function(){return 'ok'}).catch(function(){return 'fail'});
     };
     caches.keys().then(function(keys){
       var best=null,bn=-1;
@@ -377,12 +379,30 @@ function x158Pack(){
       }
       return Promise.all(jobs);
     }).then(function(res){
+      /* 151.15: عدّاد صادق — يعدّ ملفات التطبيق وملفات الخطوط المعنية ويعرض الرقم الحقيقي */
+      var ok=0,fail=0;
+      for(var z=0;z<res.length;z++){
+        if(res[z]==='ok')ok++;
+        else if(res[z]==='fail')fail++;
+        else if(Object.prototype.toString.call(res[z])==='[object Array]'){
+          for(var z2=0;z2<res[z].length;z2++){if(res[z][z2]==='ok')ok++;else fail++}
+        }
+      }
       var n=base.length;
-      var fontOk=!fontSrc||(res[res.length-1]!=='fail-font');
-      if(fontOk){
-        toast('✅ حزمة عدم الاتصال جاهزة — '+n+'+ ملفًا وخط Tajawal كاملًا تعمل بلا إنترنت','success');
+      var fontRes=res[res.length-1];
+      var fontFail=false;
+      if(fontSrc){
+        fontFail=(fontRes==='fail-font');
+        if(!fontFail&&fontRes&&Object.prototype.toString.call(fontRes)==='[object Array]'){
+          for(var z3=0;z3<fontRes.length;z3++){if(fontRes[z3]!=='ok')fontFail=true}
+        }
+      }
+      if(!fontFail&&fail===0){
+        toast('✅ حزمة عدم الاتصال جاهزة — '+ok+' ملفًا وخط Tajawal كاملًا تعمل بلا إنترنت','success');
+      }else if(!fontFail){
+        toast('⚠ الحزمة اكتملت بنقص: '+ok+' نجح و'+fail+' تعذّر — أعد المحاولة عند تحسن الاتصال','info');
       }else{
-        toast('⚠ ملفات التطبيق اكتملت ('+n+'+) — تعذّر تنزيل خط Tajawal، أعد المحاولة عند تحسن الاتصال','info');
+        toast('⚠ ملفات التطبيق اكتملت ('+ok+') — تعذّر تنزيل خط Tajawal ('+fail+' ملفًا ناقصًا)، أعد المحاولة عند تحسن الاتصال','info');
       }
     }).catch(function(){
       toast('⚠ تعذّر إكمال الحزمة — حاول عند تحسن الاتصال','error');
@@ -404,7 +424,9 @@ try{
         '<div id="x158-pushrow">'+(x158PushSupported()?'<div class="x158-wrow"><span class="ic">🔔</span><span class="tx"><b>الإشعارات الفورية</b><span>جاهزة للتفعيل</span></span><button class="btn btn-sm btn-primary" onclick="x158PushOn()">تفعيل</button></div>':'<div class="x158-wrow"><span class="ic">🔔</span><span class="tx"><b>الإشعارات الفورية</b><span>غير مدعومة في هذا المتصفح</span></span></div>')+'</div>'+
         '<div class="x158-wrow"><span class="ic">⬇️</span><span class="tx"><b>حزمة عدم الاتصال</b><span>نزّل كل ملفات التطبيق والخطوط لتعمل بلا إنترنت</span></span><button class="btn btn-sm" onclick="x158Pack()">تنزيل</button></div>');
       var a=html.indexOf('ℹ️ عن المنصة');
-      var i=(a>0)?html.lastIndexOf('<div class="set-card',a):html.lastIndexOf('</div>');
+      /* 151.15: قبل بطاقة الحقوق/عن المنصة لا بعدها — fallback آخر بطاقة set-card لا آخر </div> */
+      var i=(a>0)?html.lastIndexOf('<div class="set-card',a):html.lastIndexOf('<div class="x51-foot');
+      if(i<0)i=html.lastIndexOf('</div>');
       if(i>0)html=html.slice(0,i)+sec+html.slice(i);
     }catch(e){}
     return html;
