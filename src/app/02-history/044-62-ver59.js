@@ -174,7 +174,8 @@ var __x59ZoomMeta=function(){
     var on=!!(XCFG&&(XCFG.font==='l'));
     var ms=(document.querySelectorAll?document.querySelectorAll('meta[name=viewport]'):[]);
     if(!ms||!ms.length){return}
-    var c='width=device-width, initial-scale=1.0, viewport-fit=cover'+(on?', user-scalable=yes':', user-scalable=no, maximum-scale=1.0');
+    /* 151.15: أمر المالك بإزالة منع التكبير — يُكتب المحتوى النظيف دائمًا مهما كانت حالة زر التكبير */
+    var c='width=device-width, initial-scale=1.0, viewport-fit=cover';
     try{ms[0].setAttribute('content',c)}catch(eZ1){}
   }catch(eZ2){}
 };

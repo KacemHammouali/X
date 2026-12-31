@@ -561,7 +561,7 @@ function x48BodyHelp(){
    '<button class="btn" onclick="x48Help()">'+x48T('help_center')+'</button>'+
    '<button class="btn" onclick="x48Faq()">'+x48T('faq')+'</button>'+
    '<button class="btn" onclick="x48ReportShow()">'+x48T('report')+'</button>'+
-   '<button class="btn" onclick="try{xShowDoc(\'about\')}catch(e){}">'+x48T('contactb')+'</button>'+
+   '<button class="btn" onclick="try{x169Contact()}catch(e){try{xShowDoc(\'about\')}catch(e2){}}">'+x48T('contactb')+'</button>'+
    '</div>';
 }
 function x48BodyApp(){
